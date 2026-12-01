@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>提瓦特委托局·一：欢迎来到逆向世界 · 逆向笔记站</title>
+<meta name="description" content="从运行提示出发，用 strings、节区表和导出表拼出三段 flag。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html">按方向浏览</a>
+      <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../events/index.html">按赛事浏览</a><span>/</span><a href="../events/spark-2026.html">spark 2026</a><span>/</span><span class="cur">提瓦特委托局·一：欢迎来到逆向世界</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>提瓦特委托局·一：欢迎来到逆向世界</h1>
+    <p class="lede">从运行提示出发，用 strings、节区表和导出表拼出三段 flag。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  <span class="chip chip-alt">赛事 · spark 2026</span>
+  <span class="chip chip-ghost">难度 · 入门</span>
+  <span class="chip chip-ghost">已解出</span>
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=PE">#PE</a></li><li><a href="../search.html?tag=strings">#strings</a></li><li><a href="../search.html?tag=%E8%8A%82%E5%8C%BA%E8%A1%A8">#节区表</a></li><li><a href="../search.html?tag=%E5%AF%BC%E5%87%BA%E8%A1%A8">#导出表</a></li></ul>
+    <p class="muted small">来源：spark 2026 第一周题解</p>
+  </header>
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>首先这是一个exe文件，题目告诉我说要先运行一下，并且flag为一串有意义的字符串。</p>
+<h3 id="sec-1">1.试运行<a class="anchor" href="#sec-1" aria-label="本节链接">#</a></h3>
+<p>在尝试点击文件后发现文件运行后立马关闭，看不到运行结果。于是打开cmd。输入</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">powershell</span></div><pre class="code"><code>cd desktop
+./teyvat_commission_1.exe</code></pre></div>
+<p>得到结果为</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>Part1: search strings
+Part2: two section names
+Part3: export table hides tail</code></pre></div>
+<p>意思是</p>
+<blockquote><p>1.寻找字符串</p><p>2.两个节区的名字</p><p>3.导出表中隐藏了尾巴</p></blockquote>
+<p><strong>猜测</strong>这大概率是一道静态分析的题目</p>
+<h3 id="sec-2">2.启动ide判断文件类型<a class="anchor" href="#sec-2" aria-label="本节链接">#</a></h3>
+<p><figure class="fig"><img src="../assets/img/teyvat-1/1.png" alt="提瓦特1" loading="lazy"><figcaption>提瓦特1</figcaption></figure></p>
+<p><strong>得出结果为</strong>：</p>
+<blockquote><p><strong>PE64 / AMD64 / 64位</strong>：这是一个 Windows <strong>64 位 EXE</strong>。</p><p><strong>16 KB</strong>：文件很小。</p><p><mark><strong>控制台程序</strong>：运行时会直接在命令行输出信息。</mark></p><p><strong>暂时没发现明显加壳</strong>：可以先按普通 PE 文件分析。</p></blockquote>
+<h3 id="sec-3">3.尝试输出字符串<a class="anchor" href="#sec-3" aria-label="本节链接">#</a></h3>
+<p>首先直接在powershell中进行操作，</p>
+<p>打开我的<code>strings.exe</code>存在的目录，输入</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>&quot;&lt;工具目录&gt;\strings.exe&quot; &quot;&lt;样本目录&gt;\teyvat_commission_1.exe&quot;</code></pre></div>
+<p>让strings去输出文件中的字符串。发现存在一个<code>flag{welcome</code>的字符串。<strong>猜测</strong>这是flag的一部分，另一部分根据提示在<strong>导出表中</strong></p>
+<h3 id="sec-4">4.寻找两个特殊的节区<a class="anchor" href="#sec-4" aria-label="本节链接">#</a></h3>
+<p>在文件程序中有很多节区，为了找到这两个特殊的节区，我们应该比较它们的属性，特别是导出表。</p>
+<blockquote><p>使用ida打开失败，显示<code>&lt;IDA 目录&gt;\procs\pc.dll: can't load file</code>决定先使用其他工具，做完这道题再修（原因是我的中文名字）。</p></blockquote>
+<p><figure class="fig"><img src="../assets/img/teyvat-1/2.png" alt="image-20260928095827733" loading="lazy"><figcaption>image-20260928095827733</figcaption></figure></p>
+<p>以上是前面提取字符串时的部分内容，<mark>其中以<code>.</code>和<code>@</code>开头的就是PE文件中的节区</mark><strong>(记住)</strong></p>
+<h4 id="sec-5"><strong>1.使用PE-bear打开</strong><a class="anchor" href="#sec-5" aria-label="本节链接">#</a></h4>
+<figure class="fig"><img src="../assets/img/teyvat-1/3.png" alt="提瓦特3" loading="lazy"><figcaption>提瓦特3</figcaption></figure>
+<p>根据上面两个图片都可以发现，有两个节区<code>_reverse</code>和<code>_t0</code>与其他节区不一样</p>
+<blockquote><p>常见PE节区是以下内容</p><p><code>.text</code>：存放程序的机器代码，是最重要的代码区。</p><p><code>.rdata</code>：只读数据，比如常量、部分字符串等。</p><p><code>.data</code>：已经初始化、而且可以修改的全局/静态数据。</p><p><code>.bss</code>：未初始化的全局/静态数据。</p><p><code>.idata</code>：导入表，记录程序需要使用哪些 DLL 和 API。</p><p><code>.edata</code>：导出表，记录程序向外提供哪些函数或符号。</p><p><code>.pdata</code>：64 位程序中的运行时函数/异常处理信息。</p><p><code>.xdata</code>：与 64 位异常处理有关的数据。</p><p><code>.rsrc</code>：Windows 资源，比如图标、版本信息等。</p><p><code>.reloc</code>：程序重定位信息。</p></blockquote>
+<p><strong>猜测</strong>这两节区就是提示中的特殊节区，可能在节区内部（错误）</p>
+<p>我们观察节区名字，发现是有意义的英文单词，并且可以与前半部分flag组成有意义的话，猜测<strong>他们就是flag一部分</strong></p>
+<h3 id="sec-6">5.寻找尾巴<a class="anchor" href="#sec-6" aria-label="本节链接">#</a></h3>
+<p>打开导出表</p>
+<p><figure class="fig"><img src="../assets/img/teyvat-1/4.png" alt="image-20260928110527782" loading="lazy"><figcaption>image-20260928110527782</figcaption></figure></p>
+<p>发现有<code>_wor1d!}</code></p>
+<h3 id="sec-7">6.结果是<a class="anchor" href="#sec-7" aria-label="本节链接">#</a></h3>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>flag{welcome_t0_reverse_wor1d!}</code></pre></div>
+<h2 id="sec-8">考点<a class="anchor" href="#sec-8" aria-label="本节链接">#</a></h2>
+<p>1.PE文件中区段表（Section Table）的识别和导出表（Export Table）的解析</p>
+<p>2.数据分析和查找能力，对数据的敏感度</p>
+<p>3.strings命令的使用</p>
+<h3 id="sec-9">关联知识<a class="anchor" href="#sec-9" aria-label="本节链接">#</a></h3>
+<ul><li><a class="xlink" href="../notes/windows-pe-basics.html">Windows 逆向基础</a>。结合题解中的 PE 文件，复习节区表、导出表和字符串各能说明什么。</li></ul>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#sec-1">1.试运行</a></li><li class="lvl-3"><a href="#sec-2">2.启动ide判断文件类型</a></li><li class="lvl-3"><a href="#sec-3">3.尝试输出字符串</a></li><li class="lvl-3"><a href="#sec-4">4.寻找两个特殊的节区</a></li><li class="lvl-3"><a href="#sec-6">5.寻找尾巴</a></li><li class="lvl-3"><a href="#sec-7">6.结果是</a></li><li class="lvl-2"><a href="#sec-8">考点</a></li><li class="lvl-3"><a href="#sec-9">关联知识</a></li></ul></nav>
+  </div>
+</article>
+<section class="panel related">
+  <h2>相关知识点</h2>
+  <ul class="doclist tight"><li><h3><a href="../notes/windows-pe-basics.html">Windows 逆向基础：从 PE 文件到函数调用</a></h3><p class="muted small">拿到一个 EXE，先看导入、再看导出，最后回到调用点跟参数。</p></li></ul>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 本地预览版（首版）· 内容来源：个人 CTF 知识库</p>
+    <p class="muted">本站为静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

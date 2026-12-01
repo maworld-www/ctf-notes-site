@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 逆向基础：从 PE 文件到函数调用 · 逆向笔记站</title>
+<meta name="description" content="拿到一个 EXE，先看导入、再看导出，最后回到调用点跟参数。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按方向浏览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按方向浏览</a><span>/</span><a href="../categories/reverse.html">逆向工程</a><span>/</span><span class="cur">Windows 逆向基础：从 PE 文件到函数调用</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>Windows 逆向基础：从 PE 文件到函数调用</h1>
+    <p class="lede">拿到一个 EXE，先看导入、再看导出，最后回到调用点跟参数。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=PE">#PE</a></li><li><a href="../search.html?tag=%E8%8A%82%E5%8C%BA%E8%A1%A8">#节区表</a></li><li><a href="../search.html?tag=%E5%AF%BC%E5%85%A5%E8%A1%A8">#导入表</a></li><li><a href="../search.html?tag=%E5%AF%BC%E5%87%BA%E8%A1%A8">#导出表</a></li><li><a href="../search.html?tag=RVA">#RVA</a></li><li><a href="../search.html?tag=%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A">#调用约定</a></li></ul>
+    <p class="muted small">来源：桌面《spark知识总结.md》整理稿</p>
+  </header>
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>来源：桌面《spark知识总结.md》中的 DLL、导入导出、PE 节区、对齐和调用约定。保留原有解释，补充它们如何用在同一次阅读中。</p>
+<aside class="callout c-summary"><p class="callout-title">拿到一个 EXE，第一眼看什么？</p><div class="callout-body"><p>假设你在游戏目录看到 Demo.exe 和 DemoMath.dll，想知道它们怎么配合。先看 EXE 导入了什么，再看 DLL 有没有导出同名的函数。找到调用后，再看代码把什么值放进参数寄存器。</p></div></aside>
+<h3 id="sec-1">EXE 和 DLL 的关系<a class="anchor" href="#sec-1" aria-label="本节链接">#</a></h3>
+<p>原笔记说「DLL 和 EXE 是同一种东西——PE 文件」。更准确地说，Windows 原生 EXE 和 DLL 通常都采用 <strong>PE 文件格式</strong>，用途不同。EXE 通常作为程序启动，DLL 通常由其他模块加载并在调用方进程中提供代码或数据。两者都可以有节表、导入表和导出表。详细节区对照见<span class="pending" title="本站尚未收录该笔记">PE 节区与 ELF 标识<span class="pending-tag">暂未收录</span></span>。</p>
+<h3 id="sec-2">导入表和导出表<a class="anchor" href="#sec-2" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>从哪一侧看</th><th>回答什么问题</th><th>简单例子</th></tr></thead><tbody><tr><td>EXE 的导入表</td><td>这个模块声明依赖哪些外部符号？</td><td>Demo.exe 声明从 DemoMath.dll 导入 Add</td></tr><tr><td>DLL 的导出表</td><td>这个模块让其他模块按名称或序号查找哪些符号？</td><td>DemoMath.dll 对外提供 Add</td></tr></tbody></table></div>
+<p>原笔记说「导出表记录了程序可以向外提供什么函数」。它还可以导出数据。查看导入表适合先了解依赖，再跟到引用该导入项的位置看上下文。如果没有看到某个符号，也可能是程序在运行时才查找它。导入表里出现一个名称，同样不能单凭这一点断定程序运行时一定会调用它。</p>
+<h3 id="sec-3">文件对齐、内存对齐和地址<a class="anchor" href="#sec-3" aria-label="本节链接">#</a></h3>
+<p>原笔记用「磁盘按文件对齐（如 0x200），内存按页对齐（如 0x1000）」快速区分两种布局。这里的数值是例子，读实际文件应看 PE 头中的 FileAlignment 和 SectionAlignment。</p>
+<div class="table-wrap"><table><thead><tr><th>名称</th><th>参照点</th><th>什么时候用</th></tr></thead><tbody><tr><td>文件偏移</td><td>文件开头</td><td>在十六进制编辑器中定位磁盘字节</td></tr><tr><td>RVA</td><td>模块加载基址</td><td>表达节、函数或数据相对于模块的位置</td></tr><tr><td>VA</td><td>进程虚拟地址空间</td><td>在调试器中定位装载后的地址</td></tr></tbody></table></div>
+<aside class="callout c-example"><p class="callout-title">同一字节的三种位置</p><div class="callout-body"><p>假设 .text 的节起始 RVA 是 0x1000，节在文件中的起始偏移是 0x400。目标 RVA 0x1120 距节开头 0x120 字节。如果该位置在节的磁盘数据范围内，文件偏移就是 <strong>0x400 + 0x120 = 0x520</strong>。如果模块实际加载基址是 0x140000000，目标 VA 就是 <strong>0x140001120</strong>。</p></div></aside>
+<aside class="callout c-warning"><p class="callout-title">先检查节的磁盘数据范围</p><div class="callout-body"><p>节在内存中可能有加载器补零的部分。那里有 RVA，却未必存在一一对应的文件字节。先定位所属节，再核对偏移是否落在该节的磁盘数据范围内。</p></div></aside>
+<h3 id="sec-4">回到调用点跟参数<a class="anchor" href="#sec-4" aria-label="本节链接">#</a></h3>
+<p>沿用原笔记的寄存器顺序。在 Microsoft x64 调用约定下，前四个整型或指针参数按参数位置使用 RCX、RDX、R8、R9。为了理解一次调用，先沿实际执行路径找各寄存器最后一次赋值，然后确认这些值是常量、地址还是从内存读出的数据。</p>
+<p>例如 Demo.exe 调用 Add，调用点前给 ECX 写入 10、给 EDX 写入 20。在示例函数接受两个普通整型参数的前提下，可以把它读成 Add(10, 20)。若参数含浮点值，不能直接照用这组通用寄存器。更多对照见<span class="pending" title="本站尚未收录该笔记">x86-64 调用约定入门<span class="pending-tag">暂未收录</span></span>和<a class="xlink" href="asm-dataflow.html">从汇编读出数据流和控制流</a>。</p>
+<h3 id="sec-5">在 PE 文件里搜到一个名字后，怎么确认它是什么<a class="anchor" href="#sec-5" aria-label="本节链接">#</a></h3>
+<p>来源：Spark《提瓦特委托局·一》的考点与《只是一只小蛇》对 PE 附加数据的解释。</p>
+<h4 id="sec-6">什么时候用这套方法<a class="anchor" href="#sec-6" aria-label="本节链接">#</a></h4>
+<p>拿到一个陌生的 EXE 或 DLL，想找某段文字来自哪里，或者想知道一个函数名是不是这个 DLL 对外提供的入口时，就可以用这套方法<strong>把搜索结果变成下一步的阅读位置</strong>。</p>
+<ul><li><strong>想了解 DLL 提供什么功能</strong>：先查导出表。如果名字对应本模块的代码入口，就从那里阅读函数。如果是转发项，就把它作为定位实际模块的线索。</li><li><strong>想弄清一段文字的用途</strong>：用 strings 找到文字和文件偏移，再用节区表把偏移对应到具体区域。比如文字落在只读数据节，就可以接着查哪些代码引用了它，判断它是界面提示、格式字符串还是其他常量。</li><li><strong>遇到节区之外的内容</strong>：先核对它是否属于文件头记录的结构。比如发现文件尾有附加字节，可以先排查数字签名，再判断是否需要单独查看这些数据。</li></ul>
+<p>假设你在看一个示例 DLL。用 strings 扫描后，在文件偏移 0xB00 找到了 Add。接下来有两个不同的问题。</p>
+<h4 id="sec-7">Add 是不是这个 DLL 对外提供的函数？<a class="anchor" href="#sec-7" aria-label="本节链接">#</a></h4>
+<p>先查<strong>导出表</strong>。如果导出表有 Add，说明模块提供了一个可按这个名称查找的导出项。再看记录指向哪里，才能区分代码入口、数据或转发项。如果导出表没有 Add，那么刚才搜到的三个字符可能只是提示文字、调试信息或其他数据的一部分。</p>
+<h4 id="sec-8">文件偏移 0xB00 属于哪块数据？<a class="anchor" href="#sec-8" aria-label="本节链接">#</a></h4>
+<p>这次查<strong>节区表</strong>。原笔记把它叫做「目录表」，里面列了「每个节区叫什么名字、从第几个字节开始、有多长」。例如，假设 .text 从文件偏移 0x400 开始，磁盘上占 0x600 字节。它覆盖的最后一个字节是 0x9FF，因此 0xB00 已经在 .text 之外。还要查其他节区，才能确定它是否在所有节区之外。</p>
+<p>如果 0xB00 确实超过所有节区的磁盘范围，那里仍可能有合法内容。比如数字签名的数据可以位于节区之外。先看文件头是否记录了对应范围，再决定怎样解释这些字节。</p>
+<p><strong>这次阅读的顺序</strong>很简单。strings 帮你找到文字和偏移，导出表回答它是不是导出名，节区表回答这些字节落在哪里。</p>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#sec-1">EXE 和 DLL 的关系</a></li><li class="lvl-3"><a href="#sec-2">导入表和导出表</a></li><li class="lvl-3"><a href="#sec-3">文件对齐、内存对齐和地址</a></li><li class="lvl-3"><a href="#sec-4">回到调用点跟参数</a></li><li class="lvl-3"><a href="#sec-5">在 PE 文件里搜到一个名字后，怎么确认它是什么</a></li></ul></nav>
+  </div>
+</article>
+<section class="panel related">
+  <h2>相关知识点</h2>
+  <ul class="doclist tight"><li><h3><a href="asm-dataflow.html">从汇编读出数据流和控制流</a></h3><p class="muted small">先记三件事：这一轮搬了几字节、从哪读往哪写、到什么时候停。</p></li></ul>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 本地预览版（首版）· 内容来源：个人 CTF 知识库</p>
+    <p class="muted">本站为静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

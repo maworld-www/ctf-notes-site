@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从汇编读出数据流和控制流 · 逆向笔记站</title>
+<meta name="description" content="先记三件事：这一轮搬了几字节、从哪读往哪写、到什么时候停。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按方向浏览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按方向浏览</a><span>/</span><a href="../categories/reverse.html">逆向工程</a><span>/</span><span class="cur">从汇编读出数据流和控制流</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>从汇编读出数据流和控制流</h1>
+    <p class="lede">先记三件事：这一轮搬了几字节、从哪读往哪写、到什么时候停。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=%E6%B1%87%E7%BC%96">#汇编</a></li><li><a href="../search.html?tag=%E5%AF%84%E5%AD%98%E5%99%A8%E5%88%AB%E5%90%8D">#寄存器别名</a></li><li><a href="../search.html?tag=%E6%9D%A1%E4%BB%B6%E8%B7%B3%E8%BD%AC">#条件跳转</a></li><li><a href="../search.html?tag=%E5%A4%8D%E5%88%B6%E5%BE%AA%E7%8E%AF">#复制循环</a></li><li><a href="../search.html?tag=%E8%8A%B1%E6%8C%87%E4%BB%A4">#花指令</a></li><li><a href="../search.html?tag=%E5%BC%82%E5%B8%B8%E4%BC%A0%E6%92%AD">#异常传播</a></li></ul>
+    <p class="muted small">来源：《汇编语言.md》与 MoeCTF 2026《Assembly 逆向题解》整理稿</p>
+  </header>
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>来源：桌面《汇编语言.md》与 MoeCTF 2026《Assembly 逆向题解》的知识点解释。</p>
+<aside class="callout c-summary"><p class="callout-title">一段汇编读不懂，先记哪三件事？</p><div class="callout-body"><p>以原题解里的复制循环为例：先看「这一轮搬了几字节」，再看「从哪读、往哪写」，最后看「到什么时候停」。遇到条件跳转，就回头找它前面是哪条指令改了标志位。把第一轮和最后一轮走一遍，通常就能看出这段在做什么。</p></div></aside>
+<h3 id="sec-1">寄存器别名与操作数宽度<a class="anchor" href="#sec-1" aria-label="本节链接">#</a></h3>
+<p>RBX、EBX、BX 和 BL 分别指同一寄存器的 64 位、低 32 位、低 16 位和低 8 位。读低位只取得相应部分。写 EBX 时，x86-64 会把 RBX 的高 32 位清零。写 BX 或 BL 时，其余位保持原值。因此记录变量变化时要同时记下寄存器名、具体写入宽度和数值。</p>
+<h3 id="sec-2">比较指令与条件跳转<a class="anchor" href="#sec-2" aria-label="本节链接">#</a></h3>
+<p>CMP 可以理解为做减法、更新标志位、丢弃结果。JE 和 JNE 根据 ZF 判断相等与不等。有符号大小比较与无符号大小比较使用的跳转条件不同。阅读分支时，先找跳转前最后一次实际写入相关标志位的指令，再确认比较宽度和解释方式。</p>
+<h3 id="sec-3">复制循环与字符串边界<a class="anchor" href="#sec-3" aria-label="本节链接">#</a></h3>
+<p>把循环拆成源位置、目标位置、当前元素宽度、计数更新和退出条件。可以用纸笔跟踪第一轮、第二轮及最后一轮，确认读取和写入位置是否一致。</p>
+<p>字节缓冲区的容量、实际写入长度和首个零字节的位置是三个不同概念。零字节可标记 C 字符串结束，也可以是普通二进制数据。只有明确后续代码使用的是哪一种解释，才能判断字符串在哪里结束。</p>
+<h3 id="sec-4">复习练习<a class="anchor" href="#sec-4" aria-label="本节链接">#</a></h3>
+<ol><li>假设某条指令写入 EBX，解释 RBX 高 32 位如何变化。</li><li>读到 JE 时，指出它依赖哪个标志，并找出该标志最近由哪条指令更新。</li><li>给定四个字节 A、B、零、C，分别写出缓冲区长度与作为 C 字符串时的长度。</li></ol>
+<h3 id="sec-5">分步例子<a class="anchor" href="#sec-5" aria-label="本节链接">#</a></h3>
+<h4 id="sec-6">同一个寄存器的三次写入<a class="anchor" href="#sec-6" aria-label="本节链接">#</a></h4>
+<p>假设 RBX 初始是 0x1122334455667788。下面每一行都接着上一行的状态计算。</p>
+<div class="table-wrap"><table><thead><tr><th>操作</th><th>写入后的 RBX</th><th>原因</th></tr></thead><tbody><tr><td>写 BL 为 0xAA</td><td>0x11223344556677AA</td><td>只替换最低一个字节</td></tr><tr><td>写 BX 为 0xBBCC</td><td>0x112233445566BBCC</td><td>只替换最低两个字节</td></tr><tr><td>写 EBX 为 0xDDEEFF00</td><td>0x00000000DDEEFF00</td><td>写低 32 位时同时清零高 32 位</td></tr></tbody></table></div>
+<aside class="callout c-warning"><p class="callout-title">易错点：读取和写入的效果不同</p><div class="callout-body"><p><span style="color:#b45309">写入 EBX 会清零高 32 位</span>。读取 EBX 或用 CMP 比较 EBX 时，RBX 的高位保持原值。</p></div></aside>
+<h4 id="sec-7">同一组字节的两种大小关系<a class="anchor" href="#sec-7" aria-label="本节链接">#</a></h4>
+<p>把 AL 设为 0xFF，再执行 CMP AL, 1。由于 0xFF 和 1 不相等，ZF 为 0，JE 不跳转，JNE 跳转。若用有符号条件 JL，0xFF 按 8 位补码解释为 -1，所以小于 1。若用无符号条件 JB，0xFF 表示 255，所以并不小于 1。CMP 得出的标志相同，区别在后续跳转读取哪些标志。</p>
+<h4 id="sec-8">逐轮跟踪复制和终止符<a class="anchor" href="#sec-8" aria-label="本节链接">#</a></h4>
+<p>假设源数据是 A、B、零、C，循环固定复制四个字节到一个容量为 6 的缓冲区。</p>
+<div class="table-wrap"><table><thead><tr><th>轮次</th><th>源下标</th><th>本轮写入</th><th>已写入的目标字节</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>A</td><td>A</td></tr><tr><td>2</td><td>1</td><td>B</td><td>A B</td></tr><tr><td>3</td><td>2</td><td>零</td><td>A B 零</td></tr><tr><td>4</td><td>3</td><td>C</td><td>A B 零 C</td></tr></tbody></table></div>
+<p>如果循环条件只看计数，遇到零字节仍会继续。复制结束时容量是 6，实际写入 4 字节。把结果交给按零字节停止的 C 字符串函数时，看到的字符串长度是 2。把结果交给接收显式长度 4 的字节处理函数时，四个字节都会被处理。读到写入零字节的指令时，顺手核对写入位置是否仍在缓冲区容量内。</p>
+<aside class="callout c-tip"><p class="callout-title">三个长度分开记</p><div class="callout-body"><p><strong>容量 6 字节</strong> · <span style="color:#087f8c">已写入 4 字节</span> · <strong>C 字符串长度 2</strong>。同一缓冲区的这三个数各自回答不同问题。</p></div></aside>
+<h3 id="sec-9">自查答案<a class="anchor" href="#sec-9" aria-label="本节链接">#</a></h3>
+<ol><li>写 EBX 后，RBX 的高 32 位清零。</li><li>JE 检查 ZF 是否为 1。定位对应的比较时，要沿实际执行路径向前找最后一次更新 ZF 的指令。</li><li>例子里提供了 4 个数据字节，作为 C 字符串的长度是 2。缓冲区容量要看它的定义，不能只从内容推断。</li></ol>
+<h3 id="sec-10">为什么工具画出的控制流需要核对<a class="anchor" href="#sec-10" aria-label="本节链接">#</a></h3>
+<p>来源：Spark《提瓦特委托局·二》的花指令解释。</p>
+<p>反汇编把一段字节解释成指令。x86 指令长度可变，工具从哪里开始解释，决定了后续如何划分指令边界。题解提到的「跳入指令中间」说明了一个阅读困难：静态工具按某个起点划分的结果，有时和执行路径上的边界不同。</p>
+<aside class="callout c-example"><p class="callout-title">本节可以用来判断什么</p><div class="callout-body"><p>如果伪代码突然给出互相矛盾的变量、栈变化或分支，先回到反汇编和实际控制流的证据。记录进入该片段的地址、哪些分支确实可达，以及哪些判断只来自工具推断。把尚未证实的部分标成待核，比直接把整段伪代码当成源码更清楚。</p></div></aside>
+<p>花指令是对这类干扰手法的通俗叫法。读题解时，重点是把「工具推断的结果」和「能够观察到的执行行为」分别记录。例子见<span class="pending" title="本站尚未收录该笔记">提瓦特委托局二<span class="pending-tag">暂未收录</span></span>。</p>
+<h3 id="sec-11">遇到 throw，下一行还会执行吗？<a class="anchor" href="#sec-11" aria-label="本节链接">#</a></h3>
+<p>来源：《提瓦特委托局·四》。沿用原题解的说法：抛出异常后，沿着函数调用栈由内向外逐层问「谁处理」。</p>
+<p><strong>这个可以用来干什么？</strong> 读 C++ 代码时，如果某个函数抛了异常，就不能把后面每一行都当成会顺序执行。要看异常会由哪个 catch 接住。</p>
+<aside class="callout c-example"><p class="callout-title">外层还是内层处理？</p><div class="callout-body"><p>假设 main 调用 read_config，read_config 又调用 parse。parse 抛出异常，自己没有匹配的 catch，read_config 也没有。此时可以到 main 的 try/catch 看有没有匹配处理。异常传播过程中退出的作用域会按 C++ 的规则清理局部对象。</p></div></aside>
+<p>原题解看到的 __cxa_throw 是某些 C++ 运行时的抛出入口。在采用这个入口的示例里，它不会像普通函数那样返回到下一条指令。不同编译器和 ABI 的底层细节可能不同，先把「正常返回」和「异常传播」这两条路径分开看。</p>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#sec-1">寄存器别名与操作数宽度</a></li><li class="lvl-3"><a href="#sec-2">比较指令与条件跳转</a></li><li class="lvl-3"><a href="#sec-3">复制循环与字符串边界</a></li><li class="lvl-3"><a href="#sec-4">复习练习</a></li><li class="lvl-3"><a href="#sec-5">分步例子</a></li><li class="lvl-3"><a href="#sec-9">自查答案</a></li><li class="lvl-3"><a href="#sec-10">为什么工具画出的控制流需要核对</a></li><li class="lvl-3"><a href="#sec-11">遇到 throw，下一行还会执行吗？</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 本地预览版（首版）· 内容来源：个人 CTF 知识库</p>
+    <p class="muted">本站为静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
