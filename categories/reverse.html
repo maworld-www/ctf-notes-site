@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>逆向工程 · 逆向笔记站</title>
-<meta name="description" content="中文 CTF 知识库：按方向与赛事浏览笔记和题解，支持标题、标签与正文搜索。">
+<meta name="description" content="中文 CTF 知识库：按方向与赛事浏览笔记和题解，支持标题、标签与正文搜索，公式与提示框完整渲染。">
 <meta name="color-scheme" content="dark light">
 <link rel="stylesheet" href="../assets/style.css">
+
+
 </head>
 <body>
 <header class="topbar">
@@ -14,7 +16,7 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
-      <a href="index.html" class="on" aria-current="page">按方向浏览</a>
+      <a href="index.html" class="on" aria-current="page">按内容预览</a>
       <a href="../events/index.html">按赛事浏览</a>
       <a href="../search.html">搜索</a>
     </nav>
@@ -22,12 +24,11 @@
 </header>
 <main id="main" class="wrap">
 
-<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="index.html">按方向浏览</a><span>/</span><span class="cur">逆向工程</span></nav>
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="index.html">按内容预览</a><span>/</span><span class="cur">逆向工程</span></nav>
 <h1>逆向工程</h1>
-<p class="lede">PE/ELF 结构、汇编阅读、调用约定与调试思路。</p>
-
+<p class="lede">PE/ELF 结构、汇编阅读、调用约定、Android 与调试思路。</p>
 <section class="panel">
-  <h2>知识笔记</h2>
+  <h2>知识笔记（10）</h2>
   <ul class="doclist">
     <li>
       <h3><a href="../notes/windows-pe-basics.html">Windows 逆向基础：从 PE 文件到函数调用</a></h3>
@@ -35,24 +36,62 @@
       <ul class="tags"><li><a href="../search.html?tag=PE">#PE</a></li><li><a href="../search.html?tag=%E8%8A%82%E5%8C%BA%E8%A1%A8">#节区表</a></li><li><a href="../search.html?tag=%E5%AF%BC%E5%85%A5%E8%A1%A8">#导入表</a></li><li><a href="../search.html?tag=%E5%AF%BC%E5%87%BA%E8%A1%A8">#导出表</a></li><li><a href="../search.html?tag=RVA">#RVA</a></li><li><a href="../search.html?tag=%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A">#调用约定</a></li></ul>
       <p class="muted small">来源：桌面《spark知识总结.md》整理稿</p>
     </li><li>
-      <h3><a href="../notes/asm-dataflow.html">从汇编读出数据流和控制流</a></h3>
+      <h3><a href="../notes/asm-dataflow.html">从汇编读出数据流和控制流</a><span class="badge-archive">归档版本</span></h3>
       <p class="muted">先记三件事：这一轮搬了几字节、从哪读往哪写、到什么时候停。</p>
       <ul class="tags"><li><a href="../search.html?tag=%E6%B1%87%E7%BC%96">#汇编</a></li><li><a href="../search.html?tag=%E5%AF%84%E5%AD%98%E5%99%A8%E5%88%AB%E5%90%8D">#寄存器别名</a></li><li><a href="../search.html?tag=%E6%9D%A1%E4%BB%B6%E8%B7%B3%E8%BD%AC">#条件跳转</a></li><li><a href="../search.html?tag=%E5%A4%8D%E5%88%B6%E5%BE%AA%E7%8E%AF">#复制循环</a></li><li><a href="../search.html?tag=%E8%8A%B1%E6%8C%87%E4%BB%A4">#花指令</a></li><li><a href="../search.html?tag=%E5%BC%82%E5%B8%B8%E4%BC%A0%E6%92%AD">#异常传播</a></li></ul>
       <p class="muted small">来源：《汇编语言.md》与 MoeCTF 2026《Assembly 逆向题解》整理稿</p>
+    </li><li>
+      <h3><a href="../notes/asm-basics.html">汇编语言</a></h3>
+      <p class="muted">寄存器、Intel 与 AT&amp;T 语法、操作数与寻址、常用指令、栈与标志位。</p>
+      <ul class="tags"><li><a href="../search.html?tag=%E6%B1%87%E7%BC%96">#汇编</a></li><li><a href="../search.html?tag=%E5%AF%84%E5%AD%98%E5%99%A8">#寄存器</a></li><li><a href="../search.html?tag=%E5%AF%BB%E5%9D%80%E6%A8%A1%E5%BC%8F">#寻址模式</a></li><li><a href="../search.html?tag=%E6%8C%87%E4%BB%A4">#指令</a></li><li><a href="../search.html?tag=%E6%A0%88">#栈</a></li><li><a href="../search.html?tag=%E6%A0%87%E5%BF%97%E4%BD%8D">#标志位</a></li></ul>
+      <p class="muted small">来源：桌面《汇编语言.md》</p>
+    </li><li>
+      <h3><a href="../notes/spark-guide.html">Spark 知识总结 · 专题导航</a></h3>
+      <p class="muted">原始 summary 的 22 节分别落到哪篇笔记，以及哪些解释保留原话。</p>
+      <ul class="tags"><li><a href="../search.html?tag=%E7%B4%A2%E5%BC%95">#索引</a></li><li><a href="../search.html?tag=%E4%B8%93%E9%A2%98%E5%AF%BC%E8%88%AA">#专题导航</a></li><li><a href="../search.html?tag=spark">#spark</a></li><li><a href="../search.html?tag=%E5%BD%92%E6%A1%A3">#归档</a></li></ul>
+      <p class="muted small">来源：桌面《spark知识总结.md》原文的导航重排</p>
+    </li><li>
+      <h3><a href="../notes/reverse-intro.html">软件逆向入门</a></h3>
+      <p class="muted">逆向策略、工具链与文件识别，先把流程走顺再谈技巧。</p>
+      <ul class="tags"><li><a href="../search.html?tag=%E9%80%86%E5%90%91">#逆向</a></li><li><a href="../search.html?tag=%E5%B7%A5%E5%85%B7%E9%93%BE">#工具链</a></li><li><a href="../search.html?tag=%E6%96%87%E4%BB%B6%E8%AF%86%E5%88%AB">#文件识别</a></li><li><a href="../search.html?tag=%E5%8F%8D%E7%BC%96%E8%AF%91">#反编译</a></li></ul>
+      <p class="muted small">来源：桌面《软件逆向入门》</p>
+    </li><li>
+      <h3><a href="../notes/calling-conventions.html">x86-64 调用约定入门</a></h3>
+      <p class="muted">Windows 用 RCX/RDX/R8/R9，Linux 用 RDI/RSI/RDX/RCX/R8/R9。</p>
+      <ul class="tags"><li><a href="../search.html?tag=%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A">#调用约定</a></li><li><a href="../search.html?tag=x86-64">#x86-64</a></li><li><a href="../search.html?tag=%E5%8F%82%E6%95%B0%E5%AF%84%E5%AD%98%E5%99%A8">#参数寄存器</a></li></ul>
+      <p class="muted small">来源：桌面笔记整理稿</p>
+    </li><li>
+      <h3><a href="../notes/pe-sections.html">PE 节区与 ELF 标识</a></h3>
+      <p class="muted">节区含义速查，以及 `file` 输出里 PIE / stripped / dynamically linked 的含义。</p>
+      <ul class="tags"><li><a href="../search.html?tag=PE">#PE</a></li><li><a href="../search.html?tag=%E8%8A%82%E5%8C%BA">#节区</a></li><li><a href="../search.html?tag=ELF">#ELF</a></li><li><a href="../search.html?tag=file%20%E5%91%BD%E4%BB%A4">#file 命令</a></li><li><a href="../search.html?tag=PIE">#PIE</a></li></ul>
+      <p class="muted small">来源：桌面《spark知识总结.md》第 2–3 节</p>
+    </li><li>
+      <h3><a href="../notes/endianness-bitmask.html">字节序与位掩码</a></h3>
+      <p class="muted">小端与大端的字节排列，掩码选位，以及 Python 为什么需要掩码。</p>
+      <ul class="tags"><li><a href="../search.html?tag=%E5%AD%97%E8%8A%82%E5%BA%8F">#字节序</a></li><li><a href="../search.html?tag=%E6%8E%A9%E7%A0%81">#掩码</a></li><li><a href="../search.html?tag=%E5%BE%AA%E7%8E%AF%E7%A7%BB%E4%BD%8D">#循环移位</a></li><li><a href="../search.html?tag=Python">#Python</a></li></ul>
+      <p class="muted small">来源：桌面《spark知识总结.md》第 7–8 节 + 《不可逆算法》补丁</p>
+    </li><li>
+      <h3><a href="../notes/python-bytecode.html">CPython 字节码与 pyc 缓存</a></h3>
+      <p class="muted">源码 → 代码对象 → 字节码 → pyc：分层理解 Python 逆向。</p>
+      <ul class="tags"><li><a href="../search.html?tag=Python">#Python</a></li><li><a href="../search.html?tag=pyc">#pyc</a></li><li><a href="../search.html?tag=%E5%AD%97%E8%8A%82%E7%A0%81">#字节码</a></li><li><a href="../search.html?tag=CPython">#CPython</a></li></ul>
+      <p class="muted small">来源：《神衣鲜血》未完稿中的 pyc 解释</p>
+    </li><li>
+      <h3><a href="../notes/android-jni.html">Android ABI 与 JNI 基础</a></h3>
+      <p class="muted">APK 里的 lib/ 多 ABI、native 与 JNI、符号命名与显式注册。</p>
+      <ul class="tags"><li><a href="../search.html?tag=Android">#Android</a></li><li><a href="../search.html?tag=APK">#APK</a></li><li><a href="../search.html?tag=JNI">#JNI</a></li><li><a href="../search.html?tag=ABI">#ABI</a></li><li><a href="../search.html?tag=native">#native</a></li></ul>
+      <p class="muted small">来源：桌面笔记 + Spark《银河售后中心》补充</p>
     </li>
   </ul>
 </section>
-
 <section class="panel">
-  <h2>相关题解</h2>
-  <ul class="doclist"><li><h3><a href="../writeups/teyvat-1.html">提瓦特委托局·一：欢迎来到逆向世界</a></h3>
-        <p class="muted">从运行提示出发，用 strings、节区表和导出表拼出三段 flag。</p></li></ul>
+  <h2>相关题解（10）</h2>
+  <ul class="doclist"><li><h3><a href="../writeups/teyvat-1.html">提瓦特委托局·一：欢迎来到逆向世界</a></h3><p class="muted">从运行提示出发，用 strings、节区表和导出表拼出三段 flag。</p></li><li><h3><a href="../writeups/teyvat-2.html">提瓦特委托局·二：前面的区域，以后再来吧</a></h3><p class="muted">从 memcmp 交叉引用找到密钥与密文，再写解码脚本。</p></li><li><h3><a href="../writeups/teyvat-3.html">提瓦特委托局·三：构造与混沌</a></h3><p class="muted">静态分析为主，结合混沌映射式的构造还原输入。</p></li><li><h3><a href="../writeups/teyvat-4.html">提瓦特委托局·四：向着星辰与1&amp;￥……%！</a></h3><p class="muted">黑盒到 DIE 再到 IDA，还原一长串常量运算。</p></li><li><h3><a href="../writeups/manbo-1.html">曼波维修部·一：你先别急，让它跑一下</a></h3><p class="muted">Linux ELF + GDB 动态调试，跟着寄存器读出解密流程。</p></li><li><h3><a href="../writeups/galactic-1.html">银河售后中心·一：垃圾桶也要验证码？</a></h3><p class="muted">APK 静态分析：jadx 全局搜索定位校验逻辑。</p></li><li><h3><a href="../writeups/galactic-2.html">银河售后中心·二：黑塔女士，别转了</a></h3><p class="muted">Java 层与 native 层配合校验，跟到 libmaintenance.so。</p></li><li><h3><a href="../writeups/asara-1.html">阿萨拉下班指南·一：机密档案</a></h3><p class="muted">UPX 加壳 → 脱壳 → IDA 静态分析定位 memcmp。</p></li><li><h3><a href="../writeups/moectf-bbxor.html">bbxor 逆向题解</a></h3><p class="muted">查壳、静态分析到异或解码的完整流程。</p></li><li><h3><a href="../writeups/moectf-assembly.html">Assembly 逆向题解</a></h3><p class="muted">照着汇编逐段还原复制循环、条件判断与异或解密。</p></li></ul>
 </section>
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>逆向笔记站 · 本地预览版（首版）· 内容来源：个人 CTF 知识库</p>
-    <p class="muted">本站为静态构建，未接入账号、在线编辑或自动发布。</p>
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
   </div>
 </footer>
 <script src="../assets/app.js" defer></script>

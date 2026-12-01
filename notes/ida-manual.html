@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDA 使用手册（完整版） · 逆向笔记站</title>
+<meta name="description" content="启动流程、桌面与各窗口、反汇编操作、结构体、签名、反编译与调试。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/tools.html">工具与命令</a><span>/</span><span class="cur">IDA 使用手册（完整版）</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>IDA 使用手册（完整版）</h1>
+    <p class="lede">启动流程、桌面与各窗口、反汇编操作、结构体、签名、反编译与调试。</p>
+    
+<div class="meta-row">
+  <span class="chip">工具与命令</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=IDA">#IDA</a></li><li><a href="../search.html?tag=%E6%89%8B%E5%86%8C">#手册</a></li><li><a href="../search.html?tag=%E5%8F%8D%E6%B1%87%E7%BC%96">#反汇编</a></li><li><a href="../search.html?tag=%E7%BB%93%E6%9E%84%E4%BD%93">#结构体</a></li><li><a href="../search.html?tag=Hex-Rays">#Hex-Rays</a></li></ul>
+    <p class="muted small">来源：站点副本（43 张截图已改中性文件名，5 张做过遮挡；14 张为外站图片）</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>[TOC]</p>
+<h3 id="1，IDA启动流程">1，IDA启动流程<a class="anchor" href="#1，IDA启动流程" aria-label="本节链接">#</a></h3>
+<h4 id="1，启动ida">1，启动ida<a class="anchor" href="#1，启动ida" aria-label="本节链接">#</a></h4>
+<p>启动ida后，会显示下面的对话框，提供了三种选项：</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/1.png" alt="image-20261031155755362" loading="lazy"><figcaption>image-20261031155755362</figcaption></figure></p>
+<blockquote><p><code>New</code>：选择New将启动一个标准的File Open对话框来选择将要分析的文件，然后会出现多个对话框用于选择特定的文件分析选项然后再加载、分析和显示该文件</p><p><code>Go</code>：o(运行)：选择Go将会打开一个空白的IDA工作区。这时 如果要打开一个文件，可以文件直接拖到IDA的工作区，或者使用菜单栏中的<code>File</code>菜单中的选项打开文件。</p><p><code>Previous</code>：使用Previous按钮将打开其下“最近用过的文件”列表中的一个文件。</p></blockquote>
+<h4 id="2.文件加载">2.文件加载<a class="anchor" href="#2.文件加载" aria-label="本节链接">#</a></h4>
+<p>打开一个新的文件时，我们会看到如下的对话框。</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/2.png" alt="image-20261031160326832" loading="lazy"><figcaption>image-20261031160326832</figcaption></figure></p>
+<p>IDA 会生成一个可能的文件类型列表，并在对话框顶部显示这个列表。这个列表中将显示最适合处理选定文件的 IDA 加载器。IDA 通过执行 loaders 目录中的每一个文件加载器，来确定能够识别新文件的加载器，从而建立了这个列表。<mark>如果 IDA 提供几个加载器，这时选择<strong>默认选项</strong>是一个不错的策略，除非你拥有推翻 IDA 决定的信息。</mark><code>Binary File（二进制文件）</code>是IDA无法识别加载文件的默认选项 其会一直出现在最底部</p>
+<blockquote><ol><li>在<code>Processor Type(处理器类型)</code>下拉菜单中可以指定在反汇编中使用的处理器模块(在IDA的procs目录中)。多数情况下，IDA会根据它在可执行文件头中读取的信息选择合适的处理器。若IDA无法自动识别，在继续文件加载操作前 必须手动选择一款处理器类型。</li><li>在<code>Processor Type(处理器类型)</code>下拉菜单中可以指定在反汇编中使用的处理器模块(在IDA的procs目录中)。多数情况下，IDA会根据它在可执行文件头中读取的信息选择合适的处理器。若IDA无法自动识别，在继续文件加载操作前 必须手动选择一款处理器类型。</li><li>在选择不同的加载器和处理器模块的情况下，<code>Loading segment(加载段)</code>和<code>Loading offset(加载偏移量)</code>将处于不同的状态。这里输入的内容将共同构成所加载文件内容的基址类似于<code>CS:IP</code> 若忘记指定基址，可以在任何时候使用<code>Edit-&gt;Segments-&gt;Rebase Program</code>命令来修改IDA镜像的基址</li><li>Kernel Options(核心选项)按钮用于配置特定的反汇编分析选项，IDA可利用这些选项改进递归下降过程，通常选择默认。其余可查IDA帮助文件</li><li>Processor Options(处理器选项)按钮用来选择适用于选中的处理器模块的配置选项'</li></ol></blockquote>
+<p>当然，这些一般来说不需要改，选择默认就好了</p>
+<h4 id="3，IDA创建数据库文件">3，IDA创建数据库文件<a class="anchor" href="#3，IDA创建数据库文件" aria-label="本节链接">#</a></h4>
+<p>当使用file->open打开要分析的文件后 所选文件的目录中会出现以下三个文件</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/3.png" alt="image-20261031161408553" loading="lazy"><figcaption>image-20261031161408553</figcaption></figure></p>
+<blockquote><ol><li><code>.id0</code>文件是一个二叉树形式的数据库，</li><li><code>.id1</code>文件包含描述每个程序字节的标记</li><li><code>.nam</code>文件包含与 IDA的<code>Names窗口</code>中给定程序位置有关的 索引信息</li></ol></blockquote>
+<p>当点击了加载选项里的OK之后，会生成一个.til文件 该文件用于存储 与一个给定数据库的本地类型定义有关的 信息</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/4.png" alt="image-20261031161529663" loading="lazy"><figcaption>image-20261031161529663</figcaption></figure></p>
+<blockquote><p>当关闭当前项目时，这几个文件将被存档，还可以选择将它们压缩成一个IDB文件(IDA数据库)。若数据库正常关闭，则看不到这些文件。如果关闭了还能看见 说明数据库可能出现了损坏。</p><p>当IDA为可执行文件创建了数据库之后，就不再访问这个可执行文件本身，除非动态调试它。IDA本质上是一个数据库应用程序 用户在IDA中的所有修改只会影响数据库而不会影响可执行文件本身</p></blockquote>
+<h4 id="4.IDA关闭数据库">4.IDA关闭数据库<a class="anchor" href="#4.IDA关闭数据库" aria-label="本节链接">#</a></h4>
+<p>如果关闭一个IDA数据库，将显示一个保存数据的对话框，提供了多种对数据库进行处理的选项</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/5.png" alt="image-20261031162325895" loading="lazy"><figcaption>image-20261031162325895</figcaption></figure></p>
+<blockquote><ol><li><strong>Don’t pack database（不打包数据库）</strong>，这个选项仅仅刷新对 4 个数据库组件文件所做的更改，在关闭桌面前并不创建 IDB 文件</li><li><strong>Pack database（Store）［打包数据库（存储）］</strong>，选择该选项会将 4 个数据库组件文件存到一个 i64 文件中，然后这 4 个数据库文件会被删除，Store 选项不使用压缩</li><li><strong>Pack database（Compressed file）［打包数据库（压缩）］</strong>，该选项等同于 Store 选项，其唯一的差别在于数据库组件文件被压缩到.i64文件中。</li><li><strong>Collect garbage（收集垃圾）</strong>，如果勾选该选项，IDA 会在关闭数据库之前，从数据库中删除没有用的内存页面.选择 Deflate选项可创建尽可能小的 IDB文件.通常，只有在磁盘空间不足时才选择这个选项</li><li><strong>DON’T SAVE the datebase（不保存数据库）</strong>，选择这个选项时，IDA 会删除 4 个数据库组件文件，保留现有的未经修改的 IDB 文件使用这个选项类似于在使用 IDA 时应用了撤销或还原功能</li></ol></blockquote>
+<h3 id="2，IDA桌面">2，IDA桌面<a class="anchor" href="#2，IDA桌面" aria-label="本节链接">#</a></h3>
+<p>ida彻底打开后，你会看到这样的桌面。</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/6.png" alt="img" loading="lazy"><figcaption>img</figcaption></figure></p>
+<h5 id="1，工具栏区域：">1，工具栏区域：<a class="anchor" href="#1，工具栏区域：" aria-label="本节链接">#</a></h5>
+<p>包含与 IDA 的常用操作对应的工具，可以使用 <strong>View -> Toolbar</strong>显示或隐藏工具栏。也可以使用 <strong>View -> Toolbars -> Show all</strong> 显示整整三排工具按钮</p>
+<h5 id="2，导航栏">2，导航栏<a class="anchor" href="#2，导航栏" aria-label="本节链接">#</a></h5>
+<p>彩色的水平带是 IDA 的<strong>概况导航栏（2）</strong>，<strong>导航带</strong>是被加载文件地址空间的线性视图。不同的颜色 表示不同类型的文件内容，如数据或代码。将光标悬停在导航带的任何位置，IDA 会显示一个工具提示，指出其在二进制文件中的对应位置。单击导航带，反汇编视图将跳转到二进制文件中所选定的位置</p>
+<h5 id="3.数据显示窗口栏">3.数据显示窗口栏<a class="anchor" href="#3.数据显示窗口栏" aria-label="本节链接">#</a></h5>
+<p>IDA 为当前打开的每一个数据显示窗口都提供了标签，数据显示窗口中包含从二进制文件中提取的信息，它们代表数据库的各种视图。绝大多数分析工作需要通过数据显示窗口完成，<strong>通过<code>View -&gt; Open Subviews </code>菜单</strong>可打开其他数据显示窗口，还可恢复任何意外关闭的窗口。</p>
+<h5 id="4.反汇编视图：">4.反汇编视图：<a class="anchor" href="#4.反汇编视图：" aria-label="本节链接">#</a></h5>
+<p>是主要数据显示视图，它有两种不同的形式：<code>图像视图（默认）</code>和<code>文本视图</code>。在图形视图中，IDA 显示的是某个函数。在某一时间的流程图<code>使用空格键</code>可以在图形视图样式和列表视图样式之间切换。</p>
+<h6 id="1.图像视图">1.图像视图<a class="anchor" href="#1.图像视图" aria-label="本节链接">#</a></h6>
+<p><figure class="fig"><img src="../assets/img/ida-manual/7.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h6 id="2.文本视图">2.文本视图<a class="anchor" href="#2.文本视图" aria-label="本节链接">#</a></h6>
+<p><figure class="fig"><img src="../assets/img/ida-manual/8.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<p><mark><strong>空格键</strong>可以让视图在这两者间转化</mark></p>
+<h5 id="5.图形概况视图">5.图形概况视图<a class="anchor" href="#5.图形概况视图" aria-label="本节链接">#</a></h5>
+<p>仅在使用图形视图时显示，可提供基本图形结构的缩小快照，其中的虚线矩形表示图形视图在图形概况视图中的位置 在图形概况窗口内单击鼠标，可重新定位图形视图的显示位置</p>
+<h5 id="6.输出窗口">6.输出窗口<a class="anchor" href="#6.输出窗口" aria-label="本节链接">#</a></h5>
+<p><strong>输出窗口</strong>显示的是 IDA 输出的信息。在该窗口，用户可以找到与文件分析进度有关的状态消息，以及由用户操作导致的错误消息。输出窗口基本上等同于一个控制台输出设备</p>
+<h5 id="7.函数窗口">7.函数窗口<a class="anchor" href="#7.函数窗口" aria-label="本节链接">#</a></h5>
+<p><strong>函数窗口</strong>是默认 IDA 显示窗口的最后一部分，包含了IDA识别到的函数 </p>
+<h3 id="3，IDA各个窗口介绍">3，<strong>IDA各个窗口介绍</strong><a class="anchor" href="#3，IDA各个窗口介绍" aria-label="本节链接">#</a></h3>
+<blockquote><ol><li>IDA不提供撤销功能，如果要恢复到某个步骤之前 只能关闭数据库并选择：<code>Don't save the database</code> 再重新打开选择自己之前保存过的idb文件</li><li>几乎所有的操作都有其对应的菜单项、热键和工具栏按钮。</li><li>IDA提供方便的、基于上下文的鼠标右键操作菜单。</li><li>本篇所讲的所有窗口都可以<strong>在<code>**View -&gt; Open Subviews**</code>中</strong>打开</li></ol></blockquote>
+<h4 id="1.反汇编窗口">1.反汇编窗口<a class="anchor" href="#1.反汇编窗口" aria-label="本节链接">#</a></h4>
+<p>反汇编窗口也叫<code>IDA-View</code>窗口，有两种显示模式——文本视图和图像视图，可以通过空格键切换。</p>
+<h5 id="1，图形视图">1，图形视图<a class="anchor" href="#1，图形视图" aria-label="本节链接">#</a></h5>
+<p>ida会将一个函数分解成许多基本块，可以生动显示块与块之间的控制流程。IDA使用不同的彩色箭头区分函数块之间各种类型的流，在条件跳转位置，<mark>绿色线条</mark>表示<strong>真</strong>就跳转到；<mark>红色线条</mark>表示<strong>非</strong>就跳转到。只有一个后继块的基本块会利用<mark>蓝色线条</mark>指向下一个块</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/9.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h6 id="1，调整块的位置">1，调整块的位置<a class="anchor" href="#1，调整块的位置" aria-label="本节链接">#</a></h6>
+<blockquote><p>通过单击图形块的标题栏可以将其拖动到一个新的位置。浅蓝色的位置就是标题栏 ;</p><p>可以通过拖动线条的顶点改变线的连接路径，也可以<code>“Shift+双击线条”</code>在双击位置处新添加一个顶点</p><p>右键图形选择<code>Layout Graph </code>可以还原到默认图形布局</p></blockquote>
+<h6 id="2，分组和折叠">2，分组和折叠<a class="anchor" href="#2，分组和折叠" aria-label="本节链接">#</a></h6>
+<blockquote><p>可以对块分组，每个块单独分组，或者与其他块一起分组（使用Ctrl选择多块），并可将分组后的块折叠起来。</p><p>折叠块特别有用，可以帮助你追踪已经分析过的块。要折叠块，可以右击块的标题栏，然后在出现的菜单上选择<code>Group Nodes</code>。</p></blockquote>
+<p><figure class="fig"><img src="../assets/img/ida-manual/10.png" alt="image-20261101124419031" loading="lazy"><figcaption>image-20261101124419031</figcaption></figure></p>
+<h5 id="2，文本视图">2，文本视图<a class="anchor" href="#2，文本视图" aria-label="本节链接">#</a></h5>
+<p>文本显示窗口会呈现一个程序的完整反汇编代码清单（而在图形模式下一次只能显示一个函数），用户只有通过这个窗口才能查看一个二进制文件的数据部分。</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/11.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure><mark>窗口中的反汇编代码分行显示，虚拟地址则默认显示</mark>。通常，虚拟地址以 <strong><code>[ 区域名称 ]:[ 虚拟地址 ]</code></strong> 这种格式显示，如 <code>.text:00401589</code> 可以通过修改<code>Options-&gt;General-&gt;Disassembly</code>来修改显示的内容</p>
+<blockquote><p><strong>位置 1</strong> 的声明（也出现在图形视图中）是 IDA 对于函数栈帧布局的最准确估算,IDA 会对函数栈指针及函数使用的任何栈帧指针的行为进行仔细分析，从而计算出该函数的栈帧的结构</p><p><strong>位置 2</strong> 的注释（以分号开头）属于交叉引用.代码交叉引用（而不是数据交叉引用），它表示另一个程序指令将控制权转交给交叉引用注释所在位置的指令</p></blockquote>
+<p>显示窗口的左边部分叫做<strong>箭头窗口</strong>，用于描述函数中的非线性流程。 <strong>实线箭头</strong>表示<strong>非条件跳转</strong>，<strong>虚线箭头</strong>则表示<strong>条件跳转</strong> 如果一个如果是<strong>往高地址处跳转</strong>，会使用细线表示(分支结构)，如果是往<strong>低地址处跳转</strong>，会使用粗线箭头表示（循环结构）.</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/12.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<p>双击指令中的<code>var_xx</code>等用于表示<strong>局部变量和参数的关键字，</strong>可以跳转至IDA对于该函数模拟的堆栈视图，便于变量和参数的识别</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/13.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h4 id="2.伪代码视图">2.伪代码视图<a class="anchor" href="#2.伪代码视图" aria-label="本节链接">#</a></h4>
+<p>在反汇编窗口按下<code>F5</code>快捷键，IDA会尝试将当前反汇编窗口的内容以函数为单位转换成C语言，<strong>只能参考 不可全信</strong>。<strong><mark>数据类型 函数参数都有可能分析错误</mark></strong></p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/14.png" alt="image-20261024131918332" loading="lazy"><figcaption>image-20261024131918332</figcaption></figure></p>
+<h4 id="3.函数窗口">3.函数窗口<a class="anchor" href="#3.函数窗口" aria-label="本节链接">#</a></h4>
+<p> 函数窗口用于列举 IDA 在数据库中识别的每一个函数，Functions 窗口中的条目如下所示(点击小函数窗口的右上角最大化按钮可以完整显示)：</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/15.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<blockquote><ol><li>Function name：函数的名称。双击<code>Functions</code>窗口中的一个条目，反汇编窗口将跳转到选定函数所在的位置（反汇编窗口会自动打开）</li><li>Segment：函数所在的段</li><li>Start：函数相对所在段的偏移地址</li><li>Length：函数以字节为单位的大小</li><li>Locals：局部变量和保存的寄存器以字节为单位的大小</li><li>Arguments：传递给函数的参数以字节为单位的大小</li><li>R - function returns to the caller 函数返回给调用方</li><li>F - far function 远函数</li><li>L - library function 库函数</li><li>S - static function 静态函数</li><li>B - BP based frame. IDA will automatically convert all frame pointer [BP+xxx] operands to stack variables. IDA会自动使用EBP寻址堆栈变量</li><li>T - function has type information 函数具有类型信息</li><li>= - Frame pointer is equal to the initial stack pointer.In this case the frame pointer points to the bottom of the frame .EBP==ESP 在这种情况下 指针指向栈底</li></ol></blockquote>
+<p>（这里看不太懂喵）</p>
+<p>双击Functions窗口中的一个条目，反汇编窗口将跳转到选定函数所在的位置（反汇编窗口会自动打开）</p>
+<h4 id="4.输出窗口">4.输出窗口<a class="anchor" href="#4.输出窗口" aria-label="本节链接">#</a></h4>
+<p>打开一个新文件时，IDA 工作区底部的输出窗口与其他窗口一起组成了 IDA 的默认窗口。输出窗口是 IDA 的输出控制台，从中可以找到与 IDA 所执行的任务有关的信息。通常，输出窗口是显示 IDA 开发的任何脚本和插件的输出的主要窗口</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/16.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<blockquote><ol><li>点击输出栏的左侧Python按钮，可以切换输入的命令的语言 可以在Python和C中切换 编辑框中可以输入命令</li></ol></blockquote>
+<h4 id="5.十六进制窗口">5.十六进制窗口<a class="anchor" href="#5.十六进制窗口" aria-label="本节链接">#</a></h4>
+<p>通过<code>Views-&gt;Open Subviews-&gt;Hex dump</code>打开,十六进制窗口可以配置为显示各种格式，并可作为十六进制编辑器使用。和在反汇编窗口中一样，可以同时打开几个十六进制窗口。第一个叫做<code>Hex View-1</code>，第二个叫做<code>Hex View-2</code>，依次类推。</p>
+<blockquote><p>默认情况下，第一个十六进制窗口会与第一个反汇编窗口同步,你也可以通过在任一窗口中右击选击<strong><code>Synchronize with</code></strong>然后选择一个窗口进行同步</p><p>在16进制窗口中 右键选择<strong>Edit</strong> 进入编辑模式 即可修改16进制内容 <mark>注意：修改的位置是光标右边第一个内容。完成编辑后，必须提交或取消更改才能返回查看模式。</mark></p><p>右键选择<strong>Data Format </strong>选择各种显示格式，如 1、2、4、8 字节十六进制，带签名的十进制或不带签名的十进制整数及各种浮点格式</p></blockquote>
+<h4 id="6.导出窗口">6.导出窗口<a class="anchor" href="#6.导出窗口" aria-label="本节链接">#</a></h4>
+<p>按<code>View-&gt;Open subviews-&gt;Export</code>可以打开导出窗口。</p>
+<p>导出窗口会<strong>列出文件的入口点</strong>。这些入口点包括<strong>程序的执行入口点</strong>（在程序的文件头部分指定），以及<strong>任何由文件导出给其他文件使用的函数和变量</strong>。通常，用户可在共享库（如 Windows DLL 文件）中找到导出的函数导出的项目按名称、虚拟地址和序数排列。<mark>对于可执行文件，导出窗口中至少包含一个项目：</mark><mark>程序的执行入口点，IDA 将这个入口点取名为 start。</mark>与许多其他 IDA 窗口一样，双击导出窗口中的一个条目，IDA 将会跳转到反汇编窗口中与该项目有关的地址。导出窗口提供与 objdump (-T) 、 readelf (-s) 和 dumpbin (/EXPORTS) 等命令行工具类似的功能</p>
+<h4 id="7.导入窗口和导入表差不多">7.导入窗口（和导入表差不多）<a class="anchor" href="#7.导入窗口和导入表差不多" aria-label="本节链接">#</a></h4>
+<p>按<code>View-&gt;Open subviews-&gt;Impret</code>可以打开导入窗口。</p>
+<blockquote><p>导入窗口列出被分析的二进制文件导入的所有函数。导入窗口中的每个条目列出一个导入项目（函数或数据）的名称，以及包含该项目的库的名称。</p><p>双击后反汇编窗口跳转到的反汇编窗口位置为？？，是因为IDA是静态分析工具，无法知道程序在执行之后内存的内容</p><p>导入窗口仅显示二进制文件想要动态加载器自动处理的符号，二进制文件选择使用 dlopen/dlsym 或 LoadLibrary/GetProcAddress 等机制自行加载的符号将不会在导入窗口中显示</p></blockquote>
+<h4 id="8.本地类型窗口Local-Type">8.本地类型窗口(Local Type)<a class="anchor" href="#8.本地类型窗口Local-Type" aria-label="本节链接">#</a></h4>
+<p><code>shift+F1</code>打开，用于查找程序中声明的数据类型,以及添加 编辑 删除自定义结构体</p>
+<blockquote><p><figure class="fig"><img src="../assets/img/ida-manual/17.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure>左边的Name为名称栏，显示了IDA认为的数据类型的名称。点击Name 将跳转到指定位置 ，点击左边的尖括号 可以展开 ，显示IDA识别出的结构体的每个字段的名称和大小</p></blockquote>
+<h4 id="9.字符串窗口">9.字符串窗口<a class="anchor" href="#9.字符串窗口" aria-label="本节链接">#</a></h4>
+<p>通过<code>View-&gt;Open subviews-&gt;Strings </code>命令打开字符串窗口 显示从二进制文件中提取出的字符串以及字符串的长度 ,地址 ,类型(也可以<code>shift+F12</code>打开)</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/18.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<blockquote><ol><li>双击Strings窗口中的字符串，反汇编窗口将自动跳转到该字符串的地址。</li><li>结合交叉引用，可以追踪到程序中任何引用该字符串的位置</li><li>右键->Set up 可以对IDA字符串扫描进行设置</li></ol></blockquote>
+<h4 id="10.名称窗口">10.名称窗口<a class="anchor" href="#10.名称窗口" aria-label="本节链接">#</a></h4>
+<p>列举一个二进制文件的所有全局名称（对一个程序虚拟地址的符号描述） 通过<code>View-&gt;Open subviews-&gt;Names </code>命令打开</p>
+<ol><li>IDA对名称的编码</li></ol>
+<p>   - F 常规函数 IDA认为不属于库函数    - L 库函数    - I 导入的名称 共享库导入的函数名称，没有代码。而库函数的主题在反汇编代码清单中显示    - C 命名代码 已命名的程序指令位置。    - D 数据    - A 字符串数据</p>
+<ol><li>IDA自动生成的名称的前缀含义</li></ol>
+<p>   - sub___xxxx 地址xxxx处的函数    - loc___xxxx 地址xxxx处的一个指令    - byte___xxxx 地址xxxx处的8位数据    - word 16位数据    - dword 32位数据    - unk 大小未知的数据</p>
+<h4 id="11.段窗口">11.段窗口<a class="anchor" href="#11.段窗口" aria-label="本节链接">#</a></h4>
+<p>通过<code>View-&gt;Open subviews-&gt;Segment</code> 命令打开，显示的是在二进制文件中出现的段的简要列表，与节区相对应</p>
+<p><figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_7NJBRAGERTNRTEH.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<blockquote><p>显示的信息包括段名称、起始和结束的虚拟地址以及许可标志 段寄存器 。右键 可以删除，增加，编辑现有段</p></blockquote>
+<h4 id="12.签名窗口">12.签名窗口<a class="anchor" href="#12.签名窗口" aria-label="本节链接">#</a></h4>
+<p>通过<code>View-&gt;Open subviews-&gt;Signature </code>命令打开。ida利用一个巨大的签名库来识别已知的代码块</p>
+<p><figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_B9W6NDM28WCBHV5.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<blockquote><p>经过ida的识别，这个二进制文件应用了vcseh.sig签名，</p></blockquote>
+<p><mark>这里也看不懂喵</mark></p>
+<h4 id="13.类型库窗口">13.类型库窗口<a class="anchor" href="#13.类型库窗口" aria-label="本节链接">#</a></h4>
+<p>通过<code>View-&gt;Open subviews-&gt;TypeLibraryies </code>命令打开</p>
+<p>类型库保存IDA积累的一些信息，即IDA从最常用的编译器的头文件中搜集到的有关预定义数据类型和函数原型的信息</p>
+<h4 id="14.交叉引用窗口">14.交叉引用窗口<a class="anchor" href="#14.交叉引用窗口" aria-label="本节链接">#</a></h4>
+<p> <code>View-&gt;Open subviews-&gt;Cross References tree </code>打开，或者按<code>x</code></p>
+<p>打开窗口时，IDA会确定光标所在位置的函数的“近邻”并生成一个窗口</p>
+<p><figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_FDUPJ9EQNCBGKV6.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<blockquote><p>该窗口显示了所选函数为<code>sub_401160</code>被off_41B9D4从1个位置调用，而它又调用了3个另外的函数。双击任何一行，IDA将立即跳转到反汇编窗口中对应的函数</p></blockquote>
+<h4 id="15.问题窗口">15.问题窗口<a class="anchor" href="#15.问题窗口" aria-label="本节链接">#</a></h4>
+<p><code>View-&gt;Open subviews-&gt;Problems </code>打开问题窗口。包含了IDA在反汇编二进制文件时遇到的困难，以及如何处理这些困难</p>
+<p><figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_TFMGKUPK4N5QSAJ.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<blockquote><p>该窗口显示了问题发生的地址 问题的类型 以及问题的指令</p></blockquote>
+<h3 id="4，-IDA桌面提示和技巧">4， IDA桌面提示和技巧<a class="anchor" href="#4，-IDA桌面提示和技巧" aria-label="本节链接">#</a></h3>
+<ol><li>使用 <code>View -&gt; Open Subviews</code> <strong>恢复</strong>无意中关闭的<strong>数据显示窗口</strong></li><li>使用 <code>Windows -&gt; Reset Desktop</code> 可迅速将桌面<strong>恢复</strong>到<strong>原始布局</strong></li><li>使用 <code>Windows -&gt; Save Desktop</code> <strong>保存</strong>当前的<strong>桌面布局</strong></li><li>用 <code>Windows -&gt; Load Desktop</code> <strong>打开</strong>之前保存的一个<strong>桌面布局</strong></li><li>反汇编窗口（无论是图形视图或列表视图）是唯一一个可以修改其显示字体的窗口，使用 <code>Options -&gt; Font</code> 命令可以设置字体</li></ol>
+<h3 id="5，反汇编窗口操作">5，<strong>反汇编窗口操作</strong><a class="anchor" href="#5，反汇编窗口操作" aria-label="本节链接">#</a></h3>
+<h4 id="1，命名和重命名">1，命名和重命名<a class="anchor" href="#1，命名和重命名" aria-label="本节链接">#</a></h4>
+<h5 id="1，局部变量和参数的重命名">1，局部变量和参数的重命名<a class="anchor" href="#1，局部变量和参数的重命名" aria-label="本节链接">#</a></h5>
+<ol><li>DA中 默认给局部变量命名<code>var_xx</code>,x为相对ebp的偏移.当我们理解了某个局部变量的意义后，可以对变量更改名称，提高反汇编代码的可读性;</li></ol>
+<ol><li>点击<code>var_xx</code>,高亮后按下<code>n</code>键，会弹出命名对话框，输入新的局部变量名(示例中是example)即可；参数为<code>arg_xx</code> x也是偏移,对<code>arg_xx</code>进行同样的操作也可以对参数进行重命名</li></ol>
+<p>   <figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_M6NZXSFV6XCA7H7.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<p>   <figure class="fig"><img src="../assets/img/ida-manual/19.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h5 id="2.地址的重命名">2.地址的重命名<a class="anchor" href="#2.地址的重命名" aria-label="本节链接">#</a></h5>
+<p>点击<code>loc_xx</code> 或者点击左侧地址列表的<code>.text:地址</code>中的地址，会弹出命名对话框，输入新的地址名称即可. 该操作可以显著提高代码的可读性，理清程序的执行流程，例如对于循环结构 可以对指定位置命名<code>LOOPN_CONDITION</code>， <code>LOOPN_BODY</code>， <code>LOOPN_UPDATE</code>；对于分支结构 可以命名<code>IFN_BODY</code>， <code>IFN_END</code>， <code>IFN_ELSE</code>等等</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/20.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/21.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h5 id="3.函数重命名">3.函数重命名<a class="anchor" href="#3.函数重命名" aria-label="本节链接">#</a></h5>
+<p>IDA默认给无法识别的函数命名为<code>sub_xx</code> xx为函数的首地址。可以对函数名按N，对函数进行重命名，提高代码可读性</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/22.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h5 id="4.寄存器重命名">4.寄存器重命名<a class="anchor" href="#4.寄存器重命名" aria-label="本节链接">#</a></h5>
+<p>当我们分析出某个寄存器在某段地址范围内的作用时，可以对寄存器进行命名，给出更符合含义的名称，提高代码的可读性。<mark>对寄存器按下N键，弹出寄存器重命名对话框，输入地址范围，寄存器名，已经更改后的名字，注释，即可修改寄存器名</mark></p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/23.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/24.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h4 id="2，注释">2，注释<a class="anchor" href="#2，注释" aria-label="本节链接">#</a></h4>
+<h5 id="1.常规注释">1.常规注释<a class="anchor" href="#1.常规注释" aria-label="本节链接">#</a></h5>
+<p>在反汇编窗口中按下<code>Shift+;</code>可以对光标所在行添加常规注释</p>
+<p><figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_GTH7QZZREST5THZ.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<h5 id="2.可重复注释">2.可重复注释<a class="anchor" href="#2.可重复注释" aria-label="本节链接">#</a></h5>
+<p>在反汇编窗口中按下<code>;</code>可以对光标所在行添加可重复注释，如果一个位置引用了另一个包含可重复注释的位置，那么该位置也会显示这个可重复注释 在<code>004010A0</code> 即<code>lea eax, [i+i*8]</code>处添加可重复注释 底部jl指令处也出现了该注释</p>
+<p><figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_B7HCT69G9S5R6C5.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<blockquote><p>当一个位置既编写了可重复注释又编写了常规注释时，优先显示常规注释</p></blockquote>
+<h5 id="3.函数注释">3.函数注释<a class="anchor" href="#3.函数注释" aria-label="本节链接">#</a></h5>
+<p>IDA在函数名位置会默认生成<code>;</code>开头的函数注释，该注释包含函数原型的信息，当我们修改函数原型时，会自动修改函数注释</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/25.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h4 id="3.数组操作">3.数组操作<a class="anchor" href="#3.数组操作" aria-label="本节链接">#</a></h4>
+<p>将数组的大小转换为合适的大小，在变量定义处按D转换为数据 然后再按D 转换为不同大小的数据</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/26.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<blockquote><p>可以看下面的快捷键。</p></blockquote>
+<h4 id="4.格式化操作数">4.格式化操作数<a class="anchor" href="#4.格式化操作数" aria-label="本节链接">#</a></h4>
+<ol><li>对指令的操作数按下右键，在弹出的菜单中选择不同的显示模式，可以使操作数以方式显示(包含进制 取相反数等等)，可以通过后缀和图标判断 具体是什么显示模式</li></ol>
+<ol><li>如果确定该操作数是一个宏 右键点击<code>Use standard symbolic constant</code> 弹出对话框 可以选择IDA根据常用的库提前定义好的宏</li></ol>
+<p>   <figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_VYW2ADUCZ2YSRNP.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<p>   <figure class="fig"><img src="../assets/img/ida-manual/27.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h4 id="5.代码和数据的转换反汇编窗口-选中后按下快捷键进行切换">5.代码和数据的转换(反汇编窗口) 选中后按下快捷键进行切换<a class="anchor" href="#5.代码和数据的转换反汇编窗口-选中后按下快捷键进行切换" aria-label="本节链接">#</a></h4>
+<blockquote><p>U undefined 将一个函数全部变成数据</p><p>D 将某一行反汇编指令变成数据 然后按D可以在多种类型中切换</p><p>C 将一部分的数据转换成指令</p><p>A 会以该位置为起点定义一个以<code>\0</code>结尾的字符串类型</p><p>O 将此处定义为一个地址偏移(指针) 将后三个字节的数据和当前字节数据在一起(按照小尾字节序放在一起)</p></blockquote>
+<p>也可以在反汇编窗口处按下鼠标右键进行选择</p>
+<p>IDA添加数据类型 Options->set up data types 勾选其他的数据类型 例如浮点数就是float和double</p>
+<h4 id="6.IDA操作函数">6.IDA操作函数<a class="anchor" href="#6.IDA操作函数" aria-label="本节链接">#</a></h4>
+<figure class="fig"><img src="../assets/img/ida-manual/28.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure>
+<ol><li>修改函数名：在反汇编窗口选中对应行后 按下<strong>n</strong>键，可以修改函数的名称</li></ol>
+<ol><li>修改函数参数：在反汇编窗口选中对应行后 按下<strong>y</strong>键，可以修改函数的声明,包括返回值类型，调用约定，函数名，参数 <em>(参数写...可以改为 变参) </em></li></ol>
+<ol><li>定义函数：在反汇编窗口选中对应行后 按下<strong>ALT+p</strong>键，可以修改函数的具体范围 局部变量区域等等</li></ol>
+<p>   <figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_HXGRCF78328QNAK.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<ol><li>删除函数 函数窗口 选中函数后 按下<strong>Delete</strong>键 或 光标放在函数头按<strong>U</strong></li></ol>
+<ol><li>修改函数范围 在函数窗口选中并按<strong><code>Ctrl+E</code></strong>组合键，或在反汇编窗口的函数内部按<strong>Alt+P</strong>组合键</li></ol>
+<h3 id="6，结构体操作">6，结构体操作<a class="anchor" href="#6，结构体操作" aria-label="本节链接">#</a></h3>
+<h4 id="1.结构体窗口">1.结构体窗口<a class="anchor" href="#1.结构体窗口" aria-label="本节链接">#</a></h4>
+<p><code>(View-&gt;OpenSubview-&gt;Local Types)</code>打开</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/29.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h4 id="2.在ida里添加结构体">2.在ida里添加结构体<a class="anchor" href="#2.在ida里添加结构体" aria-label="本节链接">#</a></h4>
+<h5 id="1.自定义结构体">1.自定义结构体<a class="anchor" href="#1.自定义结构体" aria-label="本节链接">#</a></h5>
+<p>右键<code>Local Types窗口-&gt;add type-&gt;C syntax</code> 在编辑框中直接输入结构体的定义</p>
+<p><figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_SMNK54R38A8FRSZ.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<p>点击OK后就可以在窗口中看到自己定义的结构体数据类型</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/30.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h5 id="2.IDA定义好的官方结构体">2.IDA定义好的官方结构体<a class="anchor" href="#2.IDA定义好的官方结构体" aria-label="本节链接">#</a></h5>
+<p>右键<code>local types窗口-&gt;insert-&gt;import standard structure</code> 选中对应的结构体即可</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/31.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/32.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/33.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h5 id="3.开源库的结构体">3.开源库的结构体<a class="anchor" href="#3.开源库的结构体" aria-label="本节链接">#</a></h5>
+<p>获取包含对应结构体的头文件</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/34.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<p>然后IDA加载该头文件 <code>File-&gt;Load File-&gt;Parse CHeader file</code></p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/35.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/36.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<p>头文件中的结构体会自动进入Local types窗口</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/37.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h5 id="4.PDB中提供的结构体">4.PDB中提供的结构体<a class="anchor" href="#4.PDB中提供的结构体" aria-label="本节链接">#</a></h5>
+<p>如果逆向分析的文件有PDB IDA会自动加载PDB中的结构体，例如逆向微软提供的部分程序，其中的PDB可以从微软的符号服务器中下载，辅助逆向分析。</p>
+<h4 id="3.导入结构体">3.导入结构体<a class="anchor" href="#3.导入结构体" aria-label="本节链接">#</a></h4>
+<h5 id="1，将局部变量识别为寄存器变量">1，将局部变量识别为寄存器变量<a class="anchor" href="#1，将局部变量识别为寄存器变量" aria-label="本节链接">#</a></h5>
+<ol><li>双击对应的局部变量，进入IDA的模拟堆栈视图，然后对局部变量按ALT+Q 或者右键选中Struct var</li></ol>
+<p>   <figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_84XTTETKDRVZYAW.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<ol><li>在弹出的窗口中选中对应的结构体定义，然后反汇编中的会自动将该变量识别为结构体，对应偏移的操作会直接识别为对字段进行操作</li></ol>
+<p>   <figure class="fig"><img src="../assets/img/ida-manual/38.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h5 id="2.将指令的操作数视为结构体偏移，显示对应的字段">2.将指令的操作数视为结构体偏移，显示对应的字段<a class="anchor" href="#2.将指令的操作数视为结构体偏移，显示对应的字段" aria-label="本节链接">#</a></h5>
+<ol><li>点击对应的操作数，右键选择structure offset 或者 按T</li></ol>
+<p>   <figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_X25SWCQHB8SNBPU.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<ol><li>选中对应的字段 并点击OK</li></ol>
+<p>   <figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_UAX8FYYTVKQU2J8.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p>
+<ol><li>IDA会将对应偏移以结构体的字段显示(Point.z)</li></ol>
+<p>   <figure class="fig"><img src="../assets/img/ida-manual/39.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h3 id="7.签名制作">7.签名制作<a class="anchor" href="#7.签名制作" aria-label="本节链接">#</a></h3>
+<p>IDA通过推出<code>Sig</code>文件和<code>MakeSig</code>的工具 可以让IDA载入<code>Sig</code>文件使IDA在分析的过程中可以识别静态库函数</p>
+<h4 id="IDA载入签名文件的流程">IDA载入签名文件的流程<a class="anchor" href="#IDA载入签名文件的流程" aria-label="本节链接">#</a></h4>
+<p><strong><font size = 4>1.获取要创建签名文件的静态库文件（.lib）</font></strong></p>
+<p><strong><font size = 4>2.通过得到的静态库文件生成.pat文件</font></strong></p>
+<p><mark><strong>流程</strong></mark></p>
+<blockquote><p>在<code>IDA安装路径\IDA Professional 9.4\tools\flair</code>路径下打开命令行</p><p>使用<code>path IDA安装路径\IDA Professional 9.4\tools\flair;%path%</code>设置临时环境变量</p><p>使用<code>pcf 库名.lib</code>通过.lib文件生成.pat文件</p></blockquote>
+<p><mark><strong>不同的生成.pat文件的工具</strong></mark></p>
+<blockquote><p><code>pcf</code> -> 处理windows的.lib文件</p><p><code>pelf</code> -> 处理Linux的.o 和 .a静态库文件</p><p><code>pmacho</code> -> 处理Mac OS的.a静态库文件</p></blockquote>
+<p><mark><strong>生成.pat文件的内容</strong></mark></p>
+<blockquote><p>剔除掉绝对地址后库函数的机器码全部拷贝下来</p><p><figure class="fig fig-remote"><img src="https://bbs.kanxue.com/upload/attach/202609/1052075_YWBATG6U9MJU5MA.png" alt="image.png" loading="lazy"><span class="remote-tag">外站图片 · 需联网</span><figcaption>image.png</figcaption></figure></p></blockquote>
+<p>多个库生成一个.pat文件命令:<code>pcf *.lib 文件名.pat</code>将用到的库文件放在一个目录中，一次性处理目录中的所有库文件</p>
+<p><strong><font size = 4>3.通过.pat文件生成.sig文件 使用<code>sigmake .pat文件名 .sig文件名</code> 生成.sig文件 例如<code>sigmake MyMath.pat MyMath.sig</code></font></strong></p>
+<p><strong><mark>签名冲突问题解决</mark></strong></p>
+<p>1.使用-r参数 用后面的名称覆盖前面的名称</p>
+<p>2.减少.lib的个数</p>
+<p>3.手动编辑.exc文件 保留更准确那个</p>
+<blockquote><p>无意义冲突：直接删除开头 4–5 行以 <code>;</code> 开头的注释行，sigmake 会丢弃所有冲突模块</p><p>有意义冲突：保留开头注释行不动，在希望保留的模块行首加 <code>+</code> 号</p></blockquote>
+<p><strong><font size = 4>4.将.sig文件移动到IDA的sig目录中指定指令集的目录下</font></strong></p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/40.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<blockquote><p>其中windows和linux的签名 放到pc目录中</p></blockquote>
+<p><strong><font size = 4>5.IDA通过<code>View-&gt;SubView-&gt;Signature-&gt;Apply New Sig</code>打开签名窗口并添加新的签名文件 在弹出的对话框中选择需要的签名文件</font></strong></p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/41.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h3 id="8.函数调用图">8.函数调用图<a class="anchor" href="#8.函数调用图" aria-label="本节链接">#</a></h3>
+<p>选择<code>View -&gt; Graphs -&gt; function calls </code>打开函数调用图</p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/42.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/ida-manual/43.png" alt="image.png" loading="lazy"><figcaption>image.png</figcaption></figure></p>
+<h3 id="9.搜索功能">9.搜索功能<a class="anchor" href="#9.搜索功能" aria-label="本节链接">#</a></h3>
+<blockquote><p>IDA集成了多种搜索功能供用户使用，都在菜单栏Search中</p></blockquote>
+<h4 id="1.文本搜索">1.文本搜索<a class="anchor" href="#1.文本搜索" aria-label="本节链接">#</a></h4>
+<h2 id="快捷键集合">快捷键集合<a class="anchor" href="#快捷键集合" aria-label="本节链接">#</a></h2>
+<h3 id="搜索类">搜索类<a class="anchor" href="#搜索类" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>快捷键</th><th>功能</th><th>适用场景</th></tr></thead><tbody><tr><td><strong><code>Ctrl+F</code></strong></td><td><strong>快速过滤当前列表</strong></td><td><strong>Strings、Functions、Imports、Exports、Names 等列表窗口</strong>；输入关键词即时筛选，右键可设置区分大小写、全词匹配、正则</td></tr><tr><td><strong><code>Alt+T</code></strong></td><td><strong>文本搜索</strong></td><td><strong>反汇编窗口、伪代码窗口</strong>等代码视图；从当前位置向后查找文本</td></tr><tr><td><code>Ctrl+T</code></td><td>搜索下一个文本</td><td>配合 <code>Alt+T</code> 使用</td></tr><tr><td><code>Alt+B</code></td><td>搜索字节序列</td><td>反汇编/Hex View</td></tr><tr><td><code>Alt+I</code> / <code>Ctrl+I</code></td><td>搜索立即数 / 下一个立即数</td><td>反汇编窗口</td></tr><tr><td><code>Alt+C</code></td><td>搜索下一个代码</td><td>反汇编窗口</td></tr><tr><td><code>Ctrl+D</code></td><td>搜索下一个数据</td><td>反汇编窗口</td></tr></tbody></table></div>
+<blockquote><p><strong>关键区别</strong>：</p><ul><li><strong><code>Ctrl+F</code> = 列表过滤器</strong>，在 Strings / Functions 这类长列表里“大海捞针”最顺手。</li><li><strong><code>Alt+T</code> = 代码文本搜索</strong>，在反汇编或伪代码里找字符串、常量、助记符时用它。</li><li>在反汇编/伪代码窗口按 <code>Ctrl+F</code> 通常不会执行你期望的全文搜索，这是正常现象。</li></ul></blockquote>
+<hr>
+<h3 id="导航与视图">导航与视图<a class="anchor" href="#导航与视图" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>快捷键</th><th>功能</th></tr></thead><tbody><tr><td><code>Space</code></td><td>图形视图 ↔ 文本视图切换</td></tr><tr><td><code>Enter</code></td><td>跟进函数 / 跳转目标 / 操作数</td></tr><tr><td><code>Alt+Enter</code></td><td>在新窗口中打开跳转目标</td></tr><tr><td><code>Esc</code></td><td>返回上一个位置</td></tr><tr><td><code>Ctrl+Enter</code></td><td>前进到下一个位置</td></tr><tr><td><code>G</code></td><td>跳转到指定地址</td></tr><tr><td><code>Ctrl+L</code></td><td>按名称跳转</td></tr><tr><td><code>Ctrl+P</code></td><td>按名称跳转到函数</td></tr><tr><td><code>Ctrl+E</code></td><td>跳转到程序入口点</td></tr><tr><td><code>Ctrl+S</code></td><td>跳转到段</td></tr><tr><td><code>Tab</code></td><td>反汇编 ↔ 伪代码同址切换</td></tr></tbody></table></div>
+<hr>
+<h3 id="交叉引用">交叉引用<a class="anchor" href="#交叉引用" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>快捷键</th><th>功能</th></tr></thead><tbody><tr><td><code>X</code></td><td>谁引用了此处（爬调用链核心）</td></tr><tr><td><code>Ctrl+X</code></td><td>此处引用了谁</td></tr><tr><td><code>Ctrl+J</code></td><td>仅查看跳转类交叉引用</td></tr></tbody></table></div>
+<hr>
+<aside class="callout c-tip"><p class="callout-title">补充：先分清要找哪个方向</p><div class="callout-body"><p>想找「谁调用了当前函数」，就看指向它的引用。想知道「当前函数调用了谁」，就从函数里的调用指令跟过去。比如 main 调用 print_score：从 print_score 看传入引用，可以回到 main 里的调用点。</p></div></aside>
+<h3 id="重命名、类型与结构体">重命名、类型与结构体<a class="anchor" href="#重命名、类型与结构体" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>快捷键</th><th>功能</th></tr></thead><tbody><tr><td><code>N</code></td><td>重命名函数 / 变量 / 标签</td></tr><tr><td><code>Y</code></td><td>设置类型（函数原型 / 栈变量 / 全局变量）</td></tr><tr><td><code>Alt+Q</code></td><td>将结构体应用到操作数</td></tr><tr><td><code>T</code></td><td>强制解释为结构体 / 选择 union 成员</td></tr><tr><td><code>Shift+F1</code></td><td>打开 Local Types</td></tr><tr><td><code>Ctrl+K</code></td><td>编辑栈变量 / 打开栈变量窗口</td></tr><tr><td><code>Alt+P</code></td><td>编辑函数属性</td></tr></tbody></table></div>
+<hr>
+<h3 id="数据-代码切换">数据 / 代码切换<a class="anchor" href="#数据-代码切换" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>快捷键</th><th>功能</th></tr></thead><tbody><tr><td><code>U</code></td><td>Undefine，转化为原始字符</td></tr><tr><td><code>C</code></td><td>强制转为代码</td></tr><tr><td><code>D</code></td><td>转为数据；反复按在 byte/word/dword/qword 间循环</td></tr><tr><td><code>A</code></td><td>转为 ASCII 字符串</td></tr><tr><td><code>*</code></td><td>定义数组</td></tr><tr><td><code>Q</code> / <code>H</code> / <code>B</code> / <code>R</code></td><td>操作数切换为十六进制 / 十进制 / 二进制 / 字符</td></tr><tr><td><code>O</code></td><td>立即数改为偏移</td></tr></tbody></table></div>
+<hr>
+<h3 id="注释">注释<a class="anchor" href="#注释" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>快捷键</th><th>功能</th></tr></thead><tbody><tr><td><code>:</code></td><td>普通注释</td></tr><tr><td><code>;</code></td><td>Repeatable 注释，所有引用处都显示</td></tr><tr><td><code>Ins</code> / <code>Shift+Ins</code></td><td>在当前行前 / 后插入行</td></tr></tbody></table></div>
+<hr>
+<h3 id="反编译Hex-Rays">反编译（Hex-Rays）<a class="anchor" href="#反编译Hex-Rays" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>快捷键</th><th>功能</th></tr></thead><tbody><tr><td><code>F5</code></td><td>生成 / 刷新伪代码</td></tr><tr><td><code>Tab</code></td><td>伪代码与反汇编同址切换</td></tr><tr><td><code>Ctrl+F5</code></td><td>将反编译结果输出为 C 文件</td></tr><tr><td><code>Ctrl+↑ / ↓</code></td><td>伪代码中在上 / 下表达式间跳转</td></tr><tr><td><code>Ctrl+O</code></td><td>修改变量类型</td></tr></tbody></table></div>
+<hr>
+<h3 id="调试">调试<a class="anchor" href="#调试" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>快捷键</th><th>功能</th></tr></thead><tbody><tr><td><code>F2</code></td><td>切换断点</td></tr><tr><td><code>F9</code></td><td>启动调试进程</td></tr><tr><td><code>Ctrl+F2</code></td><td>终止进程</td></tr><tr><td><code>F7</code> / <code>F8</code></td><td>单步进入 / 单步跳过</td></tr><tr><td><code>Ctrl+F7</code></td><td>运行至返回</td></tr><tr><td><code>F4</code></td><td>运行到光标处</td></tr><tr><td><code>Ctrl+Alt+B</code></td><td>断点列表</td></tr><tr><td><code>Ctrl+Alt+S</code></td><td>调用栈</td></tr></tbody></table></div>
+<hr>
+<h3 id="常用子视图">常用子视图<a class="anchor" href="#常用子视图" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>快捷键</th><th>子视图</th></tr></thead><tbody><tr><td><code>Shift+F12</code></td><td>Strings 字符串窗口</td></tr><tr><td><code>Shift+F3</code></td><td>Functions 函数窗口</td></tr><tr><td><code>Shift+F4</code></td><td>Names 名称窗口</td></tr><tr><td><code>Shift+F1</code></td><td>Local Types</td></tr><tr><td><code>Shift+F9</code></td><td>Structures</td></tr><tr><td><code>Shift+F5</code></td><td>Signatures</td></tr><tr><td><code>Shift+F7</code></td><td>Segments</td></tr></tbody></table></div>
+<hr>
+<h3 id="书签与杂项">书签与杂项<a class="anchor" href="#书签与杂项" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>快捷键</th><th>功能</th></tr></thead><tbody><tr><td><code>Alt+M</code></td><td>标记书签</td></tr><tr><td><code>Ctrl+M</code></td><td>跳转到书签</td></tr><tr><td><code>Ctrl+Shift+M</code></td><td>书签窗口</td></tr><tr><td><code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code></td><td>撤销 / 重做</td></tr><tr><td><code>Ctrl+S</code></td><td>保存 IDB 数据库</td></tr><tr><td><code>Alt+L</code></td><td>开始块选择</td></tr><tr><td><code>?</code></td><td>打开计算器</td></tr><tr><td><code>Alt+X</code></td><td>退出 IDA</td></tr></tbody></table></div>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#1，IDA启动流程">1，IDA启动流程</a></li><li class="lvl-3"><a href="#2，IDA桌面">2，IDA桌面</a></li><li class="lvl-3"><a href="#3，IDA各个窗口介绍">3， IDA各个窗口介绍</a></li><li class="lvl-3"><a href="#4，-IDA桌面提示和技巧">4， IDA桌面提示和技巧</a></li><li class="lvl-3"><a href="#5，反汇编窗口操作">5， 反汇编窗口操作</a></li><li class="lvl-3"><a href="#6，结构体操作">6，结构体操作</a></li><li class="lvl-3"><a href="#7.签名制作">7.签名制作</a></li><li class="lvl-3"><a href="#8.函数调用图">8.函数调用图</a></li><li class="lvl-3"><a href="#9.搜索功能">9.搜索功能</a></li><li class="lvl-2"><a href="#快捷键集合">快捷键集合</a></li><li class="lvl-3"><a href="#搜索类">搜索类</a></li><li class="lvl-3"><a href="#导航与视图">导航与视图</a></li><li class="lvl-3"><a href="#交叉引用">交叉引用</a></li><li class="lvl-3"><a href="#重命名、类型与结构体">重命名、类型与结构体</a></li><li class="lvl-3"><a href="#数据-代码切换">数据 / 代码切换</a></li><li class="lvl-3"><a href="#注释">注释</a></li><li class="lvl-3"><a href="#反编译Hex-Rays">反编译（Hex Rays）</a></li><li class="lvl-3"><a href="#调试">调试</a></li><li class="lvl-3"><a href="#常用子视图">常用子视图</a></li><li class="lvl-3"><a href="#书签与杂项">书签与杂项</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

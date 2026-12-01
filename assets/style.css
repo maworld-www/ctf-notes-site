@@ -345,3 +345,49 @@ pre.code code { background: none; padding: 0; font-size: inherit; }
   pre.code { font-size: .8rem; }
   .toc { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: .8rem; }
 }
+
+/* ================= 扩站版新增 ================= */
+/* 归档页标记 */
+.badge-archive {
+  font-family: var(--mono); font-size: .7rem; margin-left: .5rem; padding: .08rem .4rem;
+  border-radius: 4px; white-space: nowrap;
+  background: color-mix(in srgb, var(--accent-2) 20%, transparent);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 42%, transparent);
+}
+.archive-banner {
+  border-left-color: var(--accent-2) !important;
+  background: color-mix(in srgb, var(--accent-2) 9%, var(--bg-card)) !important;
+  margin: 0 0 1.6rem;
+}
+.archive-banner p { margin: .3rem 0; }
+
+/* 外站图片标记 */
+.remote-tag {
+  display: inline-block; font-family: var(--mono); font-size: .72rem;
+  color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 30%, transparent);
+  padding: 0 .35rem; border-radius: 4px; margin-top: .35rem;
+}
+.fig-remote img { border-style: dashed; }
+
+/* 代码块头部说明 */
+.code-head { justify-content: space-between; }
+.code-note { font-family: var(--sans); font-size: .74rem; color: var(--fg-mute); }
+
+/* 提示框补充类型 */
+.c-question { border-left-color: #7cc4ff; background: color-mix(in srgb, #7cc4ff 8%, var(--bg-card)); }
+.c-info { border-left-color: var(--accent-3); background: color-mix(in srgb, var(--accent-3) 8%, var(--bg-card)); }
+.c-danger { border-left-color: #ff6b6b; background: color-mix(in srgb, #ff6b6b 9%, var(--bg-card)); }
+.c-quote { border-left-color: var(--fg-mute); }
+.c-important { border-left-color: #ff9f43; background: color-mix(in srgb, #ff9f43 8%, var(--bg-card)); }
+
+/* 公式 */
+.math-block { margin: 1.3rem 0; overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
+.math-block .katex-display { margin: 0; }
+.doc-body .katex { font-size: 1.03em; }
+.math-fallback { color: var(--accent-2); font-family: var(--mono); }
+
+/* 锚点跳转链接 */
+.anchor-link { border-bottom: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); }
+.pending-tag { vertical-align: baseline; }

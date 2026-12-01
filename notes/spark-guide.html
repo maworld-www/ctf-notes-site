@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark 知识总结 · 专题导航 · 逆向笔记站</title>
+<meta name="description" content="原始 summary 的 22 节分别落到哪篇笔记，以及哪些解释保留原话。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reverse.html">逆向工程</a><span>/</span><span class="cur">Spark 知识总结 · 专题导航</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>Spark 知识总结 · 专题导航</h1>
+    <p class="lede">原始 summary 的 22 节分别落到哪篇笔记，以及哪些解释保留原话。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=%E7%B4%A2%E5%BC%95">#索引</a></li><li><a href="../search.html?tag=%E4%B8%93%E9%A2%98%E5%AF%BC%E8%88%AA">#专题导航</a></li><li><a href="../search.html?tag=spark">#spark</a></li><li><a href="../search.html?tag=%E5%BD%92%E6%A1%A3">#归档</a></li></ul>
+    <p class="muted small">来源：桌面《spark知识总结.md》原文的导航重排</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>来源：桌面《spark知识总结.md》。原稿是一份 22 节的速查 summary，内容已经按主题拆进几篇笔记；本页负责<strong>指路</strong>，并把原稿里那些「还没有专门笔记承接、但有独立价值」的解释按原话保留下来。</p>
+<aside class="callout c-tip"><p class="callout-title">怎么用这一页</p><div class="callout-body"><p>想复习某个知识点 → 先看下面的对照表跳到对应笔记；想找原稿里那些口语化的解释（尤其是脱壳流程与壳的分类）→ 直接看「保留原话」一节。</p></div></aside>
+<h3 id="原稿-22-节-→-现在去哪里读">原稿 22 节 → 现在去哪里读<a class="anchor" href="#原稿-22-节-→-现在去哪里读" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>原稿节</th><th>主题</th><th>去向</th></tr></thead><tbody><tr><td>1</td><td>Windows 和 Linux 的参数调用约定</td><td><a class="xlink" href="calling-conventions.html">x86-64 调用约定入门</a></td></tr><tr><td>2</td><td>PE 文件的节区</td><td><a class="xlink" href="pe-sections.html">PE 节区与 ELF 标识</a> / <a class="xlink" href="windows-pe-basics.html">Windows 逆向基础</a></td></tr><tr><td>3</td><td>ELF 文件用 <code>file</code> 输出的含义</td><td><a class="xlink" href="pe-sections.html">PE 节区与 ELF 标识</a></td></tr><tr><td>4</td><td>UPX 运行原理</td><td><a class="xlink" href="upx-guide.html">UPX 使用手册</a>（原理段）+ 本页保留原话</td></tr><tr><td>5</td><td>手动脱壳的流程（upx）</td><td><strong>本页保留原话</strong>（尚无专题笔记承接）</td></tr><tr><td>6</td><td>导入表导出表</td><td><a class="xlink" href="windows-pe-basics.html">Windows 逆向基础</a></td></tr><tr><td>7</td><td>小端序和大端序</td><td><a class="xlink" href="endianness-bitmask.html">字节序与位掩码</a></td></tr><tr><td>8</td><td>什么是掩码，为什么要掩码</td><td><a class="xlink" href="endianness-bitmask.html">字节序与位掩码</a></td></tr><tr><td>9</td><td>如何关闭内存地址随机化</td><td><strong>本页保留原话</strong> + <a class="xlink" href="gdb-basics.html">GDB 基础调试</a></td></tr><tr><td>10</td><td>DLL</td><td><a class="xlink" href="windows-pe-basics.html">Windows 逆向基础</a></td></tr><tr><td>11</td><td>文件对齐 / 内存对齐</td><td><a class="xlink" href="windows-pe-basics.html">Windows 逆向基础</a></td></tr><tr><td>12–13</td><td>什么是壳 / 壳的分类</td><td><a class="xlink" href="upx-guide.html">UPX 使用手册</a>（概念）+ <strong>本页保留原话</strong>（分类表）</td></tr><tr><td>14</td><td>RC4 的加密算法</td><td><a class="xlink" href="crypto-stream.html">加密与流密码</a> + 本页保留原话（含 Python 实现）</td></tr><tr><td>15–16</td><td>ASCII 转换、Base64 的 Python 实现</td><td><a class="xlink" href="encoding-base64.html">字符编码与 Base64</a>（原稿这两节只有标题，正文为空）</td></tr><tr><td>17</td><td>APK 文件的逆向基础流程</td><td><a class="xlink" href="android-jni.html">Android ABI 与 JNI 基础</a></td></tr><tr><td>18</td><td><code>native</code> 关键字表示什么</td><td><a class="xlink" href="android-jni.html">Android ABI 与 JNI 基础</a></td></tr><tr><td>19</td><td>APK 里 <code>lib/</code> 下多个 ABI 的区别</td><td><a class="xlink" href="android-jni.html">Android ABI 与 JNI 基础</a></td></tr><tr><td>20</td><td>JNI 符号命名规则</td><td><a class="xlink" href="android-jni.html">Android ABI 与 JNI 基础</a>（基本规则）+ 本页保留原话（进阶编码表）</td></tr><tr><td>21–22</td><td>JNI 是什么 / 为什么多两个参数</td><td><a class="xlink" href="android-jni.html">Android ABI 与 JNI 基础</a></td></tr></tbody></table></div>
+<h3 id="保留原话">保留原话<a class="anchor" href="#保留原话" aria-label="本节链接">#</a></h3>
+<p>以下内容按原稿文字保留，只调整了标题层级以便在本页阅读。</p>
+<h4 id="4.-UPX-运行原理">4. UPX 运行原理<a class="anchor" href="#4.-UPX-运行原理" aria-label="本节链接">#</a></h4>
+<ol><li><strong>壳代码执行</strong>：先跑壳，在内存中开辟空间，把原始程序解压到内存。</li><li><strong>修复导入表</strong>：动态加载原程序需要的 DLL，填充原始程序的导入表。</li><li><strong>尾跳转</strong>：壳结束时用一个 <code>jmp</code> 跳到<strong>原程序入口点</strong>。</li><li><strong>执行原程序</strong>：CPU 开始执行原始代码。</li></ol>
+<blockquote><p>结论：<strong>"解压"只在运行时发生，所以加壳程序必须动态调试</strong>。</p></blockquote>
+<h4 id="5.-手动脱壳的流程upx">5. 手动脱壳的流程（upx）<a class="anchor" href="#5.-手动脱壳的流程upx" aria-label="本节链接">#</a></h4>
+<p>找到程序入口点 → dump 内存 → 修复导入表</p>
+<p><strong>1> 找程序入口点（ESP 定律 + 手工回溯）</strong></p>
+<p>ESP 定律原理：<strong>栈平衡的反向利用</strong>。壳入口处栈顶存着"某个重要值"，跳 OEP 前一定会 <code>pop/ret</code> 取走它。所以监视"栈顶 8 字节被读走"，命中点往后找就能看到 <code>jmp</code>。</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">asm</span></div><pre class="code"><code>bph rsp, rw        ; 把 [RSP] 当数据断点，监视读/写</code></pre></div>
+<p>断点失效时，可以改为<strong>手工往下翻，找一连串出栈 + 后续 jmp</strong>，在其上一步下断点，单步 <code>F7</code> 步入 <code>jmp</code>，进入后立刻再下断点。</p>
+<p><strong>2> x64dbg 三种断点</strong></p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>怎么设</th><th>特点</th></tr></thead><tbody><tr><td>软件断点</td><td>选中行 <code>F2</code> / <code>bp 地址</code></td><td>数量无限，但<strong>会改内存字节</strong>，壳自校验会发现</td></tr><tr><td>硬件断点</td><td><code>bph 地址, 类型</code></td><td>只有 <strong>4 个</strong>，不改内存，<strong>可监视读/写</strong></td></tr><tr><td>内存断点</td><td>右键 → 内存访问/写入</td><td>粒度是<strong>整页 4KB</strong>，一罩一大片</td></tr><tr><td>单步</td><td><code>F7</code> 步入 / <code>F8</code> 步过</td><td>最细但慢，<strong>跟尾跳转只能用 F7</strong></td></tr></tbody></table></div>
+<p><strong>3> dump</strong></p>
+<p><code>Scylla</code> 得到内存快照。得到的文件<strong>一般不能运行</strong>，但没有影响（我们要的是代码）。</p>
+<aside class="callout c-warning"><p class="callout-title">原稿的自我提醒</p><div class="callout-body"><p>（这里我并不是很会，后续还需要继续学习这方面的知识，<strong>特别是导入表的修复，和如何判断 dump 后程序代码完整性</strong>）</p></div></aside>
+<h4 id="9.-如何关闭内存地址随机化">9. 如何关闭内存地址随机化<a class="anchor" href="#9.-如何关闭内存地址随机化" aria-label="本节链接">#</a></h4>
+<p>在 <code>gdb</code> 里面关：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>set disable-randomization on</code></pre></div>
+<blockquote><p><strong>gdb 默认就在关</strong>，所以很多时候"没关也固定"是因为 gdb 帮你关了。</p></blockquote>
+<h4 id="12.-什么是壳？">12. 什么是壳？<a class="anchor" href="#12.-什么是壳？" aria-label="本节链接">#</a></h4>
+<p>壳 = 在原程序外面套的一段"先运行的代码"。它负责在内存中把原程序还原出来，然后跳过去执行。</p>
+<blockquote><p><strong>壳不是"加密整个文件"，而是"在文件里插入了一段开机自启的外壳程序"。</strong> 原程序还在文件里，只是被压缩/加密了，解压的钥匙和方法都在壳的代码里。</p></blockquote>
+<h4 id="13.-壳的分类">13. 壳的分类<a class="anchor" href="#13.-壳的分类" aria-label="本节链接">#</a></h4>
+<p><strong>按目的分</strong></p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>目的</th><th>脱壳难度</th><th>代表</th></tr></thead><tbody><tr><td><strong>压缩壳</strong></td><td>减小体积</td><td><strong>低</strong>（有通用脱壳器）</td><td>UPX、ASPack、PECompact、MPRESS、FSG、nPack</td></tr><tr><td><strong>加密/保护壳</strong></td><td>防逆向</td><td><strong>中～高</strong></td><td>ASProtect、Armadillo、Obsidium、Enigma、Safengine</td></tr><tr><td><strong>虚拟机壳（代码虚拟化）</strong></td><td>把 x86 代码翻译成自定义字节码，用解释器跑</td><td><strong>极高</strong></td><td>VMProtect、Code Virtualizer、Themida 的虚拟化模式</td></tr></tbody></table></div>
+<p><strong>按层数分</strong></p>
+<ul><li><strong>单层壳</strong>：一层解压/解密</li><li><strong>多层壳</strong>：壳里套壳（<code>ASPack → UPX → ...</code>），需要逐层脱</li><li><strong>壳 + 加密段落</strong>：壳只解压，关键函数另外加密（SMC，自修改代码）——<strong>脱了壳还得再解一层</strong></li></ul>
+<p><strong>一个容易混淆的东西：打包器（packer/installer）</strong></p>
+<div class="table-wrap"><table><thead><tr><th></th><th>壳</th><th>打包器</th></tr></thead><tbody><tr><td>目标</td><td>把<strong>一个</strong>可执行文件包起来</td><td>把<strong>多个文件/脚本</strong>打成一个包</td></tr><tr><td>运行时</td><td>解压到内存</td><td><strong>解压到磁盘临时目录</strong>再运行</td></tr><tr><td>例子</td><td>UPX</td><td>PyInstaller、Enigma Virtual Box、自解压 EXE、MSI</td></tr></tbody></table></div>
+<h4 id="14.-RC4-的加密算法">14. RC4 的加密算法<a class="anchor" href="#14.-RC4-的加密算法" aria-label="本节链接">#</a></h4>
+<blockquote><p>RC4 是<strong>对称密码、流密码</strong>。他的核心是一个 256 字节的 <strong>S 盒</strong>（S-Box，一个 0~255 的置换）+ 两个下标 i、j</p></blockquote>
+<p><strong>他的原理是：</strong>用密钥把 0~255 的"顺序表"打乱成一张伪随机置换表，然后像从这张表里"随机抽牌"一样，一字节一字节地抽出密钥流，与明文异或。</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">python</span></div><pre class="code"><code>def RC4(key, data):
+    #key/data 都传 bytes，返回 bytes。加解密同一函数
+    S = list(range(256))                          # S 盒
+    v9 = 0
+    for i in range(256):
+        v9 = (S[i] + v9 + key[i % len(key)]) &amp; 0xFF
+        v6 = S[i]
+        S[i] = S[v9]
+        S[v9] = v6
+    out = bytearray()
+    v9 = 0
+    i = 0
+    for j in range(len(data)):
+        i = (i + 1) &amp; 0xFF
+        v9 = (S[i] + v9) &amp; 0xFF
+        v7 = S[i]
+        S[i] = S[v9]
+        S[v9] = v7
+        out.append(data[j] ^ S[(S[i] + v9) &amp; 0xFF])
+    return bytes(out)</code></pre></div>
+<h4 id="20.-JNI-符号命名规则的进阶部分">20. JNI 符号命名规则的进阶部分<a class="anchor" href="#20.-JNI-符号命名规则的进阶部分" aria-label="本节链接">#</a></h4>
+<p>静态注册的基本形式是 <code>Java_&lt;包名，点转下划线&gt;_&lt;类名&gt;_&lt;方法名&gt;</code>。原稿还记了这几条编码规则：</p>
+<div class="table-wrap"><table><thead><tr><th>情况</th><th>编码方式</th></tr></thead><tbody><tr><td>包名里的 <code>.</code></td><td>→ <code>_</code></td></tr><tr><td>名字里本身有 <code>_</code></td><td>→ <code>_1</code></td></tr><tr><td>有 <code>;</code> <code>[</code> 等特殊字符</td><td>→ <code>_2</code> <code>_3</code> 等</td></tr><tr><td><strong>方法重载</strong></td><td>后缀 <code>__&lt;参数签名&gt;</code>，如 <code>Java_pkg_Cls_foo__ILjava_lang_String_2</code></td></tr></tbody></table></div>
+<blockquote><p>完整的基本规则与动态注册（<code>RegisterNatives</code>）见 <a class="xlink" href="android-jni.html">Android ABI 与 JNI 基础</a>。</p></blockquote>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#原稿-22-节-→-现在去哪里读">原稿 22 节 → 现在去哪里读</a></li><li class="lvl-3"><a href="#保留原话">保留原话</a></li></ul></nav>
+  </div>
+</article>
+<section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="calling-conventions.html">x86-64 调用约定入门</a></h3><p class="muted small">Windows 用 RCX/RDX/R8/R9，Linux 用 RDI/RSI/RDX/RCX/R8/R9。</p></li><li><h3><a href="pe-sections.html">PE 节区与 ELF 标识</a></h3><p class="muted small">节区含义速查，以及 `file` 输出里 PIE / stripped / dynamically linked 的含义。</p></li><li><h3><a href="windows-pe-basics.html">Windows 逆向基础：从 PE 文件到函数调用</a></h3><p class="muted small">拿到一个 EXE，先看导入、再看导出，最后回到调用点跟参数。</p></li><li><h3><a href="upx-guide.html">UPX 使用手册</a></h3><p class="muted small">压缩后的可执行文件为什么还能跑，壳与安装包有什么区别。</p></li><li><h3><a href="endianness-bitmask.html">字节序与位掩码</a></h3><p class="muted small">小端与大端的字节排列，掩码选位，以及 Python 为什么需要掩码。</p></li><li><h3><a href="gdb-basics.html">GDB 基础调试</a></h3><p class="muted small">启动运行、断点管理、单步与流程控制、寄存器/内存/栈查看。</p></li><li><h3><a href="crypto-stream.html">加密与流密码</a></h3><p class="muted small">RC4 属于哪一类，种子与伪随机序列怎么理解。</p></li><li><h3><a href="encoding-base64.html">字符编码与 Base64</a></h3><p class="muted small">从字符到字节，再到 Base64 的表示形式。</p></li><li><h3><a href="android-jni.html">Android ABI 与 JNI 基础</a></h3><p class="muted small">APK 里的 lib/ 多 ABI、native 与 JNI、符号命名与显式注册。</p></li></ul></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

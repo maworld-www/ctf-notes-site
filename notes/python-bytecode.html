@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPython 字节码与 pyc 缓存 · 逆向笔记站</title>
+<meta name="description" content="源码 → 代码对象 → 字节码 → pyc：分层理解 Python 逆向。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reverse.html">逆向工程</a><span>/</span><span class="cur">CPython 字节码与 pyc 缓存</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>CPython 字节码与 pyc 缓存</h1>
+    <p class="lede">源码 → 代码对象 → 字节码 → pyc：分层理解 Python 逆向。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=Python">#Python</a></li><li><a href="../search.html?tag=pyc">#pyc</a></li><li><a href="../search.html?tag=%E5%AD%97%E8%8A%82%E7%A0%81">#字节码</a></li><li><a href="../search.html?tag=CPython">#CPython</a></li></ul>
+    <p class="muted small">来源：《神衣鲜血》未完稿中的 pyc 解释</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>来源：《神衣鲜血》未完稿中已有的 pyc 解释。</p>
+<aside class="callout c-example"><p class="callout-title">这个可以用来干什么？</p><div class="callout-body"><p>你原笔记说，拿到 pyc，第一件事是确认「它是哪个版本编的」。比如想把自己写的 print("hi") 和字节码对照，就先用匹配的 CPython 版本。不同版本可能用不同的指令来表示同一次调用。</p></div></aside>
+<p>原笔记把字节码解释为「给 Python 虚拟机看的指令」。以 CPython 为例，源码先编译成代码对象，解释器执行其中的字节码。代码对象还保存常量、名字等信息。常见的 pyc 文件由缓存头和序列化的代码对象组成。</p>
+<div class="table-wrap"><table><thead><tr><th>层次</th><th>放的是什么</th><th>谁负责处理</th></tr></thead><tbody><tr><td>Python 源码</td><td>可供人阅读的文本</td><td>CPython 编译过程</td></tr><tr><td>字节码</td><td>表示加载常量、调用函数等操作的指令</td><td>CPython 解释器</td></tr><tr><td>pyc 缓存</td><td>缓存头及序列化后的代码对象</td><td>CPython 导入与加载逻辑</td></tr></tbody></table></div>
+<aside class="callout c-example"><p class="callout-title">从简单表达式理解字节码</p><div class="callout-body"><p>读到源码 print("hi") 时，可以先用「取得 print」「加载字符串」「调用」三个动作理解它。具体操作码、指令布局和调用细节可能因 CPython 版本而不同，所以阅读输出时先确认版本。</p></div></aside>
+<aside class="callout c-warning"><p class="callout-title">缓存头和版本</p><div class="callout-body"><p>文件头的魔数有助于识别字节码格式。缓存校验信息依格式而定，可能采用时间戳和源文件大小，也可能采用哈希。不要把某一种头部布局套用到所有 pyc。</p></div></aside>
+    </div>
+    
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

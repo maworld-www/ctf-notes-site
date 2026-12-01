@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDA 使用过程中的常见问题 · 逆向笔记站</title>
+<meta name="description" content="图形视图报错的处理，以及花指令为什么让反汇编难读。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/tools.html">工具与命令</a><span>/</span><span class="cur">IDA 使用过程中的常见问题</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>IDA 使用过程中的常见问题</h1>
+    <p class="lede">图形视图报错的处理，以及花指令为什么让反汇编难读。</p>
+    
+<div class="meta-row">
+  <span class="chip">工具与命令</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=IDA">#IDA</a></li><li><a href="../search.html?tag=%E5%9B%BE%E5%BD%A2%E8%A7%86%E5%9B%BE">#图形视图</a></li><li><a href="../search.html?tag=%E6%8E%92%E9%94%99">#排错</a></li><li><a href="../search.html?tag=%E8%8A%B1%E6%8C%87%E4%BB%A4">#花指令</a></li></ul>
+    <p class="muted small">来源：桌面笔记（站点副本，1 张截图已遮挡）</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<blockquote><p><strong>来源说明</strong> 本文由本地既有笔记迁移入库，原件保留在： <code>桌面/笔记/ida使用过程中常见问题.md</code> 迁移时仅做三处改动：补 front matter、把 5 张图片的绝对路径改为库内相对路径 <code>图片/</code>、追加「关联」小节。正文内容未改写。</p><p><strong>关联题解</strong>：<span class="pending" title="本站尚未收录该笔记">bbxor 逆向题解<span class="pending-tag">暂未收录</span></span> —— 那篇题解的静态分析全程依赖 IDA 的 F5 伪代码与「双击变量跳转」，本文记录的问题处置正是同一套工作流里会遇到的。</p></blockquote>
+<h3 id="The-graph-is-too-big函数太大不能转化为图像视图">The graph is too big（函数太大不能转化为图像视图）<a class="anchor" href="#The-graph-is-too-big函数太大不能转化为图像视图" aria-label="本节链接">#</a></h3>
+<p>想用 graph 模式看函数反汇编的图像视图时</p>
+<p><figure class="fig"><img src="../assets/img/ida-faq/1.png" alt="请添加图片描述" loading="lazy"><figcaption>请添加图片描述</figcaption></figure></p>
+<p>有报错框弹出。</p>
+<p><figure class="fig"><img src="../assets/img/ida-faq/2.png" alt="请添加图片描述" loading="lazy"><figcaption>请添加图片描述</figcaption></figure></p>
+<p>这时找到了这个设置，改为 999999</p>
+<p><figure class="fig"><img src="../assets/img/ida-faq/3.png" alt="请添加图片描述" loading="lazy"><figcaption>请添加图片描述</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/ida-faq/4.png" alt="请添加图片描述" loading="lazy"><figcaption>请添加图片描述</figcaption></figure></p>
+<p>按确定后，回 IDA 主界面。再次尝试用图形模式查看反汇编代码。</p>
+<p><figure class="fig"><img src="../assets/img/ida-faq/5.png" alt="image-20261102230507440" loading="lazy"><figcaption>image-20261102230507440</figcaption></figure></p>
+<p>这次可以了喵</p>
+<h3 id="花指令导致反汇编难读">花指令导致反汇编难读<a class="anchor" href="#花指令导致反汇编难读" aria-label="本节链接">#</a></h3>
+<p><strong>什么时候会遇到？</strong> 比如 IDA 的反汇编图出现看不懂的分支，伪代码里的变量或栈变化前后对不上。这时先记下异常发生的位置，回到反汇编视图，分开看「工具画了什么」和「哪些分支有证据表明确实会执行」。</p>
+<p>原题解里这句可以直接用：<strong>花指令让同一段字节存在「两套都合法的断句方式」</strong>。x86 指令长度不固定，从不同位置开始读同一串字节，可能划出不同的指令边界。这能解释为什么工具输出有时会突然难读。不过，图画得奇怪也可能有其他原因，仅凭这个现象无法判断一定是花指令。</p>
+<p>具体的阅读思路见<span class="pending" title="本站尚未收录该笔记">汇编语言<span class="pending-tag">暂未收录</span></span>，里面也有回到《提瓦特委托局·二》的链接。</p>
+<h3 id="关联">关联<a class="anchor" href="#关联" aria-label="本节链接">#</a></h3>
+<ul><li>实战题解：<span class="pending" title="本站尚未收录该笔记">bbxor 逆向题解<span class="pending-tag">暂未收录</span></span></li><li>知识索引：<span class="pending" title="本站尚未收录该笔记">知识索引<span class="pending-tag">暂未收录</span></span></li><li>通用能力索引：<span class="pending" title="本站尚未收录该笔记">07-工具使用<span class="pending-tag">暂未收录</span></span></li></ul>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#The-graph-is-too-big函数太大不能转化为图像视图">The graph is too big（函数太大不能转化为图像视图）</a></li><li class="lvl-3"><a href="#花指令导致反汇编难读">花指令导致反汇编难读</a></li><li class="lvl-3"><a href="#关联">关联</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

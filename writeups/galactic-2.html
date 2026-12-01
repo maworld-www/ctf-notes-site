@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>银河售后中心·二：黑塔女士，别转了 · 逆向笔记站</title>
+<meta name="description" content="Java 层与 native 层配合校验，跟到 libmaintenance.so。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html">按内容预览</a>
+      <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../events/index.html">按赛事浏览</a><span>/</span><a href="../events/spark-2026.html">spark 2026</a><span>/</span><span class="cur">银河售后中心·二：黑塔女士，别转了</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>银河售后中心·二：黑塔女士，别转了</h1>
+    <p class="lede">Java 层与 native 层配合校验，跟到 libmaintenance.so。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  <span class="chip chip-alt">赛事 · spark 2026</span>
+  <span class="chip chip-ghost">难度 · 进阶</span>
+  <span class="chip chip-ghost">已解出</span>
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=APK">#APK</a></li><li><a href="../search.html?tag=JNI">#JNI</a></li><li><a href="../search.html?tag=native">#native</a></li><li><a href="../search.html?tag=so">#so</a></li></ul>
+    <p class="muted small">来源：spark 2026 题解（配图已遮挡）</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<blockquote><p>垃圾桶的问题刚解决，银河售后就把工单转给了一位黑塔人偶。</p><p>人偶看完你的申请，转了一圈：“页面上看着没问题，下面那层没同意。”你又问下面是谁，她又转了一圈，指了指自己挂着名字的维修模块。</p><p>请把整个审批流程走完。也请快一点，她看起来准备再转一圈。</p></blockquote>
+<p><figure class="fig"><img src="../assets/img/galactic-2/1.png" alt="image-20261017085339325" loading="lazy"><figcaption>image-20261017085339325</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/galactic-2/2.png" alt="image-20261017085755869" loading="lazy"><figcaption>image-20261017085755869</figcaption></figure></p>
+<blockquote><p>文件是安卓apk文件，用kotlin编码，内部有两个存档记录。其中有两个c/c++编写的，名字是<code>libmaintenance</code>意思是维修模块，也就是题目信息里的“下面那层“。或许是核心校验逻辑。至于提到的转圈，我认为有循环的存在</p></blockquote>
+<h3 id="一，静态分析">一，静态分析<a class="anchor" href="#一，静态分析" aria-label="本节链接">#</a></h3>
+<p>经过<strong>UI文字 -> 资源ID（R.id） -> 布局文件（Layout XML） -> 界面类（Activity/Fragment） -> 点击事件（OnClickListener） -> 核心算法。</strong>的流程，我们找到了点击事件</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">java</span></div><pre class="code"><code> ((Button) findViewById(R.id.open_button)).setOnClickListener(new View.OnClickListener() { // from class: org.galactic.aftercare.herta.MainActivity$$ExternalSyntheticLambda0
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                this.f$0.lambda$onCreate$0(view);
+            }
+        });</code></pre></div>
+<blockquote><p>干活的逻辑，被编译器自动提取成了一个方法，命名规则是 <code>lambda$原方法名$索引</code>。这里就是<code>lambda$onCreate$0</code></p></blockquote>
+<p>我们点击方法名字，得到;</p>
+<p><figure class="fig"><img src="../assets/img/galactic-2/3.png" alt="image-20261018101321163" loading="lazy"><figcaption>image-20261018101321163</figcaption></figure></p>
+<p>再点击<code>submitToken()</code>我们得到</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">java</span></div><pre class="code"><code> private void submitToken() {
+        this.accepted = TicketVerifier.check(this.tokenInput.getText().toString());
+        this.submitted = true;
+        showResult();
+    }</code></pre></div>
+<blockquote><p><code>TicketVerifier.check(this.tokenInput.getText().toString());</code>这串代码把我的输入结果转化为字符串，然后交给了<code>check</code>方法。接下来我们看<code>check</code>方法。</p></blockquote>
+<hr>
+<div class="code-wrap"><div class="code-head"><span class="lang">java</span></div><pre class="code"><code>package org.galactic.aftercare.herta;
+
+import java.nio.charset.StandardCharsets;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class TicketVerifier {
+    private static final int[] ORDER = {7, 12, 17, 22, 3, 8, 13, 18, 23, 4, 9, 14, 19, 0, 5, 10, 15, 20, 1, 6, 11, 16, 21, 2};
+
+    private TicketVerifier() {
+    }
+
+    public static boolean check(String str) {
+        if (str == null || str.length() != 30 || !str.startsWith(&quot;flag{&quot;) || !str.endsWith(&quot;}&quot;)) {
+            return false;
+        }
+        String strSubstring = str.substring(5, 29);
+        for (int i = 0; i &lt; 24; i++) {
+            char cCharAt = strSubstring.charAt(i);
+            if (cCharAt &lt; '!' || cCharAt &gt; '~') {
+                return false;
+            }
+        }
+        byte[] bytes = strSubstring.getBytes(StandardCharsets.US_ASCII);
+        byte[] bArr = new byte[24];
+        for (int i2 = 0; i2 &lt; 24; i2++) {
+            bArr[i2] = bytes[ORDER[i2]];
+        }
+        return NativeDesk.verifyTicket(bArr);
+    }
+}</code></pre></div>
+<p>这串代码里</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">java</span></div><pre class="code"><code>if (str == null || str.length() != 30 || !str.startsWith(&quot;flag{&quot;) || !str.endsWith(&quot;}&quot;)) {
+            return false;
+        }</code></pre></div>
+<blockquote><p>这里规定了<code>flag</code>的格式</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">java</span></div><pre class="code"><code>String strSubstring = str.substring(5, 29);
+ for (int i = 0; i &lt; 24; i++) {
+            char cCharAt = strSubstring.charAt(i);
+            if (cCharAt &lt; '!' || cCharAt &gt; '~') {
+                return false;
+            }
+        }</code></pre></div>
+<blockquote><p>这里提取了flag的中间内容。并且限制了内容必须是<strong>可打印的 ASCII</strong></p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">java</span></div><pre class="code"><code> byte[] bytes = strSubstring.getBytes(StandardCharsets.US_ASCII);
+        byte[] bArr = new byte[24];
+        for (int i2 = 0; i2 &lt; 24; i2++) {
+            bArr[i2] = bytes[ORDER[i2]];</code></pre></div>
+<blockquote><p>这里按照<code>ORDER</code>数组讲我的输入打乱，放到了数组<code>bArr</code>里面</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">java</span></div><pre class="code"><code>return NativeDesk.verifyTicket(bArr);</code></pre></div>
+<blockquote><p>最后将这个数组提交给<code>NativeDesk.verifyTicket</code>进行加密和比较。</p></blockquote>
+<h3 id="二，加密和比较。">二，加密和比较。<a class="anchor" href="#二，加密和比较。" aria-label="本节链接">#</a></h3>
+<p>点开<code>NativeDesk.verifyTicket</code></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">java</span></div><pre class="code"><code>package org.galactic.aftercare.herta;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class NativeDesk {
+    public static native boolean verifyTicket(byte[] bArr);
+
+    static {
+        System.loadLibrary(&quot;maintenance&quot;);
+    }
+
+    private NativeDesk() {
+    }
+}</code></pre></div>
+<blockquote><p><strong><code>native</code> 关键字</strong>：告诉虚拟机"这个方法没有 Java 实现，函数体在原生库里<code>.so</code>"。</p><p><code>package org.galactic.aftercare.herta</code>是说这个类的位置是<code>org.galactic.aftercare.herta</code></p><p><code>public final class NativeDesk </code>是说这个类是公用的（public），不可以扩展（final），类名是<code>NativeDesk</code></p><p><code>public static native boolean verifyTicket(byte[] bArr);</code>是说用这个类的<code>verifyTicket</code>方法去处理<code>byte[] bArr</code></p><div class="code-wrap"><div class="code-head"><span class="lang">java</span></div><pre class="code"><code>static {
+        System.loadLibrary(&quot;maintenance&quot;);
+    }</code></pre></div><p> 这是静态初始化：这个类<strong>第一次被真正使用</strong>时，虚拟机先执行这个块，<strong>且只执行一次</strong>。<code>System.loadLibrary(&quot;maintenance&quot;)</code> 的意思是"去系统的库目录里，把名为 maintenance 的动态库加载进当前进程"。然后安卓会自动补全：给 <code>&quot;maintenance&quot;</code> → 实际找的是 <strong><code>libmaintenance.so</code></strong>。</p><blockquote><p>这个类不是干活的，它一加载就把 <code>libmaintenance.so</code> 装在内存中；调用 <code>verifyTicket</code> 时，虚拟机按 JNI 规矩，去那个库里找名为 <code>Java_org_galactic_aftercare_herta_NativeDesk_verifyTicket</code> 的函数，把字节数组递过去，再把 C 算出来的 true/false 带回来。"</p></blockquote></blockquote>
+<p><strong><font color="red">JNI：</font></strong>C 函数收到的不只是那个字节数组，前面还固定跟着两个东西——<code>JNIEnv*</code>（环境指针，或者函数表指针，用来调 用Java 功能）和 <code>jobject/jclass</code>（谁调用的），所以第三个参数才是我的输入。</p>
+<p>那么现在就要去之前die分析出来的<code>libmaintenance.so</code>找加密逻辑了。</p>
+<h3 id="三,得到libmaintenance.so">三,得到<code>libmaintenance.so</code><a class="anchor" href="#三,得到libmaintenance.so" aria-label="本节链接">#</a></h3>
+<p>安卓安装包本身就是一个压缩包，所以我们解压他（用7-zip）进行解压，我们得到了这个文件</p>
+<p><figure class="fig"><img src="../assets/img/galactic-2/4.png" alt="image-20261018144754623" loading="lazy"><figcaption>image-20261018144754623</figcaption></figure></p>
+<p>我们用ida打开这个文件，找<code>ava_org_galactic_aftercare_herta_NativeDesk_verifyTicket</code>函数（上文有提到），这个就是真正加密和校验的函数。</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>__int64 __fastcall Java_org_galactic_aftercare_herta_NativeDesk_verifyTicket(__int64 a1, __int64 a2, __int64 a3)
+{
+  int i; // [rsp+Ch] [rbp-44h]
+  _BYTE v7[24]; // [rsp+30h] [rbp-20h] BYREF
+  unsigned __int64 v8; // [rsp+48h] [rbp-8h]
+
+  v8 = __readfsqword(0x28u);
+  if ( a3 &amp;&amp; (*(unsigned int (__fastcall **)(__int64, __int64))(*(_QWORD *)a1 + 1368LL))(a1, a3) == 24 )
+  {
+    (*(void (__fastcall **)(__int64, __int64, _QWORD, __int64, _BYTE *))(*(_QWORD *)a1 + 1600LL))(a1, a3, 0, 24, v7);
+    for ( i = 0; i &lt; 24; ++i )
+    {
+      if ( (unsigned __int8)sub_810((unsigned __int8)(3 * i + (aH3rtakey[i &amp; 7] ^ v7[i])), 2) != byte_510[i] )
+        return 0;
+    }
+    return 1;
+  }
+  else
+  {
+    return 0;
+  }
+}</code></pre></div>
+<p>其中，<code>a3</code>就是我的输入</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>int i; // [rsp+Ch] [rbp-44h]
+  _BYTE v7[24]; // [rsp+30h] [rbp-20h] BYREF
+  unsigned __int64 v8; // [rsp+48h] [rbp-8h]
+
+  v8 = __readfsqword(0x28u);</code></pre></div>
+<blockquote><p>这里创建了一个24字节的栈缓存区，和64位的无符号整数<code>v8</code>（作为栈保护）</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>  if ( a3 &amp;&amp; (*(unsigned int (__fastcall **)(__int64, __int64))(*(_QWORD *)a1 + 1368LL))(a1, a3) == 24 )
+  {
+    (*(void (__fastcall **)(__int64, __int64, _QWORD, __int64, _BYTE *))(*(_QWORD *)a1 + 1600LL))(a1, a3, 0, 24, v7);</code></pre></div>
+<blockquote><p>这里是判断是否是空白，或者不符合24个字节，中间那一堆是取了java函数表中的求长度的函数</p><p>如果满足条件，就将那24个字符复制到<code>v7</code>里。那一长串同样是提起Java函数表的函数</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code> for ( i = 0; i &lt; 24; ++i )
+    {
+      if ( (unsigned __int8)sub_810((unsigned __int8)(3 * i + (aH3rtakey[i &amp; 7] ^ v7[i])), 2) != byte_510[i] )
+        return 0;
+    }</code></pre></div>
+<div class="code-wrap"><div class="code-head"><span class="lang">C</span></div><pre class="code"><code>__int64 __fastcall sub_810(unsigned __int8 a1, char a2)
+{
+  return (unsigned __int8)((a1 &lt;&lt; (8 - a2)) | ((int)a1 &gt;&gt; a2));
+}</code></pre></div>
+<p>我们可知，函数<code>sub_810</code>是一个循环向右移位变换。<code>i &amp; 7</code>是取 i 的低 3 位，范围 0~7，等价于 <code>i % 8</code>。</p>
+<p>整个加密逻辑就是<strong>目标表[i]  ==  循环右移2位(输入[i] ^ 钥匙[i%8] ）+ 3i </strong>最后打乱</p>
+<p>密文</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x0E,0x99,0x0C,0xD7,0x51,0x97,0xD4,0xDA,0xE7,0xAF,0x25,0x29,
+0x26,0xEF,0xB8,0xAF,0xF9,0x4E,0x86,0x02,0xCB,0x44,0x04,0x07</code></pre></div>
+<p>密钥（H3rTaKey）转化位ASCII码</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x46，0x33,0x72,0x54,0x61,0x4B,0x65,0x79</code></pre></div>
+<p>现在写解密脚本</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">python</span></div><pre class="code"><code>code=[
+    0x0E,0x99,0x0C,0xD7,0x51,0x97,0xD4,0xDA,0xE7,0xAF,0x25,0x29,
+    0x26,0xEF,0xB8,0xAF,0xF9,0x4E,0x86,0x02,0xCB,0x44,0x04,0x07
+]
+key=[0x48,0x33,0x72,0x54,0x61,0x4B,0x65,0x79]
+ORDER=[7, 12, 17, 22, 3, 8, 13, 18, 23, 4, 9, 14, 19, 0, 5, 10, 15, 20, 1, 6, 11, 16, 21, 2]
+flag=[0]*24
+ture_flag=&quot;&quot;
+
+def LOR(x, n):
+    return ((x &lt;&lt; n) | (x &gt;&gt; (8 - n))) &amp; 0xFF
+
+for i in range(24):
+    flag[ORDER[i]] = LOR((code[i] - 3*i) &amp; 0xFF, 2) ^ key[i%8]
+    
+for i in range(24):
+    ture_flag += chr(flag[i])
+
+print(&quot;flag{&quot;+ture_flag+&quot;}&quot;)</code></pre></div>
+<p>得到flag</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>flag{h3rta_spins_into_jni_now}</code></pre></div>
+<h3 id="关联知识">关联知识<a class="anchor" href="#关联知识" aria-label="本节链接">#</a></h3>
+<ul><li><a class="xlink" href="../notes/android-jni.html">Android ABI 与 JNI 基础</a>。看到 native 声明时，对照 ABI、JNI 方法签名和额外参数的说明。</li></ul>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#一，静态分析">一，静态分析</a></li><li class="lvl-3"><a href="#二，加密和比较。">二，加密和比较。</a></li><li class="lvl-3"><a href="#三,得到libmaintenance.so">三,得到 libmaintenance.so</a></li><li class="lvl-3"><a href="#关联知识">关联知识</a></li></ul></nav>
+  </div>
+</article>
+<section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="../notes/android-jni.html">Android ABI 与 JNI 基础</a></h3><p class="muted small">APK 里的 lib/ 多 ABI、native 与 JNI、符号命名与显式注册。</p></li></ul></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

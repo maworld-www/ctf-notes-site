@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPX 使用手册 · 逆向笔记站</title>
+<meta name="description" content="压缩后的可执行文件为什么还能跑，壳与安装包有什么区别。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/tools.html">工具与命令</a><span>/</span><span class="cur">UPX 使用手册</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>UPX 使用手册</h1>
+    <p class="lede">压缩后的可执行文件为什么还能跑，壳与安装包有什么区别。</p>
+    
+<div class="meta-row">
+  <span class="chip">工具与命令</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=UPX">#UPX</a></li><li><a href="../search.html?tag=%E5%8A%A0%E5%A3%B3">#加壳</a></li><li><a href="../search.html?tag=%E5%8E%8B%E7%BC%A9">#压缩</a></li><li><a href="../search.html?tag=%E8%84%B1%E5%A3%B3">#脱壳</a></li></ul>
+    <p class="muted small">来源：桌面笔记整理稿</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>UPX 的基本命令格式为：<code>upx [command] [options] filename...</code>。<strong>压缩是默认操作</strong>，无需指定额外命令。</p>
+<p><strong>压缩文件</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>upx yourfile.exe</code></pre></div>
+<p>这会将 <code>yourfile.exe</code> 原地压缩，并覆盖原文件（建议先用 <code>-k</code> 保留备份）。</p>
+<p><strong>解压文件</strong> 对 UPX 能识别且支持解压的文件，可用 <code>-d</code> 恢复：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>upx -d yourfile.exe</code></pre></div>
+<p>需要确认逐字节一致时，请与压缩前保存的副本比对哈希。</p>
+<h4 id="常用选项">常用选项<a class="anchor" href="#常用选项" aria-label="本节链接">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>选项</th><th>说明</th></tr></thead><tbody><tr><td><code>-1</code> ~ <code>-9</code></td><td>指定压缩级别，数字越大压缩率越高但速度越慢（<code>-9</code> 为最高）</td></tr><tr><td><code>--best</code></td><td>独立的压缩级别，压缩过程可能更慢</td></tr><tr><td><code>--brute</code></td><td>尝试所有压缩方法和过滤器，<strong>速度很慢</strong>，但可能获得更高压缩比</td></tr><tr><td><code>-k</code></td><td>压缩时<strong>保留原始文件的备份</strong>（生成 <code>.bak</code> 文件）</td></tr><tr><td><code>-o &lt;file&gt;</code></td><td>将压缩结果输出到指定文件，不覆盖原文件</td></tr><tr><td><code>-l</code></td><td>列出文件的压缩信息（如是否已被 UPX 压缩、压缩比等）</td></tr><tr><td><code>-t</code></td><td>测试压缩文件的完整性</td></tr></tbody></table></div>
+<h4 id="实用示例">实用示例<a class="anchor" href="#实用示例" aria-label="本节链接">#</a></h4>
+<p><strong>压缩并保留备份，使用最高压缩级别</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>upx -k --best my_program.exe</code></pre></div>
+<p><strong>压缩到新文件，原文件不动</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>upx -o packed_program.exe my_program.exe</code></pre></div>
+<p><strong>对 Linux ELF 可执行文件进行极限压缩</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>upx --brute my_linux_binary</code></pre></div>
+<p><strong>查看文件是否已被 UPX 压缩</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>upx -l my_program.exe</code></pre></div>
+<h4 id="注意事项">注意事项<a class="anchor" href="#注意事项" aria-label="本节链接">#</a></h4>
+<p>建议压缩后运行 <code>upx -t</code> 验证完整性，对自己构建且确认来源的程序，也可在测试环境验证功能。对于关键程序，最好在压缩前保留原始二进制文件的副本。</p>
+<h3 id="为什么压缩后的可执行文件还能运行">为什么压缩后的可执行文件还能运行<a class="anchor" href="#为什么压缩后的可执行文件还能运行" aria-label="本节链接">#</a></h3>
+<p>来源：《spark知识总结.md》的 UPX 原理和壳的分类，配合原《UPX 使用手册》。</p>
+<p>一般归档文件需要先由解压程序提取内容。可执行压缩把压缩数据和解压所需的启动代码一起放进可执行文件里。运行时，启动代码先在内存中恢复程序需要的数据，之后程序才进入原有逻辑。这解释了为什么同一个程序压缩前后在磁盘上大小不同，却仍能运行。</p>
+<div class="table-wrap"><table><thead><tr><th>看到的情况</th><th>应如何理解</th></tr></thead><tbody><tr><td>文件体积变小</td><td>压缩在磁盘上的表示更紧凑</td></tr><tr><td>工具显示压缩器名称</td><td>这是格式识别线索，要结合文件结构核对</td></tr><tr><td>程序启动后出现原有行为</td><td>可以用相同的测试输入比较行为，但这不证明两个文件逐字节相同</td></tr></tbody></table></div>
+<aside class="callout c-tip"><p class="callout-title">比较时先区分目标</p><div class="callout-body"><p>想验证文件逐字节一致，要比较哈希。想验证功能是否正常，要对自己构建的示例用相同输入检查输出。这两个检查回答不同问题。</p></div></aside>
+<h3 id="什么是壳？和安装包有什么区别？">什么是壳？和安装包有什么区别？<a class="anchor" href="#什么是壳？和安装包有什么区别？" aria-label="本节链接">#</a></h3>
+<p>来源：《spark知识总结.md》第 12、13 节。</p>
+<p>原笔记说，壳是「在原程序外面套的一段『先运行的代码』」。以可执行压缩为例，这段代码会先准备程序需要的数据，再把控制交回原程序。</p>
+<div class="table-wrap"><table><thead><tr><th>看到的类型</th><th>人话解释</th></tr></thead><tbody><tr><td>压缩壳</td><td>重点是让可执行文件在磁盘上更小。UPX 是原笔记里的例子。</td></tr><tr><td>保护壳</td><td>重点是让内部代码或数据更难被直接阅读，可以和压缩一起出现。</td></tr><tr><td>代码虚拟化</td><td>把一部分代码表示成自定义指令，再交给配套解释器执行。</td></tr></tbody></table></div>
+<p><strong>什么时候用这个区分？</strong> 比如一个 EXE 打开后启动了安装流程，需要判断它是在安装多个文件，还是自身的主体程序经过了可执行压缩。安装包常用来分发文件和配置安装步骤。可执行压缩针对的是程序本身的磁盘表示。具体是否解压到磁盘，要看这个工具的实现。</p>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#为什么压缩后的可执行文件还能运行">为什么压缩后的可执行文件还能运行</a></li><li class="lvl-3"><a href="#什么是壳？和安装包有什么区别？">什么是壳？和安装包有什么区别？</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

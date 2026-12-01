@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汇编语言 · 逆向笔记站</title>
+<meta name="description" content="寄存器、Intel 与 AT&amp;T 语法、操作数与寻址、常用指令、栈与标志位。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reverse.html">逆向工程</a><span>/</span><span class="cur">汇编语言</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>汇编语言</h1>
+    <p class="lede">寄存器、Intel 与 AT&amp;T 语法、操作数与寻址、常用指令、栈与标志位。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=%E6%B1%87%E7%BC%96">#汇编</a></li><li><a href="../search.html?tag=%E5%AF%84%E5%AD%98%E5%99%A8">#寄存器</a></li><li><a href="../search.html?tag=%E5%AF%BB%E5%9D%80%E6%A8%A1%E5%BC%8F">#寻址模式</a></li><li><a href="../search.html?tag=%E6%8C%87%E4%BB%A4">#指令</a></li><li><a href="../search.html?tag=%E6%A0%88">#栈</a></li><li><a href="../search.html?tag=%E6%A0%87%E5%BF%97%E4%BD%8D">#标志位</a></li></ul>
+    <p class="muted small">来源：桌面《汇编语言.md》</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>[TOC]</p>
+<p>目前逆向工程主流学习的是 <strong>x86-64 汇编</strong>（32/64位系统）</p>
+<hr>
+<h4 id="第一部分：寄存器CPU-内部的高速“操作台”">第一部分：寄存器（CPU 内部的高速“操作台”）<a class="anchor" href="#第一部分：寄存器CPU-内部的高速“操作台”" aria-label="本节链接">#</a></h4>
+<p>寄存器是 CPU 内部容量极小（通常 8 字节/64位）但速度极快的存储单元。在 64 位模式下，有 16 个通用寄存器，它们各有分工。</p>
+<h5 id="1.-通用寄存器General-Purpose-Registers">1. 通用寄存器（General-Purpose Registers）<a class="anchor" href="#1.-通用寄存器General-Purpose-Registers" aria-label="本节链接">#</a></h5>
+<p>这些寄存器表面“通用”，但在历史演变中有着固定习惯用法。请注意它们的<strong>位宽命名规则</strong>（以 RAX 为例）：</p>
+<ul><li><strong>RAX</strong>（64位）→ <strong>EAX</strong>（低32位）→ <strong>AX</strong>（低16位）→ <strong>AL</strong>（低8位）/ <strong>AH</strong>（高8位）。</li></ul>
+<ul><li>> RAX 是 64 位寄存器，可用于存放 64 位数据或地址。</li></ul>
+<p>  >   > EAX 是 RAX 的低 32 位，常用于 32 位操作。   >   > AX 是 EAX 的低 16 位，常用于 16 位操作。   >   > AH 和 AL 是 AX 的高、低 8 位，分别用于 8 位操作。修改 AH 会影响 AX 的高字节，但不会影响 AL，反之亦然。   >   > 这种分层设计允许程序灵活访问寄存器的不同部分，兼容 8/16/32/64 位操作。</p>
+<div class="table-wrap"><table><thead><tr><th>64位寄存器</th><th>32位</th><th>16位</th><th>主要用途（调用约定中的角色）</th></tr></thead><tbody><tr><td><strong>RAX</strong></td><td>EAX</td><td>AX</td><td><strong>累加器</strong>：函数返回值默认存这里；乘除法运算中常用。</td></tr><tr><td><strong>RBX</strong></td><td>EBX</td><td>BX</td><td><strong>基址寄存器</strong>：常用于数据段的基址指针（被调用者保存）。</td></tr><tr><td><strong>RCX</strong></td><td>ECX</td><td>CX</td><td><strong>计数器</strong>：用于循环（LOOP指令）和移位操作。</td></tr><tr><td><strong>RDX</strong></td><td>EDX</td><td>DX</td><td><strong>数据寄存器</strong>：用于I/O端口访问和乘除法的高位扩展。</td></tr><tr><td><strong>RSI</strong></td><td>ESI</td><td>SI</td><td><strong>源变址</strong>：字符串/数据拷贝时的源地址指针。</td></tr><tr><td><strong>RDI</strong></td><td>EDI</td><td>DI</td><td><strong>目标变址</strong>：字符串/数据拷贝时的目标地址指针。</td></tr><tr><td><strong>RBP</strong></td><td>EBP</td><td>BP</td><td><strong>基帧指针</strong>：用来定位当前函数栈帧的底部（维护调用栈）。</td></tr><tr><td><strong>RSP</strong></td><td>ESP</td><td>SP</td><td><strong>栈指针</strong>：永远指向当前栈顶地址（压栈/出栈自动变化）。</td></tr><tr><td><strong>R8~R15</strong></td><td>R8D~R15D</td><td>R8W~R15W</td><td>现代x86_64新增的通用寄存器，无特殊固定用途，随便用。</td></tr></tbody></table></div>
+<blockquote><p><strong>关键规则（调用约定）</strong>：在 Windows（x64）和 Linux（System V AMD64）中，<strong>RSP</strong> 和 <strong>RBP</strong> 严禁随便乱改；<strong>RAX</strong> 作为返回值；前 6 个整数参数分别存在 <strong>RCX/RDX/R8/R9</strong>（Windows）或 <strong>RDI/RSI/RDX/RCX/R8/R9</strong>（Linux）中。</p></blockquote>
+<h5 id="2.-专用寄存器你不需要直接操作，但必须知道">2. 专用寄存器（你不需要直接操作，但必须知道）<a class="anchor" href="#2.-专用寄存器你不需要直接操作，但必须知道" aria-label="本节链接">#</a></h5>
+<ul><li><strong>RIP</strong>（指令指针寄存器）：存放下一条要执行的指令在内存中的地址。程序跳转（JMP/CALL）靠它。</li><li><strong>RFLAGS</strong>（标志寄存器）：存放 CPU 运算后的“状态标签”，比如运算结果是否为 0（ZF），是否进位/借位（CF），是否溢出（OF）。条件跳转指令（如 JE, JG）就靠读取这些标志位来决定是否跳转。</li></ul>
+<hr>
+<h4 id="第二部分：汇编语法Intel-风格-vs-AT&amp;T-风格">第二部分：汇编语法（Intel 风格 vs AT&T 风格）<a class="anchor" href="#第二部分：汇编语法Intel-风格-vs-AT&amp;T-风格" aria-label="本节链接">#</a></h4>
+<p>x86 汇编主要有两大语法流派。<strong>Windows 和国内教学主流使用 Intel 风格</strong>，而 <strong>Linux 内核和 GCC 默认反编译常用 AT&T 风格</strong>。这里以最常见的 <strong>Intel 风格（MASM/NASM）</strong> 重点讲解。</p>
+<h5 id="1.-基本语句结构">1. 基本语句结构<a class="anchor" href="#1.-基本语句结构" aria-label="本节链接">#</a></h5>
+<p>一条典型的汇编指令由 <strong>标号（可选）</strong> + <strong>操作码（指令）</strong> + <strong>目标操作数</strong> + <strong>源操作数</strong> + <strong>注释</strong> 构成。</p>
+<p>assembly</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>标号:   操作码   目标操作数, 源操作数   ; 注释</code></pre></div>
+<p><strong>举个例子：</strong></p>
+<p>assembly</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>start:  MOV     EAX, 1234H      ; 将十六进制数1234赋值给EAX寄存器
+        ADD     EAX, EBX        ; 执行 EAX = EAX + EBX</code></pre></div>
+<h5 id="2.-操作数的三种类型极其重要">2. 操作数的三种类型（极其重要）<a class="anchor" href="#2.-操作数的三种类型极其重要" aria-label="本节链接">#</a></h5>
+<p>汇编里的数据只有三种来源，写法完全不同：</p>
+<ul><li><strong>立即数（常数）</strong>：直接写在代码里的数字。<strong>前面加 <code>H</code> 表示十六进制，加 <code>0</code> 开头防止混淆</strong>。</li></ul>
+<p>  - 写法：<code>MOV EAX, 5</code>（十进制） / <code>MOV EAX, 0A5H</code>（十六进制 A5）。</p>
+<ul><li><strong>寄存器（Registers）</strong>：直接写寄存器名字。</li></ul>
+<p>  - 写法：<code>MOV EBX, EAX</code>（把 EAX 的值复制给 EBX）。</p>
+<ul><li><strong>内存地址（Memory）</strong>：最复杂也最强大。用 <code>[]</code> 方括号表示“取这个地址里的值”。</li></ul>
+<p>  - 写法：<code>MOV EAX, [1000H]</code>（把内存地址 1000H 处的内容放入 EAX）。   - 写法：<code>MOV [2000H], AL</code>（把 AL 的值存入内存地址 2000H）。</p>
+<h5 id="3.-最核心的寻址模式如何定位内存地址">3. 最核心的寻址模式（如何定位内存地址）<a class="anchor" href="#3.-最核心的寻址模式如何定位内存地址" aria-label="本节链接">#</a></h5>
+<p>在高级语言中写 <code>arr[i]</code>，在汇编里就是通过“基址+变址+偏移”来算地址。公式如下：</p>
+<blockquote><p><strong>有效地址 = 基址寄存器 + (变址寄存器 × 比例因子) + 立即数偏移</strong></p></blockquote>
+<ul><li><strong>直接寻址</strong>：<code>MOV EAX, [0x402000]</code>（直接去固定门牌号拿东西）。</li><li><strong>寄存器间接寻址</strong>：<code>MOV EAX, [RBX]</code>（RBX里存了个地址，去那个地址拿东西，类似指针）。</li><li><strong>基址+偏移寻址</strong>：<code>MOV EAX, [RBP + 8]</code>（最常见！访问函数的局部变量或参数，RBP+8是第一个参数，RBP-4是第一个局部变量）。</li><li><strong>比例变址寻址</strong>：<code>MOV EAX, [RBX + RCX*4]</code>（遍历 int 数组时极好用，RCX*4 自动跳转 4 个字节）。</li></ul>
+<hr>
+<h4 id="第三部分：常用指令">第三部分：常用指令<a class="anchor" href="#第三部分：常用指令" aria-label="本节链接">#</a></h4>
+<h5 id="数据传送指令">数据传送指令<a class="anchor" href="#数据传送指令" aria-label="本节链接">#</a></h5>
+<h6 id="1.mov">1.mov<a class="anchor" href="#1.mov" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>把源操作数复制到目的操作数，支持寄存器与寄存器、寄存器与内存、<mark>立即数</mark>到寄存器或内存</p>
+<blockquote><p>就是“赋值”。<code>mov rax, rbx</code> 就是把 rbx 的值复制一份给 rax。支持寄存器↔寄存器、寄存器↔内存、立即数→寄存器/内存。</p></blockquote>
+<p><strong>注意：</strong></p>
+<ul><li>不能 <code>mov [a], [b]</code>（内存不能直接到内存）</li><li>64 位立即数要用 <code>movabs rax, 0x1122334455667788</code></li></ul>
+<h6 id="2.movsxmovsxd">2.movsx/movsxd<a class="anchor" href="#2.movsxmovsxd" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>带符号扩展的传送，将小尺寸<mark>操作数</mark>符号扩展为大尺寸（如字节扩展为双字，高位填充符号位）</p>
+<blockquote><p>把小盒子（8 位或 16 位）里的值倒进大盒子（32 位或 64 位），空出来的高位<strong>补符号位</strong>。比如 <code>char a = -1;</code>（0xFF），扩展成 <code>int</code> 后是 <code>0xFFFFFFFF</code>。<code>MOVSXD</code> 是 32→64 位的专用版本。</p></blockquote>
+<p><strong>注意：</strong>逆向中看到 <code>MOVSX</code>/<code>MOVSXD</code>，说明 C 语言里是<strong>有符号类型</strong>（<code>char</code>/<code>short</code>/<code>int</code>）在向上转换</p>
+<h6 id="3.movzx">3.movzx<a class="anchor" href="#3.movzx" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>带零扩展的传送，高位补 0（用于无符号数扩展）</p>
+<blockquote><p>把小盒子倒进大盒子，空出来的高位<strong>补 0</strong>。用于<strong>无符号数</strong>扩展</p></blockquote>
+<p><strong>注意：</strong>逆向中看到 <code>MOVZX</code>，说明 C 语言里是<strong>无符号类型</strong>（<code>unsigned char</code> 等）在向上转换。</p>
+<h6 id="4.xchg">4.xchg<a class="anchor" href="#4.xchg" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>交换两个<mark>操作数</mark>的内容，至少有一个操作数是寄存器</p>
+<blockquote><p>把两个盒子里的东西互换。<code>xchg rax, rbx</code> 执行后，rax 和 rbx 的值就对调了。</p></blockquote>
+<p><strong>注意：</strong></p>
+<ul><li>逆向中常用于混淆代码</li><li>32 位下 <code>xchg eax, esp</code> 可以做栈迁移</li><li>带内存操作数时隐含 <code>lock</code> 前缀，是多线程安全的原子操作</li></ul>
+<h6 id="5.push">5.push<a class="anchor" href="#5.push" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>将<mark>操作数</mark>压入堆栈，栈指针 ESP/RSP 自动减小（先减后存）</p>
+<blockquote><p>把东西放进栈里。64 位下 <code>push rax</code> 等价于：</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">asm</span></div><pre class="code"><code>sub rsp, 8
+mov [rsp], rax</code></pre></div>
+<p><strong>注意：</strong></p>
+<ul><li><strong>ROP 链的核心</strong>：<code>pop rdi; ret</code> 就是靠 POP 把栈上的数据弹进寄存器</li><li>Shellcode 中常把 <code>/bin/sh</code> 字符串压栈，再用 <code>mov rdi, rsp</code> 取地址</li></ul>
+<h6 id="6.pushapushad">6.pusha/pushad<a class="anchor" href="#6.pushapushad" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>将所有通用寄存器压栈（16 位用 PUSHA，32 位用 PUSHAD），常用于保存现场</p>
+<blockquote><p>一次性把所有通用寄存器存到栈上，用于“保存现场”。16 位用 <code>PUSHA</code>，32 位用 <code>PUSHAD</code></p></blockquote>
+<p><strong>注意：</strong>在 <strong>x86-64</strong> 模式下，PUSHA 和 PUSHAD <strong>都是非法指令</strong>（illegal opcode），CPU 会直接报异常。64 位下不要用。如果逆向看到，说明目标程序是 32 位的。</p>
+<h6 id="7.pop">7.pop<a class="anchor" href="#7.pop" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>从堆栈弹出数据到目的操作数，栈指针自动增加（先取后加）</p>
+<blockquote><p>从栈里拿东西出来。<code>pop rax</code> 等价于：</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">asm</span></div><pre class="code"><code>mov rax, [rsp]
+add rsp, 8</code></pre></div>
+<h6 id="8.popapopad">8.popa/popad<a class="anchor" href="#8.popapopad" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>从堆栈恢复所有通用寄存器，与 PUSHA/PUSHAD 对称使用</p>
+<blockquote><p>和 PUSHA/PUSHAD 对称，一次性从栈上恢复所有通用寄存器。</p></blockquote>
+<p><strong>注意：</strong>同样在 <strong>x86-64 模式下非法。</strong></p>
+<h6 id="9.lea">9.lea<a class="anchor" href="#9.lea" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>取有效地址（Load Effective Address），将源操作数的地址而非内存内容存入目的寄存器，常用于指针计算</p>
+<blockquote><p><code>lea</code> 只算地址，<strong>不读内存</strong>。<code>lea rax, [rbx+8]</code> 意思是把 <code>rbx+8</code> 这个数学结果给 rax，而不是去读内存地址 <code>rbx+8</code> 里的值。</p></blockquote>
+<p><strong>注意：</strong></p>
+<ul><li>逆向中 <code>lea rax, [rbp-0x20]</code> 表示“局部变量的地址”</li><li>Shellcode 中 <code>lea rsi, [rip+msg]</code> 用于获取字符串地址（PIE 下尤其重要）</li><li>算术优化：<code>lea rax, [rbx+rbx*2]</code> 等于 <code>rax = rbx*3</code></li></ul>
+<h6 id="10.lahf">10.lahf<a class="anchor" href="#10.lahf" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>将标志寄存器的低 8 位装入 AH 寄存器</p>
+<blockquote><p>把标志寄存器（存着 ZF、CF 等标志位的）的<strong>低 8 位</strong>抓出来，放进 <code>AH</code>（<code>rax</code> 的高 8 位）。</p></blockquote>
+<p><strong>注意：</strong></p>
+<ul><li>64 位下<strong>不是所有 CPU 都支持</strong>，需要检查 <code>CPUID</code> 的 <code>ECX</code> 第 0 位。</li><li>反调试代码、壳中偶尔见到，用于保存/篡改标志位</li></ul>
+<h6 id="11.sahf">11.sahf<a class="anchor" href="#11.sahf" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>将 AH 寄存器的内容存回标志寄存器的低 8 位</p>
+<blockquote><p>把 <code>AH</code> 的内容写回标志寄存器的低 8 位。</p></blockquote>
+<p><strong>注意：</strong>和 LAHF 一样，64 位下有兼容性限制。</p>
+<h6 id="12.pushfpushfdpushfq">12.pushf/pushfd/pushfq<a class="anchor" href="#12.pushfpushfdpushfq" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>标志寄存器压栈（16 位用 PUSHF，32 位用 PUSHFD）</p>
+<blockquote><p>把整个标志寄存器压到栈上。16 位用 <code>PUSHF</code>，32 位用 <code>PUSHFD</code>，<strong>64 位用 <code>PUSHFQ</code></strong>。</p></blockquote>
+<p><strong>注意：</strong></p>
+<ul><li>64 位下正确写法是 <code>pushfq</code></li><li>用于保存/恢复标志位，ROP 中偶见</li></ul>
+<h6 id="13.popfpopfdpopfq">13.popf/popfd/popfq<a class="anchor" href="#13.popfpopfdpopfq" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>从堆栈恢复标志寄存器</p>
+<blockquote><p>从栈顶弹出一个值，写回标志寄存器。</p></blockquote>
+<p><strong>注意：</strong>64 位下正确写法是 <code>popfq</code>。</p>
+<h6 id="14.xlatxlatb">14.xlat/xlatb<a class="anchor" href="#14.xlatxlatb" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>查表翻译指令，将 AL 中的索引值对应内存字节送入 AL，BX/EBX 指向表基址</p>
+<blockquote><p>查表替换。把 <code>AL</code> 当作索引（下标），以 <code>RBX</code> 为表的基地址，查出来的结果放回 <code>AL</code>。相当于 C 语言的 <code>AL = table[AL]</code>。</p></blockquote>
+<p><strong>注意：</strong>加密算法中的 <strong>S 盒替换</strong>、Base64 变种、自定义编码转换，编译器可能生成这条指令。逆向时看到 <code>XLAT</code>/<code>XLATB</code>，说明有一段<strong>查表映射逻辑</strong>。表最多 256 字节。</p>
+<p>​                                                                                       <strong><font color="red" size=5>过时/64不支持的指令</font></strong></p>
+<div class="table-wrap"><table><thead><tr><th>指令</th><th>16 位</th><th>32 位</th><th>64 位</th><th>CTF 说明</th></tr></thead><tbody><tr><td>PUSHA</td><td>✅</td><td>—</td><td>❌ 非法</td><td>64 位下不存在</td></tr><tr><td>PUSHAD</td><td>—</td><td>✅</td><td>❌ 非法</td><td>64 位下不存在</td></tr><tr><td>POPA</td><td>✅</td><td>—</td><td>❌ 非法</td><td>64 位下不存在</td></tr><tr><td>POPAD</td><td>—</td><td>✅</td><td>❌ 非法</td><td>64 位下不存在</td></tr><tr><td>PUSHF</td><td>✅</td><td>—</td><td>用 <code>PUSHFQ</code></td><td>64 位改名</td></tr><tr><td>PUSHFD</td><td>—</td><td>✅</td><td>用 <code>PUSHFQ</code></td><td>64 位改名</td></tr><tr><td>POPF</td><td>✅</td><td>—</td><td>用 <code>POPFQ</code></td><td>64 位改名</td></tr><tr><td>POPFD</td><td>—</td><td>✅</td><td>用 <code>POPFQ</code></td><td>64 位改名</td></tr><tr><td>LDS/LES</td><td>✅</td><td>✅</td><td>❌ 废除</td><td>平坦内存模型不再用</td></tr><tr><td>LAHF/SAHF</td><td>✅</td><td>✅</td><td>⚠️ 部分支持</td><td>需 CPUID 检查</td></tr></tbody></table></div>
+<blockquote><p><code>LEA</code> <em>与</em> <code>MOV</code> <em>的关键区别：</em><code>LEA REG, [ADDR]</code> <em>装入的是地址值本身，而</em> <code>MOV REG, [ADDR]</code> <em>装入的是该地址处的内存内容。在进行地址计算（如</em> <code>LEA EAX, [EBX+4*ECX+8]</code><em>）时 LEA 非常高效。</em></p></blockquote>
+<h5 id="算数运算符指令">算数运算符指令<a class="anchor" href="#算数运算符指令" aria-label="本节链接">#</a></h5>
+<h6 id="1.add">1.add<a class="anchor" href="#1.add" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>加法，目的 = 目的 + 源，影响 OF、SF、ZF、CF 等标志位</p>
+<blockquote><p>影响 OF（有符号溢出）、SF（符号）、ZF（结果为零）、CF（无符号进位）。</p></blockquote>
+<p><strong>注意：</strong></p>
+<ul><li>不允许两个操作数同时为内存（如 <code>ADD [mem1], [mem2]</code> 非法），必须通过寄存器中转。</li><li>操作数位宽必须严格一致（<code>ADD AL, BX</code> 非法）。</li><li>在 x86-64 下，如果目的是 32 位寄存器（如 EAX），结果会自动零扩展至 64 位（RAX 高 32 位清零）。</li></ul>
+<p><strong>例如：</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>MOV EAX, 5      ; EAX = 5
+ADD EAX, 10     ; EAX = 15
+ADD EAX, EBX    ; EAX = EAX + EBX</code></pre></div>
+<h6 id="2.adc">2.adc<a class="anchor" href="#2.adc" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>带进位加法，目的 = 目的 + 源 + CF，用于多精度算术运算</p>
+<blockquote><p>专为<strong>多精度运算</strong>（大数加法）设计。比如在 64 位系统上计算 128 位加法，低 64 位用 <code>ADD</code>，高 64 位用 <code>ADC</code>（把低位产生的进位 CF 加进来）。</p></blockquote>
+<p><strong>注意：</strong></p>
+<ul><li><strong>绝不能单独使用</strong>，必须跟在 <code>ADD</code> 指令之后，用于处理大数运算（如 128 位加法）的高位部分。</li><li>如果低位运算产生进位（CF=1），高位运算会被自动加上 1；如果没有进位，CF=0，不影响高位。</li><li>同样受 x86-64 32 位寄存器写入零扩展规则的限制。</li></ul>
+<p><strong>例如：</strong> <code>EDX:EAX = EDX:EAX + ECX:EBX</code></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>ADD EAX, EBX    ; 低32位相加，产生进位CF
+ADC EDX, ECX    ; 高32位相加，加上低位产生的CF</code></pre></div>
+<h6 id="3.-SUB">3. SUB<a class="anchor" href="#3.-SUB" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>减法，目的 = 目的 - 源</p>
+<p><strong>注意：</strong></p>
+<ul><li>与 ADD 一样，不支持内存到内存操作。</li><li>减法会产生借位（CF=1），如果做有符号减法，还要关注 OF（溢出标志）。</li></ul>
+<p><strong>例如：</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>MOV EAX, 10     ; EAX = 10
+SUB EAX, 3      ; EAX = 7</code></pre></div>
+<h6 id="4.sbb">4.sbb<a class="anchor" href="#4.sbb" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>带借位减法，目的 = 目的 - 源 - CF，配合 ADC 用于多精度运算</p>
+<blockquote><p>与 ADC 类似，配合 SUB 实现多精度大数减法，处理低位向高位的借位。</p></blockquote>
+<p><strong>注意：</strong></p>
+<ul><li>必须跟在 <code>SUB</code> 后面使用，用于大数减法的高位计算。</li><li>如果低位减法产生了借位（CF=1），高位计算时会自动多减 1。</li></ul>
+<p><strong>例如：</strong>64 位减法 <code>EDX:EAX = EDX:EAX - ECX:EBX</code></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>SUB EAX, EBX    ; 低32位相减，产生借位CF
+SBB EDX, ECX    ; 高32位相减，减去低位产生的借位CF</code></pre></div>
+<h6 id="5.incdec">5.inc/dec<a class="anchor" href="#5.incdec" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>操作数加 一或减一，不影响 CF 标志</p>
+<p><strong>注意：</strong></p>
+<ul><li><strong>不影响 CF（进位标志）！</strong> 但会影响 OF、SF、ZF、AF、PF。</li><li>设计初衷是为了在循环中做计数器时，不破坏之前大数运算产生的进位状态。</li><li>在 x86-64 下，如果操作数是 32 位寄存器，同样会触发高 32 位清零。</li></ul>
+<p><strong>例如：</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>MOV ECX, 5
+INC ECX         ; ECX = 6，CF 保持不变
+DEC ECX         ; ECX = 5, CF 保持不变</code></pre></div>
+<h6 id="6.neg">6.neg<a class="anchor" href="#6.neg" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>求补，对操作数取反再加 1，等价于 0 减去操作数</p>
+<p><strong>注意：</strong></p>
+<ul><li>只要操作数<strong>不为 0</strong>，CF 永远被置 1（因为相当于 0 减去它，必然产生借位）。</li><li>如果操作数是 0，CF 才会被清零。</li><li>如果对最小的有符号数（如 8 位的 -128 即 0x80）求补，结果依然是 0x80，此时 OF=1（溢出）。</li></ul>
+<p><strong>例如：</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>MOV EAX, 5
+NEG EAX         ; EAX = -5 (0xFFFFFFFB)，CF = 1</code></pre></div>
+<h6 id="7.cmp">7.cmp<a class="anchor" href="#7.cmp" aria-label="本节链接">#</a></h6>
+<p><strong>功能：</strong>比较两个操作数，执行减法但不保存结果，仅影响标志位（通常后跟条件跳转）</p>
+<blockquote><p>后面通常跟着条件跳转指令（如 <code>JE</code>、<code>JG</code>、<code>JL</code>），用于实现高级语言的 <code>if-else</code> 逻辑。</p></blockquote>
+<p><strong>注意：</strong></p>
+<ul><li>本质是“影子减法”，执行 <code>目的 - 源</code>，只改标志位不写回。</li><li>做<strong>无符号比较</strong>时，看 CF 和 ZF（<code>JB</code> 小于跳转，<code>JA</code> 大于跳转）。</li><li>做<strong>有符号比较</strong>时，看 SF、OF 和 ZF（<code>JL</code> 小于跳转，<code>JG</code> 大于跳转）。混淆两者会导致逻辑严重错误。</li></ul>
+<p><strong>例如：</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>CMP EAX, EBX    ; 比较 EAX 和 EBX
+JE  equal_label ; 如果相等（ZF=1）则跳转
+JG  greater     ; 如果有符号 EAX &gt; EBX 则跳转</code></pre></div>
+<h4 id="第四部分：一些概念">第四部分：一些概念<a class="anchor" href="#第四部分：一些概念" aria-label="本节链接">#</a></h4>
+<h5 id="栈Stack">栈（Stack）<a class="anchor" href="#栈Stack" aria-label="本节链接">#</a></h5>
+<h6 id="1，解释：">1，解释：<a class="anchor" href="#1，解释：" aria-label="本节链接">#</a></h6>
+<p><mark>栈是内存中一块特殊的线性区域，用于存放函数调用过程中的<strong>临时数据（如局部变量、返回地址、寄存器状态</strong>）。它的核心特性是 <strong>LIFO（Last In First Out，后进先出）</strong>。</mark></p>
+<p>其中，<strong>栈顶（Top）</strong>是指<mark>栈当前最上面的那个元素的位置。</mark></p>
+<p><strong>后进先出</strong>是指<mark>最后放进去的数据，必须最先被拿走。</mark></p>
+<h6 id="2.栈的生长方向极其重要！">2.栈的生长方向（极其重要！）<a class="anchor" href="#2.栈的生长方向极其重要！" aria-label="本节链接">#</a></h6>
+<p>在 x86-64 架构中，栈是<strong>从高内存地址向低内存地址生长</strong>的。栈底在高地址，栈顶在低地址。</p>
+<blockquote><ul><li>当数据入栈（Push）时，栈顶指针（<code>**rsp**</code>）的值会<strong>减小</strong>（减去 8 或 16）。</li><li>当数据出栈（Pop）时，栈顶指针（<code>**rsp**</code>）的值会<strong>增加</strong>。</li><li>这完全违背了人类平时的直觉（通常数字越大代表越“多”）</li></ul></blockquote>
+<p>想象一个地下室，<strong>地面是高地址，地下是低地址</strong>。 你想在这个楼里叠盘子（放数据），你只能从地面从地下叠。每叠一个盘子，你的位置（栈顶指针 <code>rsp</code>）就往下走一层。如果你拿走盘子，你的位置就往上走一层。</p>
+<blockquote><p>其中，rsp的位置是内存地址，rsp与rbp间的区间是内存空间</p></blockquote>
+<p>所以，<strong>“分配内存空间”</strong>在栈里的意思，其实就是<strong>“把栈顶指针往下挪，空出地方来”</strong>。这就解释了你在代码里看到的 <code>sub rsp, 16</code>（把栈顶往下挪 16 字节）。</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>高地址 (0xFFFFFFFF...)
++---------------------+
+|      内核空间       |
++---------------------+
+|      栈 (Stack)     |  &lt;-- 栈底在高地址    rbp指的位置
+|         |           |      |
+|         v           |      | 向下生长（向低地址）
+|         |           |      v
+|                     |      栈顶是rsp的位置
+|         ^           |
+|         |           | 向上生长（向高地址）
+|      堆 (Heap)      |  &lt;-- 堆顶在低地址
++---------------------+
+| 数据段 (.data/.bss) |
++---------------------+
+| 代码段 (.text)      |
++---------------------+
+低地址 (0x00000000...)</code></pre></div>
+<h6 id="3.栈指针rsp与基址指针rbp">3.栈指针（<code>rsp</code>）与基址指针（<code>rbp</code>）<a class="anchor" href="#3.栈指针rsp与基址指针rbp" aria-label="本节链接">#</a></h6>
+<ul><li><code>rsp</code>（Stack Pointer，栈指针）：永远指向<strong>当前</strong>栈顶（最下面那个盘子）。他是<strong>动态变化</strong>的（随 Push、Pop、Sub）</li><li><code>rbp</code>（Base Pointer，基址指针）：指向<strong>当前</strong>函数栈帧的底部（起跑线：地面）。<mark>在函数执行期间通常是<strong>固定不变</strong>的。函数里的局部变量、参数，都是通过 <code>rbp</code> 减去某个偏移量（如 <code>[rbp-4]</code>, <code>[rbp-16]</code>）来精确定位的。</mark></li></ul>
+<h6 id="4.栈帧Stack-Frame">4.栈帧（Stack Frame）<a class="anchor" href="#4.栈帧Stack-Frame" aria-label="本节链接">#</a></h6>
+<p>栈帧是栈中为<strong>每一个正在执行的函数</strong>独立划分出来的一块内存区域。</p>
+<p>当一个函数被调用时，它会在栈顶申请一块内存作为自己的专属领地，这个领地就是栈帧。栈帧里通常包含：</p>
+<ol><li><strong>函数的参数</strong>（如果有）。</li><li><strong>函数的局部变量</strong>。</li><li><strong>保存的上一级函数寄存器状态</strong>（比如 <code>push rbp</code>）。</li><li><strong>返回地址</strong>（函数执行完后要跳回哪里继续执行）。</li></ol>
+<blockquote><p>每个厨师（函数）进厨房，都要在桌面上划出一块<strong>专属工作台</strong>。这块工作台就是栈帧。 在这个工作台上，他放着别人给的食材（参数）、自己切好的葱姜蒜（局部变量）、以及一张写着“我走之后要把场地还给谁”的纸条（返回地址）。工作做完了，工作台就要清空（<code>leave</code>），让给下一个厨师。</p><p>而<code>push rbp</code>就是在开始工作前，将上一个人用的工作台位置保存</p></blockquote>
+<h6 id="5.压栈Push与出栈Pop">5.压栈（Push）与出栈（Pop）<a class="anchor" href="#5.压栈Push与出栈Pop" aria-label="本节链接">#</a></h6>
+<ul><li><code>push src</code>：将 <code>src</code>（寄存器或立即数）放入栈顶，并相应地减少 <code>rsp</code>（内存地址）</li></ul>
+<ul><li><code>pop dst</code>：将栈顶的数据取出放到 <code>dst</code>，并相应地增加 <code>rsp</code>（内存地址）</li></ul>
+<p>  > <code>push</code> 和 <code>pop</code> 在 64 位系统下默认操作 8 个字节。</p>
+<h6 id="6.栈溢出Stack-Overflow">6.栈溢出（Stack Overflow）<a class="anchor" href="#6.栈溢出Stack-Overflow" aria-label="本节链接">#</a></h6>
+<p>当栈空间被耗尽，或者向栈中写入的数据超出了预先分配的栈帧大小，破坏了相邻的栈帧数据，就会发生栈溢出。</p>
+<p>​     <strong>注意</strong>：</p>
+<ul><li><mark>栈的大小是有限制的（通常在几 MB 左右，由操作系统设定）。</mark></li><li>==死循环递归（不断调用函数，不断压栈，从不返回）会迅速耗尽栈空=间。==</li><li><mark>在栈上分配超大数组（比如 <code>int arr[1000000]</code>）也会导致溢出。</mark></li></ul>
+<h5 id="标志位">标志位<a class="anchor" href="#标志位" aria-label="本节链接">#</a></h5>
+<p>在 x86-64 中，RFLAGS 记录指令执行后的状态。常见的四个标志位是：</p>
+<div class="table-wrap"><table><thead><tr><th>标志</th><th>什么时候为 1</th></tr></thead><tbody><tr><td>ZF</td><td>结果为零</td></tr><tr><td>SF</td><td>结果的最高位为 1</td></tr><tr><td>CF</td><td>加法产生无符号进位，或减法需要无符号借位</td></tr><tr><td>OF</td><td>有符号运算的数学结果超出了当前位宽能表示的范围</td></tr></tbody></table></div>
+<aside class="callout c-example"><p class="callout-title">EAX 等于 5 时，JE 为什么跳转？</p><div class="callout-body"><p>例如，<code>cmp eax, 5</code> 按 <code>eax - 5</code> 更新标志位，EAX 的值保持原样。如果 EAX 等于 5，差为零，ZF 就是 1，后面的 <code>je</code> 会跳转。如果两者不等，ZF 就是 0，<code>jne</code> 会跳转。</p></div></aside>
+<aside class="callout c-tip"><p class="callout-title">看跳转前哪条指令更新了标志</p><div class="callout-body"><p>条件跳转读取的是当前标志位。沿实际执行路径往前找最后一次更新相关标志的指令。遇到有符号与无符号比较，先确认跳转条件，再解释操作数。</p></div></aside>
+<p>更多例子见<a class="xlink" href="asm-basics.html">汇编语言</a>。</p>
+<hr>
+<aside class="callout c-question"><p class="callout-title">- 自查：写入 EBX 后，RBX 的高 32 位会怎样？</p><div class="callout-body"><p><strong>会清零。</strong> 例如向 EBX 写入 0x12345678 后，RBX 变成 0x0000000012345678。只读取 EBX 时，RBX 的高位保持原值。</p></div></aside>
+<h4 id="给你两个新手必踩的坑避雷指南">给你两个新手必踩的坑（避雷指南）<a class="anchor" href="#给你两个新手必踩的坑避雷指南" aria-label="本节链接">#</a></h4>
+<ol><li><strong>注意操作数宽度必须匹配</strong>：你不能 <code>MOV AL, 0xFFFF</code>（AL 只有 8 位，装不下 16 位的数），也不能 <code>MOV EAX, [RBP-4]</code> 却只定义了个字节。必须加前缀（BYTE, WORD, DWORD, QWORD）来明确内存大小。</li><li><strong>Intel 语法中，目标操作数在左边</strong>；但在 <strong>AT&T 语法</strong>中，恰恰相反（<code>movl $10, %eax</code> 表示把10赋给eax）。如果你看 Linux 的 GDB 反汇编，务必先确认当前是 <code>set disassembly-flavor intel</code> 还是 att。</li></ol>
+<h3 id="补充CTF">补充（CTF)<a class="anchor" href="#补充CTF" aria-label="本节链接">#</a></h3>
+<h4 id="关于ptr">关于ptr<a class="anchor" href="#关于ptr" aria-label="本节链接">#</a></h4>
+<p>在汇编语言（尤其是 CTF 中常见的 <strong>Intel 语法</strong>）里，<code>BYTE</code> 和 <code>PTR</code> 通常形影不离，写成 <strong><code>BYTE PTR</code></strong>。</p>
+<ul><li><strong><code>PTR</code>（Pointer）</strong>：<strong>“把后面的东西当成地址”</strong>（类型转换/强制指定）。</li><li><strong><code>BYTE</code></strong>：<strong>“这个地址对应的内存大小是 1 个字节”</strong>（宽度限定）。</li></ul>
+<p><strong>合在一起的核心含义就是：</strong>“我要操作<strong>内存地址</strong>，而且只操作该地址开始的 <strong>1 个字节</strong>”。</p>
+<blockquote><p>同理，你还会经常见到 <code>WORD PTR</code>（2字节）、<code>DWORD PTR</code>（4字节，32位）、<code>QWORD PTR</code>（8字节，64位）。</p></blockquote>
+<h5 id="1.-为什么必须要有它？核心难点">1. 为什么必须要有它？（核心难点）<a class="anchor" href="#1.-为什么必须要有它？核心难点" aria-label="本节链接">#</a></h5>
+<p>在 x86 汇编中，<strong>寄存器</strong>没有大小歧义（比如 <code>EAX</code> 天然就是 4 字节），但<strong>内存地址（方括号 <code>[]</code>）</strong>有。</p>
+<p>看看下面这条<strong>错误</strong>的指令：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>mov [eax], 1   ; 错误！汇编器会报错：不知道是写1字节、2字节还是4字节？</code></pre></div>
+<p>CPU 看到 <code>[eax]</code> 只知道“去这个地址”，但不知道“写多少个二进制位”。此时 <strong><code>BYTE PTR</code></strong> 就是给汇编器下命令：“别问了，就写 1 个字节！”</p>
+<p><strong>正确的写法：</strong></p>
+<p>assembly</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>mov BYTE PTR [eax], 1   ; 把1写入 eax 指向的内存地址，只占1个字节
+mov DWORD PTR [eax], 1  ; 把1写入 eax 指向的内存地址，占4个字节（后面3个字节补0）</code></pre></div>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#补充CTF">补充（CTF)</a></li></ul></nav>
+  </div>
+</article>
+<section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="asm-basics.html">汇编语言</a></h3><p class="muted small">寄存器、Intel 与 AT&amp;T 语法、操作数与寻址、常用指令、栈与标志位。</p></li></ul></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

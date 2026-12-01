@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字节序与位掩码 · 逆向笔记站</title>
+<meta name="description" content="小端与大端的字节排列，掩码选位，以及 Python 为什么需要掩码。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reverse.html">逆向工程</a><span>/</span><span class="cur">字节序与位掩码</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>字节序与位掩码</h1>
+    <p class="lede">小端与大端的字节排列，掩码选位，以及 Python 为什么需要掩码。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=%E5%AD%97%E8%8A%82%E5%BA%8F">#字节序</a></li><li><a href="../search.html?tag=%E6%8E%A9%E7%A0%81">#掩码</a></li><li><a href="../search.html?tag=%E5%BE%AA%E7%8E%AF%E7%A7%BB%E4%BD%8D">#循环移位</a></li><li><a href="../search.html?tag=Python">#Python</a></li></ul>
+    <p class="muted small">来源：桌面《spark知识总结.md》第 7–8 节 + 《不可逆算法》补丁</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>来源：桌面《spark知识总结.md》。</p>
+<aside class="callout c-example"><p class="callout-title">这个可以用来干什么？</p><div class="callout-body"><p>想从内存窗口读一个整数时，先看字节序。比如地址从低到高是 78 56 34 12，按 4 字节小端读就是 0x12345678。读出整数之后，如果只想取最低 8 位，再和 0xFF 做按位与，得到 0x78。先拼成数，再选位。</p></div></aside>
+<h5 id="7.小端序和大端序">7.小端序和大端序<a class="anchor" href="#7.小端序和大端序" aria-label="本节链接">#</a></h5>
+<p>小端序和大端序是<strong>多字节数据在内存中存储时，字节的排列顺序</strong>。它们本身不改变数据，只改变“先放哪个字节”。</p>
+<p><mark><strong>小端序</strong></mark>是低字节放低地址，<mark><strong>大端序</strong></mark>是低字节放高地址</p>
+<p>假设有一个 4 字节整数 <code>0x12345678</code>，其中：</p>
+<ul><li><code>0x12</code> 是<strong>最高字节</strong></li><li><code>0x78</code> 是<strong>最低字节</strong></li></ul>
+<p><strong>小端序</strong>的话内存里看到的是：<code>78 56 34 12</code>（从左向右地址升高）</p>
+<p><strong>大端序</strong>的话内存里看到的是：<code>12 34 56 78</code>（从左向右地址升高）</p>
+<blockquote><p><strong>小端序</strong>：x86/x64 架构选择小端。好处是低字节在低地址，做类型转换（如 32 位转 16 位）时不用移动地址，读低 16 位直接读前两个字节即可。</p><p><strong>大端序</strong>：一些 RISC 架构（如 PowerPC、SPARC）和<strong>网络协议</strong>选择大端。好处是符合人类阅读习惯，且高位在前便于快速判断符号和大小。</p></blockquote>
+<h5 id="8.什么是掩码，为什么要掩码？">8.什么是掩码，为什么要掩码？<a class="anchor" href="#8.什么是掩码，为什么要掩码？" aria-label="本节链接">#</a></h5>
+<p><strong>掩码</strong>用于选择保留哪些位。用低 N 位全为 1 的掩码，可以模拟只保留低 N 位。</p>
+<p>在python里会用到掩码是因为<strong>Python 的 <code>int</code> 没有位宽，永远不会溢出</strong>所以需要掩码</p>
+<aside class="callout c-example"><p class="callout-title">区分字节顺序与选位</p><div class="callout-body"><p>0x12345678 按小端排列为 78 56 34 12。对整数做 0x12345678 & 0xFF 得到 0x78，因为掩码只保留最低 8 位。按大端存储时，0x78 在最后一个字节，但按位与的结果仍是 0x78。</p></div></aside>
+<h5 id="9.-普通移位和循环移位">9. 普通移位和循环移位<a class="anchor" href="#9.-普通移位和循环移位" aria-label="本节链接">#</a></h5>
+<p>来源：Spark《不可逆算法》稿中对循环移位的解释。普通逻辑移位会丢掉移出边界的位，循环移位会把这些位转回另一端。先明确<strong>数据位宽</strong>，再数<strong>移动位数</strong>。</p>
+<div class="table-wrap"><table><thead><tr><th>以 4 位的 1001 为例</th><th>结果</th><th>怎么得到</th></tr></thead><tbody><tr><td>逻辑右移一位</td><td>0100</td><td>右端的 1 被丢掉，左端补 0</td></tr><tr><td>循环右移一位</td><td>1100</td><td>右端的 1 绕到左端</td></tr><tr><td>循环左移一位</td><td>0011</td><td>左端的 1 绕到右端</td></tr></tbody></table></div>
+<p>若看到反编译记号 ROR4(x, 1)，其中 4 通常指 4 字节，也就是 32 位操作数，参数 1 才是移动一位。应结合工具对该帮助函数的定义核对。</p>
+    </div>
+    
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

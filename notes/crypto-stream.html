@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加密与流密码 · 逆向笔记站</title>
+<meta name="description" content="RC4 属于哪一类，种子与伪随机序列怎么理解。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/crypto.html">密码学</a><span>/</span><span class="cur">加密与流密码</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>加密与流密码</h1>
+    <p class="lede">RC4 属于哪一类，种子与伪随机序列怎么理解。</p>
+    
+<div class="meta-row">
+  <span class="chip">密码学</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=%E6%B5%81%E5%AF%86%E7%A0%81">#流密码</a></li><li><a href="../search.html?tag=RC4">#RC4</a></li><li><a href="../search.html?tag=%E5%AF%B9%E7%A7%B0%E5%8A%A0%E5%AF%86">#对称加密</a></li><li><a href="../search.html?tag=%E5%BC%82%E6%88%96">#异或</a></li></ul>
+    <p class="muted small">来源：桌面《spark知识总结.md》第 14 节</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p><strong>用途</strong>：保护原始内容。按算法使用正确密钥才能解密。对称加密的例子包括 AES；下面用 RC4 说明流密码怎样使用密钥流。</p>
+<h3 id="理解-RC4-所属的类型">理解 RC4 所属的类型<a class="anchor" href="#理解-RC4-所属的类型" aria-label="本节链接">#</a></h3>
+<p>来源：《spark知识总结.md》的 RC4 小节。</p>
+<p>RC4 是一种流密码。用密钥初始化内部状态后，它产生一串密钥流，再把密钥流与明文字节逐个异或。用同一位置的密钥流再异或一次，可以还原该字节。例如，十六进制 41 与 2A 异或得到 6B，6B 再与 2A 异或会回到 41。</p>
+<p>这个例子只说明异或的可逆性。实际程序还需要确认密钥流从哪里来、处理的字节范围和顺序。RC4 属于旧算法，适合阅读历史材料和理解流密码概念。</p>
+<h3 id="种子和伪随机序列">种子和伪随机序列<a class="anchor" href="#种子和伪随机序列" aria-label="本节链接">#</a></h3>
+<p>来源：《提瓦特委托局·三》。原题解说，rand 产生的是「伪随机数」，内部有固定算法，srand 用来设置种子。</p>
+<p><strong>这个可以用来干什么？</strong> 做测试时，固定种子可以让同一个环境里的测试数据重复出现。比如今天发现某一组输入出错，记下种子和调用次数，明天就能在相同实现下复现这一组输入。</p>
+<aside class="callout c-example"><p class="callout-title">种子像一本书的起点</p><div class="callout-body"><p>两次都从同一页开始，每次都往后翻一页，看到的页序列就一样。种子决定起点，调用 rand 会推进状态。中途多调用一次，之后取到的值也会错开。</p></div></aside>
+<p>同样的种子在同一种实现里会得到相同序列。不同平台的 C 库可以采用不同算法，因此别把某平台的具体输出当成通用结果。C 的 rand 适合演示或简单测试，生成真实密钥要用专门的安全随机源。</p>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#理解-RC4-所属的类型">理解 RC4 所属的类型</a></li><li class="lvl-3"><a href="#种子和伪随机序列">种子和伪随机序列</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

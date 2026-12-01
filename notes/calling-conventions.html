@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x86-64 调用约定入门 · 逆向笔记站</title>
+<meta name="description" content="Windows 用 RCX/RDX/R8/R9，Linux 用 RDI/RSI/RDX/RCX/R8/R9。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reverse.html">逆向工程</a><span>/</span><span class="cur">x86-64 调用约定入门</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>x86-64 调用约定入门</h1>
+    <p class="lede">Windows 用 RCX/RDX/R8/R9，Linux 用 RDI/RSI/RDX/RCX/R8/R9。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A">#调用约定</a></li><li><a href="../search.html?tag=x86-64">#x86-64</a></li><li><a href="../search.html?tag=%E5%8F%82%E6%95%B0%E5%AF%84%E5%AD%98%E5%99%A8">#参数寄存器</a></li></ul>
+    <p class="muted small">来源：桌面笔记整理稿</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>来源：桌面《spark知识总结.md》。</p>
+<aside class="callout c-example"><p class="callout-title">这个可以用来干什么？</p><div class="callout-body"><p>看见 call，想知道它传了什么？拿 add(10, 20) 举例，Windows 下回头找 ECX、EDX 的赋值，Linux 下找 EDI、ESI。顺着赋值往回读，就知道参数来自常量、内存还是上一步的运算。</p></div></aside>
+<h3 id="x86-64-整数与指针参数">x86-64 整数与指针参数<a class="anchor" href="#x86-64-整数与指针参数" aria-label="本节链接">#</a></h3>
+<p><code>Windows</code>的 Microsoft x64 调用约定下，前四个整型或指针参数依次存放在RCX、RDX、R8、R9</p>
+<p><code>Linux</code>的 System V AMD64 调用约定下，前六个整型或指针参数依次存放在RDI、RSI、RDX、RCX、R8、R9</p>
+<aside class="callout c-example"><p class="callout-title">对比同一个调用</p><div class="callout-body"><p>假设函数接收两个整型参数，值分别为 10 和 20。Windows 下先看 RCX 和 RDX，Linux 下先看 RDI 和 RSI。这里讨论的是普通函数调用，浮点参数、聚合类型与系统调用另有规则。</p></div></aside>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#x86-64-整数与指针参数">x86 64 整数与指针参数</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

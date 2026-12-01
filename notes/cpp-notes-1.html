@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ 笔记（一） · 逆向笔记站</title>
+<meta name="description" content="程序基本要素、数据类型与表达式、命名空间与关键字。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reference.html">离线参考资料</a><span>/</span><span class="cur">C++ 笔记（一）</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>C++ 笔记（一）</h1>
+    <p class="lede">程序基本要素、数据类型与表达式、命名空间与关键字。</p>
+    
+<div class="meta-row">
+  <span class="chip">离线参考资料</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=C%2B%2B">#C++</a></li><li><a href="../search.html?tag=%E5%9F%BA%E7%A1%80">#基础</a></li><li><a href="../search.html?tag=%E7%B1%BB%E5%9E%8B">#类型</a></li><li><a href="../search.html?tag=%E8%A1%A8%E8%BE%BE%E5%BC%8F">#表达式</a></li></ul>
+    <p class="muted small">来源：离线课程笔记</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>[TOC]</p>
+<p><figure class="fig"><img src="../assets/img/cpp-notes-1/1.png" alt="image-20260920185337648" loading="lazy"><figcaption>image-20260920185337648</figcaption></figure></p>
+<h3 id="一，c++程序的基本要素">一，c++程序的基本要素<a class="anchor" href="#一，c++程序的基本要素" aria-label="本节链接">#</a></h3>
+<h4 id="1.1c++程序的基本要素">1.1c++程序的基本要素<a class="anchor" href="#1.1c++程序的基本要素" aria-label="本节链接">#</a></h4>
+<h5 id="1.注释">1.注释<a class="anchor" href="#1.注释" aria-label="本节链接">#</a></h5>
+<p>c++中用<code>//</code>来表示注释，例如</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int a=1      //给a赋值为1</code></pre></div>
+<p>注释只起到解释程序段的功能，不参与命令</p>
+<h5 id="2.编译预处理指令">2.编译预处理指令<a class="anchor" href="#2.编译预处理指令" aria-label="本节链接">#</a></h5>
+<p>C++ 程序的编译过程分为四个阶段：<strong>预处理 -> 编译 -> 汇编 -> 链接</strong>。“预处理”就是<strong>正式编译代码之前</strong>的一个预备阶段。在这个阶段，编译器还没开始真正把 C++ 翻译成机器码，而是先处理那些以 <strong><code>#</code></strong> 开头的特殊命令，也就是<strong>预处理指令</strong>。</p>
+<p><strong>预处理</strong>以<code>#</code>开头，且<strong>不加分号 <code>;</code></strong>。常用的主要有三类：</p>
+<h6 id="1文件包含指令：include">1>文件包含指令：<code>#include</code><a class="anchor" href="#1文件包含指令：include" aria-label="本节链接">#</a></h6>
+<ul><li><strong>作用</strong>：把另一个文件的内容<strong>原封不动地复制粘贴</strong>到当前这行代码的位置。</li><li><strong>为什么需要</strong>：你写 <code>cout</code> 和 <code>cin</code> 的时候，其实编译器并不知道它们是什么。<code>#include &lt;iostream&gt;</code> 的作用就是把标准库中声明了 <code>cout</code> 和 <code>cin</code> 的代码复制过来，告诉编译器：“这些名字是合法的，你去后面的库文件里找它的实现”。</li><li><strong>两种写法</strong>：</li></ul>
+<p>  - <code>#include &lt;iostream&gt;</code>：尖括号，<strong>系统标准库</strong>。编译器会去系统目录找。   - <code>#include &quot;my_header.h&quot;</code>：双引号，<strong>用户自定义头文件</strong>。编译器会优先在当前项目目录找，找不到再去系统目录找。</p>
+<h6 id="2宏定义指令：define">2>宏定义指令：<code>#define</code><a class="anchor" href="#2宏定义指令：define" aria-label="本节链接">#</a></h6>
+<ul><li><strong>作用</strong>：单纯的文本替换。在预处理阶段，代码中所有出现宏名的地方，都会被替换成宏定义的内容。</li></ul>
+<ul><li><strong>无参宏（常量替换）</strong>：</li></ul>
+<p>  ``<code>c++   #define PI 3.14159   #define MAX_SIZE 100   </code>``</p>
+<p>  在代码里写 <code>double area = PI * r * r;</code>，预处理后，这句代码在编译器眼里其实变成了 <code>double area = 3.14159 * r * r;</code>。</p>
+<h5 id="3.-条件编译指令：if、ifdef、ifndef-等">3. 条件编译指令：<code>#if</code>、<code>#ifdef</code>、<code>#ifndef</code> 等<a class="anchor" href="#3.-条件编译指令：if、ifdef、ifndef-等" aria-label="本节链接">#</a></h5>
+<ul><li>##### <strong>作用</strong>：<strong>让编译器按条件决定哪部分代码参与编译，哪部分代码被丢弃</strong>（相当于注释掉）。</li></ul>
+<ul><li><strong>最经典的用法：防止头文件重复包含</strong></li></ul>
+<p>  如果你在 <code>a.h</code> 和 <code>b.h</code> 中都 <code>#include &quot;common.h&quot;</code>，当它们被一起包含时，<code>common.h</code> 的内容就会被复制两次，导致重复定义错误。   解决方案就是用条件编译包住头文件：</p>
+<p>  ```c++   #ifndef COMMON_H   // 如果 COMMON_H 没有被定义过   #define COMMON_H   // 那就定义它，并开始编译下面的代码</p>
+<p>  // ... 头文件的真正内容 ...</p>
+<p>  #endif             // 结束条件编译   ```</p>
+<p>  这样即使 <code>common.h</code> 被多次包含，由于第一次包含时 <code>COMMON_H</code> 已经被定义了，后面再次遇到 <code>#ifndef COMMON_H</code> 就会直接跳过后面的内容，从而避免了重复包含。</p>
+<ul><li><strong>跨平台编译</strong>：根据不同的操作系统，编译不同的代码段。</li></ul>
+<p>  ``<code>c++   #ifdef _WIN32       // Windows 平台专用的代码   #else       // Linux / Mac 平台专用的代码   #endif   </code>``</p>
+<h5 id="3.使用标准命名空间std">3.使用标准命名空间std<a class="anchor" href="#3.使用标准命名空间std" aria-label="本节链接">#</a></h5>
+<p>代码为</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>using namespace std</code></pre></div>
+<p><span class="pending" title="该锚点在本页不存在"><strong>跳转到锚点</strong><span class="pending-tag">锚点缺失</span></span></p>
+<aside class="callout c-note"><p class="callout-title">补充：std::cout 怎么读？</p><div class="callout-body"><p>把 std::cout 读成「std 命名空间里的 cout」。例如 std::cout 和 std::cin 都用同一个前缀。看到 :: 时，可以先看左边提供了什么作用域，再看右边的名字。</p></div></aside>
+<h5 id="4.主函数main">4.主函数<code>main</code><a class="anchor" href="#4.主函数main" aria-label="本节链接">#</a></h5>
+<p>主函数是该程序的主题部分，有其声明部分·<code>int main()</code>和一对花括号<code>{}</code>括起来的函数构成。c++程序均由一个或者多个函数组成，其中必须有<code>main()</code>其余可以是库函数或者用户自定义的函数。</p>
+<h5 id="5.语句">5.语句<a class="anchor" href="#5.语句" aria-label="本节链接">#</a></h5>
+<p>每一个语句都要以分号<code>;</code>结尾，分为<strong>说明语句</strong>和<strong>执行语句</strong>。<mark>说明语句用于说明程序中使用的变量，函数等的类型和参数</mark>，执行语句用于执行某种功能。</p>
+<h5 id="6.输入与输出">6.输入与输出<a class="anchor" href="#6.输入与输出" aria-label="本节链接">#</a></h5>
+<p>在c++中</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>cin&gt;&gt;     //输出语句</code></pre></div>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>cout&lt;&lt;    //输入语句</code></pre></div>
+<p>他们的头文件就是<code>&lt;iostream&gt;</code>命名空间在<code>std</code></p>
+<p>i<strong>在连续输入多个值时：</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int a, b, c;
+cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;      // 输入：10 20 30（用空格或回车隔开）</code></pre></div>
+<p><code>cin</code> <strong>会自动根据变量类型进行类型转换（你输入数字字符，它会转为对应整数或小数）。</strong></p>
+<hr>
+<h4 id="1.2信息在计算机中的表示">1.2信息在计算机中的表示<a class="anchor" href="#1.2信息在计算机中的表示" aria-label="本节链接">#</a></h4>
+<h5 id="1.进位计数制">1.进位计数制<a class="anchor" href="#1.进位计数制" aria-label="本节链接">#</a></h5>
+<p>进位计数制包括二进制，八进制，十进制，十六进制</p>
+<p><strong>以十进制为例子</strong></p>
+<p><strong>数码</strong>：一组用来表示某种数制的符号。十进制的数码是0,1,2,3,4,5,6,7,8,9； <strong>基数</strong>：某数制可以使用的数码个数。例如，十进制的基数是10；二进制的基数是2。 <strong>数位</strong>：数码在一个数中所处的位置。 <strong>权</strong>：权是基数的幂，表示数码在不同位置上的数值。</p>
+<div class="table-wrap"><table><thead><tr><th><strong>数位号</strong></th><th>2</th><th>1</th><th>0</th><th>-1</th><th>-2</th></tr></thead><tbody><tr><td><strong>数值</strong></td><td>1</td><td>2</td><td>3.</td><td>4</td><td>5</td></tr><tr><td><strong>权值</strong></td><td>10^2^</td><td>10^1^</td><td>10^0^</td><td>10^-1^</td><td>10^-2^</td></tr></tbody></table></div>
+<p><strong>推广到一般的 R 进制进位计数制数据，具体特点如下：</strong> （1）R 进制有 R 个数码，分别是 0,1,2,…,R-1。 （2）以小数点为界，数位号向左依次是 0,1,2,…；向右依次是 -1,-2,-3,…。 （3）R 进制的基数是 R。 （4）数值的每个数位都有权值，权值是其基数的数位次幂。 （5）R 进制的数值是所有数位上的数码乘以其权值的累加和。</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.1371em;vertical-align:-1.336em;"></span><span class="mord">±</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8011em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">−</span><span class="mord mathnormal mtight">m</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.336em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8747em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8747em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span></span></span></span></span></span></span></span></div>
+<p>其中，\(i\) 是数位号，\(k~i~\) 是第 \(i\) 位的数码，\(m\) 是小数位数，\(n\) 是整数位数。 （6）每个数位上的数码遵从“逢 R 进一”的进位规则。</p>
+<h6 id="1不同进制在计算机里的表示"><font color="red"><strong>1>不同进制在计算机里的表示</strong></font><a class="anchor" href="#1不同进制在计算机里的表示" aria-label="本节链接">#</a></h6>
+<div class="table-wrap"><table><thead><tr><th>进制</th><th>后缀（常出现在汇编）</th><th>前缀（常出现在py和c/c++）</th></tr></thead><tbody><tr><td>二进制</td><td>B</td><td>0b</td></tr><tr><td>八进制</td><td>O</td><td>0</td></tr><tr><td>十进制</td><td>D（可以不加）</td><td>没有</td></tr><tr><td>十六进制</td><td>H</td><td>0x</td></tr></tbody></table></div>
+<h6 id="2进制间的转换"><font color="red"><strong>2>进制间的转换</strong></font><a class="anchor" href="#2进制间的转换" aria-label="本节链接">#</a></h6>
+<h6 id="R进制-转换为-十进制"><font color="blue" size=5>R进制 转换为 十进制</font><a class="anchor" href="#R进制-转换为-十进制" aria-label="本节链接">#</a></h6>
+<p><strong>方法：按权展开求和。</strong> 把R进制数每一位上的数码乘以该位的权值（基数的数位次幂），然后累加。</p>
+<ul><li><strong>整数部分</strong>：从右向左，权值依次为 <code>R^0, R^1, R^2...</code></li><li><strong>小数部分</strong>：从左向右，权值依次为 <code>R^-1, R^-2, R^-3...</code></li></ul>
+<p><strong>示例：二进制 <code>(1101.01)₂</code> 转十进制</strong> <code>= 1×2^3 + 1×2^2 + 0×2^1 + 1×2^0 + 0×2^-1 + 1×2^-2</code> <code>= 8 + 4 + 0 + 1 + 0 + 0.25</code> <code>= (13.25)₁₀</code></p>
+<h6 id="十进制-转换为-R进制"><font color="blue" size=5> 十进制 转换为 R进制</font><a class="anchor" href="#十进制-转换为-R进制" aria-label="本节链接">#</a></h6>
+<p><strong>方法：整数部分和小数部分分别转换，最后拼在一起。</strong></p>
+<p><strong><font color="green">整数部分：除R取余，逆序排列</font></strong></p>
+<p>将十进制数不断除以R，记录每次的余数，直到商为0。将余数<strong>从下往上</strong>（逆序）读取。</p>
+<p><strong>示例：十进制 <code>13</code> 转二进制</strong> 13 ÷ 2 = 6 ...... 余 1 6 ÷ 2 = 3 ...... 余 0 3 ÷ 2 = 1 ...... 余 1 1 ÷ 2 = 0 ...... 余 1 逆序排列余数得：<code>1101</code>，即 <code>(13)₁₀ = (1101)₂</code></p>
+<p><strong><font color="green">小数部分：乘R取整，顺序排列</font></strong></p>
+<p>将小数部分不断乘以R，记录每次得到的整数部分，直到小数部分为0或达到精度要求。将整数部分<strong>从上往下</strong>（顺序）读取。</p>
+<p><strong>示例：十进制 <code>0.25</code> 转二进制</strong> 0.25 × 2 = 0.50 ...... 取整 0 0.50 × 2 = 1.00 ...... 取整 1 顺序排列得：<code>01</code>，即 <code>(0.25)₁₀ = (0.01)₂</code></p>
+<h6 id="二进制-与-八进制、十六进制之间的转换"><font color="blue" size=5> 二进制 与 八进制、十六进制之间的转换</font><a class="anchor" href="#二进制-与-八进制、十六进制之间的转换" aria-label="本节链接">#</a></h6>
+<p>因为 8 = 2³，16 = 2⁴，所以它们之间的转换非常方便，<strong>不需要经过十进制</strong>。</p>
+<p><strong><font color="green">二进制 ↔ 八进制</font></strong></p>
+<ul><li><strong>二转八</strong>：以小数点为界，整数部分从右向左、小数部分从左向右，<strong>3位一组</strong>。不足3位的补0。</li><li><strong>八转二</strong>：将每位八进制数替换为对应的3位二进制数。</li></ul>
+<p><strong>示例：二进制 <code>(10 110 101.1)₂</code> 转八进制</strong> 补0分组：<code>010 110 101 . 100</code> 替换数值：<code>2 6 5 . 4</code> 结果：<code>(265.4)₈</code></p>
+<p><strong><font color="green">二进制 ↔ 十六进制</font></strong></p>
+<ul><li><strong>二转十六</strong>：以小数点为界，<strong>4位一组</strong>。不足4位的补0。</li><li><strong>十六转二</strong>：将每位十六进制数替换为对应的4位二进制数。</li></ul>
+<p><strong>示例：二进制 <code>(101 1010.1)₂</code> 转十六进制</strong> 补0分组：<code>0101 1010 . 1000</code> 替换数值：<code>5 A . 8</code> 结果：<code>(5A.8)₁₆</code></p>
+<p>​                                                                                      <font color="blue" size=10>常用表格</font></p>
+<div class="table-wrap"><table><thead><tr><th>十进制</th><th>二进制</th><th>八进制</th><th>十六进制</th></tr></thead><tbody><tr><td>0</td><td>0000</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0001</td><td>1</td><td>1</td></tr><tr><td>2</td><td>0010</td><td>2</td><td>2</td></tr><tr><td>3</td><td>0011</td><td>3</td><td>3</td></tr><tr><td>4</td><td>0100</td><td>4</td><td>4</td></tr><tr><td>5</td><td>0101</td><td>5</td><td>5</td></tr><tr><td>6</td><td>0110</td><td>6</td><td>6</td></tr><tr><td>7</td><td>0111</td><td>7</td><td>7</td></tr><tr><td>8</td><td>1000</td><td>10</td><td>8</td></tr><tr><td>9</td><td>1001</td><td>11</td><td>9</td></tr><tr><td>10</td><td>1010</td><td>12</td><td>A</td></tr><tr><td>11</td><td>1011</td><td>13</td><td>B</td></tr><tr><td>12</td><td>1100</td><td>14</td><td>C</td></tr><tr><td>13</td><td>1101</td><td>15</td><td>D</td></tr><tr><td>14</td><td>1110</td><td>16</td><td>E</td></tr><tr><td>15</td><td>1111</td><td>17</td><td>F</td></tr></tbody></table></div>
+<h6 id="3数据的BCD码"><font color="red"><strong>3>数据的BCD码</strong></font><a class="anchor" href="#3数据的BCD码" aria-label="本节链接">#</a></h6>
+<div class="table-wrap"><table><thead><tr><th>十进制数</th><th>8421码 (最常用)</th></tr></thead><tbody><tr><td>0</td><td>0000</td></tr><tr><td>1</td><td>0001</td></tr><tr><td>2</td><td>0010</td></tr><tr><td>3</td><td>0011</td></tr><tr><td>4</td><td>0100</td></tr><tr><td>5</td><td>0101</td></tr><tr><td>6</td><td>0110</td></tr><tr><td>7</td><td>0111</td></tr><tr><td>8</td><td>1000</td></tr><tr><td>9</td><td>1001</td></tr></tbody></table></div>
+<blockquote><p>注意：BCD码可以用十六进制表示。例如：</p><p>98的BCD码是1001 1000也是98H                       </p><p>要和进制间的转换区分开</p></blockquote>
+<h5 id="2.带符号数在计算机中的表示">2.带符号数在计算机中的表示<a class="anchor" href="#2.带符号数在计算机中的表示" aria-label="本节链接">#</a></h5>
+<h6 id="1-原码Sign-Magnitude-Representation"><strong><font color="red">1> 原码（Sign-Magnitude Representation）</font></strong><a class="anchor" href="#1-原码Sign-Magnitude-Representation" aria-label="本节链接">#</a></h6>
+<p><strong>规则</strong>：最高位为符号位（0正1负），其余位为数值的绝对值。</p>
+<ul><li>正数：符号位为0，数值位不变。</li><li>负数：符号位为1，数值位不变。</li></ul>
+<p><strong>示例（以8位二进制为例）</strong>：</p>
+<ul><li>真值 <code>+3</code> 的原码：<code>0000 0011</code></li><li>真值 <code>-3</code> 的原码：<code>1000 0011</code></li></ul>
+<h6 id="2反码One's-Complement"><strong><font color="red">2>反码（One's Complement）</font></strong><a class="anchor" href="#2反码One's-Complement" aria-label="本节链接">#</a></h6>
+<p><strong>规则</strong>：</p>
+<ul><li>正数：与原码相同。</li><li>负数：符号位保持为1，数值位<strong>按位取反</strong>。</li></ul>
+<p><strong>示例（以8位二进制为例）</strong>：</p>
+<ul><li>真值 <code>+3</code> 的反码：<code>0000 0011</code></li><li>真值 <code>-3</code> 的反码：<code>1111 1100</code></li></ul>
+<h6 id="3补码Two's-Complement——-【计算机采用的标准】"><strong><font color="red">3>补码（Two's Complement）—— 【计算机采用的标准】</font></strong><a class="anchor" href="#3补码Two's-Complement——-【计算机采用的标准】" aria-label="本节链接">#</a></h6>
+<p><strong>规则</strong>：</p>
+<ul><li>正数：与原码相同。</li><li>负数：符号位保持为1，数值位按位取反，<strong>末位加1</strong>。（即：负数的补码 = 反码 + 1）</li></ul>
+<p><strong>示例（以8位二进制为例）</strong>：</p>
+<ul><li>真值 <code>+3</code> 的补码：<code>0000 0011</code></li><li>真值 <code>-3</code> 的补码：<code>1111 1101</code> （反码 <code>1111 1100</code> 末位加1）</li></ul>
+<blockquote><p>利用补码，可以将减法转化为加法</p></blockquote>
+<p><strong>注意：</strong>补码也可以用<strong>十六进制</strong>表示，例如57的补码是0011 1001也就是39H</p>
+<h6 id="4整数的表示方法"><strong><font color="red">4>整数的表示方法</font></strong><a class="anchor" href="#4整数的表示方法" aria-label="本节链接">#</a></h6>
+<p>现代计算机中有符号整数统一采用<strong>补码</strong>表示。运算结果超出该类型能表示的范围就会发生<strong>溢出</strong></p>
+<h6 id="5浮点数实数的表示方法"><strong><font color="red">5>浮点数(实数)的表示方法</font></strong><a class="anchor" href="#5浮点数实数的表示方法" aria-label="本节链接">#</a></h6>
+<blockquote><p>计算机中实数小数点的位置不确定，基数默认为 <strong>2</strong>，采用 <strong>IEEE</strong> 规定的方法。</p></blockquote>
+<p><strong><font color="green">基本格式</font></strong></p>
+<p>公式：(−1)^S^×2^E^×(b~0~.b~1~b~2~⋯b~p−1~)</p>
+<ul><li><strong>S</strong>：符号位（0正，1负）</li><li><strong>E</strong>：指数（带偏移量的无符号整数）</li><li><strong>尾数</strong>：b0恒为1，与小数点一起<strong>隐含</strong>，不占存储空间.</li></ul>
+<p><strong>存储结构</strong>：<code>符号(S) | 指数(E) | 尾数(小数部分)</code></p>
+<p><strong><font color="green">浮点数类型对比</font></strong></p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>总位数</th><th>尾数位</th><th>指数位</th><th>偏移量</th></tr></thead><tbody><tr><td><strong>单精度</strong></td><td>32</td><td>23</td><td>8</td><td><strong>+127</strong></td></tr><tr><td><strong>双精度</strong></td><td>64</td><td>52</td><td>11</td><td><strong>+1023</strong></td></tr><tr><td>扩充精度</td><td>80</td><td>64</td><td>15</td><td>+16383</td></tr></tbody></table></div>
+<blockquote><p><strong>核心公式</strong>：实际指数值 = 存储的指数值 - 偏移量</p></blockquote>
+<h5 id="3.字符在计算机中的表示">3.字符在计算机中的表示<a class="anchor" href="#3.字符在计算机中的表示" aria-label="本节链接">#</a></h5>
+<p>在计算机中普遍采用<strong>美国信息交换标准代码(<mark>ASCII</mark>)</strong>来表示西文字母或者一个符号。ASCII码采用7位二进制数来表示一个字母或者字符信息,包括32个控制码和96个符号。最高位补充0</p>
+<h6 id="1.控制字符-0-31,-127"><strong><font color="red">1.>控制字符 (0 - 31, 127)</font></strong><a class="anchor" href="#1.控制字符-0-31,-127" aria-label="本节链接">#</a></h6>
+<p><strong>(通常不可打印，用于控制设备)</strong></p>
+<div class="table-wrap"><table><thead><tr><th>十进制</th><th>十六进制</th><th>字符</th><th>说明</th><th>十进制</th><th>十六进制</th><th>字符</th><th>说明</th></tr></thead><tbody><tr><td>0</td><td>00H</td><td>NUL</td><td>空字符</td><td>16</td><td>10H</td><td>DLE</td><td>数据链路转义</td></tr><tr><td>1</td><td>01H</td><td>SOH</td><td>标题开始</td><td>17</td><td>11H</td><td>DC1</td><td>设备控制1</td></tr><tr><td>2</td><td>02H</td><td>STX</td><td>正文开始</td><td>18</td><td>12H</td><td>DC2</td><td>设备控制2</td></tr><tr><td>3</td><td>03H</td><td>ETX</td><td>正文结束</td><td>19</td><td>13H</td><td>DC3</td><td>设备控制3</td></tr><tr><td>4</td><td>04H</td><td>EOT</td><td>传输结束</td><td>20</td><td>14H</td><td>DC4</td><td>设备控制4</td></tr><tr><td>5</td><td>05H</td><td>ENQ</td><td>询问</td><td>21</td><td>15H</td><td>NAK</td><td>否定应答</td></tr><tr><td>6</td><td>06H</td><td>ACK</td><td>确认</td><td>22</td><td>16H</td><td>SYN</td><td>同步空闲</td></tr><tr><td>7</td><td>07H</td><td>BEL</td><td>响铃</td><td>23</td><td>17H</td><td>ETB</td><td>传输块结束</td></tr><tr><td>8</td><td>08H</td><td>BS</td><td>退格</td><td>24</td><td>18H</td><td>CAN</td><td>取消</td></tr><tr><td>9</td><td>09H</td><td>HT</td><td>水平制表</td><td>25</td><td>19H</td><td>EM</td><td>介质结束</td></tr><tr><td>10</td><td>0AH</td><td>LF</td><td>换行</td><td>26</td><td>1AH</td><td>SUB</td><td>替换</td></tr><tr><td>11</td><td>0BH</td><td>VT</td><td>垂直制表</td><td>27</td><td>1BH</td><td>ESC</td><td>转义</td></tr><tr><td>12</td><td>0CH</td><td>FF</td><td>换页</td><td>28</td><td>1CH</td><td>FS</td><td>文件分隔符</td></tr><tr><td>13</td><td>0DH</td><td>CR</td><td>回车</td><td>29</td><td>1DH</td><td>GS</td><td>组分隔符</td></tr><tr><td>14</td><td>0EH</td><td>SO</td><td>移出</td><td>30</td><td>1EH</td><td>RS</td><td>记录分隔符</td></tr><tr><td>15</td><td>0FH</td><td>SI</td><td>移入</td><td>31</td><td>1FH</td><td>US</td><td>单元分隔符</td></tr><tr><td><strong>127</strong></td><td><strong>7FH</strong></td><td><strong>DEL</strong></td><td><strong>删除</strong></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h6 id="2.可打印字符-32-126"><strong><font color="red">2.>可打印字符 (32 - 126)</font></strong><a class="anchor" href="#2.可打印字符-32-126" aria-label="本节链接">#</a></h6>
+<div class="table-wrap"><table><thead><tr><th>十进制</th><th>十六进制</th><th>字符</th><th>十进制</th><th>十六进制</th><th>字符</th><th>十进制</th><th>十六进制</th><th>字符</th><th>十进制</th><th>十六进制</th><th>字符</th></tr></thead><tbody><tr><td>32</td><td>20H</td><td>(空格)</td><td>56</td><td>38H</td><td>8</td><td>80</td><td>50H</td><td>P</td><td>104</td><td>68H</td><td>h</td></tr><tr><td>33</td><td>21H</td><td>!</td><td>57</td><td>39H</td><td>9</td><td>81</td><td>51H</td><td>Q</td><td>105</td><td>69H</td><td>i</td></tr><tr><td>34</td><td>22H</td><td>"</td><td>58</td><td>3AH</td><td>:</td><td>82</td><td>52H</td><td>R</td><td>106</td><td>6AH</td><td>j</td></tr><tr><td>35</td><td>23H</td><td>#</td><td>59</td><td>3BH</td><td>;</td><td>83</td><td>53H</td><td>S</td><td>107</td><td>6BH</td><td>k</td></tr><tr><td>36</td><td>24H</td><td>$</td><td>60</td><td>3CH</td><td><</td><td>84</td><td>54H</td><td>T</td><td>108</td><td>6CH</td><td>l</td></tr><tr><td>37</td><td>25H</td><td>%</td><td>61</td><td>3DH</td><td>=</td><td>85</td><td>55H</td><td>U</td><td>109</td><td>6DH</td><td>m</td></tr><tr><td>38</td><td>26H</td><td>&</td><td>62</td><td>3EH</td><td>></td><td>86</td><td>56H</td><td>V</td><td>110</td><td>6EH</td><td>n</td></tr><tr><td>39</td><td>27H</td><td>'</td><td>63</td><td>3FH</td><td>?</td><td>87</td><td>57H</td><td>W</td><td>111</td><td>6FH</td><td>o</td></tr><tr><td>40</td><td>28H</td><td>(</td><td>64</td><td>40H</td><td>@</td><td>88</td><td>58H</td><td>X</td><td>112</td><td>70H</td><td>p</td></tr><tr><td>41</td><td>29H</td><td>)</td><td>65</td><td>41H</td><td>A</td><td>89</td><td>59H</td><td>Y</td><td>113</td><td>71H</td><td>q</td></tr><tr><td>42</td><td>2AH</td><td>*</td><td>66</td><td>42H</td><td>B</td><td>90</td><td>5AH</td><td>Z</td><td>114</td><td>72H</td><td>r</td></tr><tr><td>43</td><td>2BH</td><td>+</td><td>67</td><td>43H</td><td>C</td><td>91</td><td>5BH</td><td>[</td><td>115</td><td>73H</td><td>s</td></tr><tr><td>44</td><td>2CH</td><td>,</td><td>68</td><td>44H</td><td>D</td><td>92</td><td>5CH</td><td>\</td><td>116</td><td>74H</td><td>t</td></tr><tr><td>45</td><td>2DH</td><td>-</td><td>69</td><td>45H</td><td>E</td><td>93</td><td>5DH</td><td>]</td><td>117</td><td>75H</td><td>u</td></tr><tr><td>46</td><td>2EH</td><td>.</td><td>70</td><td>46H</td><td>F</td><td>94</td><td>5EH</td><td>^</td><td>118</td><td>76H</td><td>v</td></tr><tr><td>47</td><td>2FH</td><td>/</td><td>71</td><td>47H</td><td>G</td><td>95</td><td>5FH</td><td>_</td><td>119</td><td>77H</td><td>w</td></tr><tr><td>48</td><td>30H</td><td>0</td><td>72</td><td>48H</td><td>H</td><td>96</td><td>60H</td><td>`</td><td>120</td><td>78H</td><td>x</td></tr><tr><td>49</td><td>31H</td><td>1</td><td>73</td><td>49H</td><td>I</td><td>97</td><td>61H</td><td>a</td><td>121</td><td>79H</td><td>y</td></tr><tr><td>50</td><td>32H</td><td>2</td><td>74</td><td>4AH</td><td>J</td><td>98</td><td>62H</td><td>b</td><td>122</td><td>7AH</td><td>z</td></tr><tr><td>51</td><td>33H</td><td>3</td><td>75</td><td>4BH</td><td>K</td><td>99</td><td>63H</td><td>c</td><td>123</td><td>7BH</td><td>{</td></tr><tr><td>52</td><td>34H</td><td>4</td><td>76</td><td>4CH</td><td>L</td><td>100</td><td>64H</td><td>d</td><td>124</td><td>7CH</td><td>\</td><td></td></tr><tr><td>53</td><td>35H</td><td>5</td><td>77</td><td>4DH</td><td>M</td><td>101</td><td>65H</td><td>e</td><td>125</td><td>7DH</td><td>}</td></tr><tr><td>54</td><td>36H</td><td>6</td><td>78</td><td>4EH</td><td>N</td><td>102</td><td>66H</td><td>f</td><td>126</td><td>7EH</td><td>~</td></tr><tr><td>55</td><td>37H</td><td>7</td><td>79</td><td>4FH</td><td>O</td><td>103</td><td>67H</td><td>g</td><td></td><td></td><td></td></tr></tbody></table></div>
+<blockquote><p>汉字的编码有<strong>GB 2312-80,GBK-1995,GB 18030-2000</strong></p></blockquote>
+<p><strong>如果编码不一致会出现乱码，详细的点锚点</strong><span class="pending" title="该锚点在本页不存在"><strong>跳转到锚点</strong><span class="pending-tag">锚点缺失</span></span></p>
+<h3 id="二，数据基本类型和表达式">二，数据基本类型和表达式<a class="anchor" href="#二，数据基本类型和表达式" aria-label="本节链接">#</a></h3>
+<h4 id="2.1数据类型">2.1数据类型<a class="anchor" href="#2.1数据类型" aria-label="本节链接">#</a></h4>
+<blockquote><p>在计算机中，内存有一定量的存储单元，每个存储单元可以存放一个字节<strong>（一字节=8个二进制位）。</strong>一个字节是<strong>一比特（B)</strong>，往上还有<strong>KB,MB,GB,TB</strong>，他们之间的换算都是<strong>1024倍</strong>。</p></blockquote>
+<p><strong>在C++中，数据类型分为两大类:</strong><mark>基本数据类型和导出数据类型</mark>，<strong>基本数据类型</strong>是C++中中预定义的数据类型，<mark>包括布尔型（bool），字符型（char），整型（int），实型（float），双精度浮点型（double）和无值型（void）</mark>。<strong>导入型数据类型</strong>是用户根据程序设计的需要，按照C++的语法规则，由基本数据类型构造的数据类型，包括<mark>数组，指针，结构体，共同体，枚举和类</mark>等。下面是C++中的基本数据类型</p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>名称</th><th>占用字节数</th><th>取值范围</th></tr></thead><tbody><tr><td><code>bool</code></td><td>布尔型</td><td>1</td><td><code>true</code> 或 <code>false</code></td></tr><tr><td><code>char</code></td><td>有符号字符型</td><td>1</td><td>-128～127</td></tr><tr><td><code>unsigned char</code></td><td>无符号字符型</td><td>1</td><td>0～255</td></tr><tr><td><code>short int</code></td><td>有符号短整型</td><td>2</td><td>-32 768～32 767</td></tr><tr><td><code>unsigned short int</code></td><td>无符号短整型</td><td>2</td><td>0～65 535</td></tr><tr><td><code>int</code></td><td>有符号整型</td><td>4</td><td>−231∼(231−1)−231∼(231−1)</td></tr><tr><td><code>unsigned int</code></td><td>无符号整型</td><td>4</td><td>0∼(232−1)0∼(232−1)</td></tr><tr><td><code>long int</code></td><td>有符号长整型</td><td>4</td><td>−231∼(231−1)−231∼(231−1)</td></tr><tr><td><code>unsigned long int</code></td><td>无符号长整型</td><td>4</td><td>0∼(232−1)0∼(232−1)</td></tr><tr><td><code>float</code></td><td>实型(单精度型)</td><td>4</td><td>±10−38∼±1038±10−38∼±1038</td></tr><tr><td><code>double</code></td><td>双精度型</td><td>8</td><td>±10−308∼±10308±10−308∼±10308</td></tr><tr><td><code>long double</code></td><td>长双精度型</td><td>16</td><td>±10−4931∼±104932±10−4931∼±104932</td></tr></tbody></table></div>
+<h4 id="2.2常量与变量">2.2常量与变量<a class="anchor" href="#2.2常量与变量" aria-label="本节链接">#</a></h4>
+<h5 id="1.常量">1.常量<a class="anchor" href="#1.常量" aria-label="本节链接">#</a></h5>
+<p>常量是指程序在运行过程中其值始终不变的量，其中直接表示的量为<strong>直接常量</strong>，用符号表示的量称为<strong>符号常量</strong>。</p>
+<p><strong>在c++中有两种方法定义符号常量：</strong>一种是用编译预处理指令；另一种是使用C++中的常量说明符<code>coust</code>，例如</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>#define PI 3.1415926</code></pre></div>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>const double radius=2.5</code></pre></div>
+<blockquote><p><strong>注意：</strong>在程序中符号常量必须先定义后使用，并且符号常量在程序中只能引用不能改变其值。<strong>并且</strong><code>const</code> 常量在定义时<strong>必须初始化</strong>，定义后不可修改。</p></blockquote>
+<h5 id="2.变量">2.变量<a class="anchor" href="#2.变量" aria-label="本节链接">#</a></h5>
+<p>在程序的执行过程中，其值是可以改变的的量称为变量。</p>
+<h6 id="1命名规则："><strong><font color="red">1>命名规则：</font></strong><a class="anchor" href="#1命名规则：" aria-label="本节链接">#</a></h6>
+<p><mark>只能由字母，数字，下划线构成，并且不能以数字开头，不能是C++里的关键字。</mark></p>
+<p><span class="pending" title="该锚点在本页不存在"><strong>跳转到锚点</strong><span class="pending-tag">锚点缺失</span></span></p>
+<h6 id="2原则"><font color="red">2>原则</font><a class="anchor" href="#2原则" aria-label="本节链接">#</a></h6>
+<p>先定义后使用。例如<code>int a</code>是定义，<strong>旨在在内存中给变量开辟一块存储空间，摈弃指明该存储空间的数据类型和名字。</strong></p>
+<h6 id="3变量初始化方式"><font color="red">3>变量初始化方式</font><a class="anchor" href="#3变量初始化方式" aria-label="本节链接">#</a></h6>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int a = 0;    // 传统赋值
+int a(0);     // 括号初始化
+int a = {0};  // 列表初始化
+int a{0};     // 列表初始化（C++11）</code></pre></div>
+<h4 id="2.3整型数据">2.3整型数据<a class="anchor" href="#2.3整型数据" aria-label="本节链接">#</a></h4>
+<p>C++中整型常量主要可用以下三种形式表示：</p>
+<p><strong>（1）十进制整数：</strong>例如123，-456，0</p>
+<p><strong>（2）八进制整数：</strong>由数字0~7组成，并且以<code>0</code>开头</p>
+<p><strong>（3）十六进制整数：</strong>以<code>0x</code>开头，例如0x12，0x7B</p>
+<blockquote><p>后缀<code>L</code>或<code>l</code>表示至少是<strong>长整型</strong>，后缀<code>U</code>或者<code>u</code>表示是无符号的整型</p></blockquote>
+<h4 id="2.4浮点型数据">2.4浮点型数据<a class="anchor" href="#2.4浮点型数据" aria-label="本节链接">#</a></h4>
+<p><strong>分类与精度</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>字节</th><th>有效数字</th><th>书写建议</th></tr></thead><tbody><tr><td><code>float</code>（单精度）</td><td>4</td><td>约6-7位</td><td>书写时通常加 <code>f</code>，如 <code>3.14f</code></td></tr><tr><td><code>double</code>（双精度）</td><td>8</td><td>约15-16位</td><td><strong>C++默认浮点型</strong></td></tr><tr><td><code>long double</code>（长双精度）</td><td>16</td><td>更高</td><td>根据具体平台而定</td></tr></tbody></table></div>
+<p><strong>书写形式</strong>：</p>
+<ul><li>小数形式：<code>3.14</code>， <code>.5</code>， <code>5.</code></li><li>指数形式：<code>3.14e-2</code>（代表 3.14 × 10⁻²），注意 <code>e</code> 前面必须有数字，后面必须是整数。</li></ul>
+<p> <strong>易错点（考点）</strong> ：</p>
+<blockquote><p>浮点数在内存中无法精确表示，<strong>不要用 <code>==</code> 直接比较两个浮点数是否相等</strong>。 例如：<code>0.1 + 0.2 != 0.3</code>（在计算机中这是成立的）。 <strong>浮点常量默认为 <code>double</code> 类型</strong>，若声明为 <code>float</code> 类型，建议加 <code>f</code> 后缀。</p></blockquote>
+<h4 id="2.5字符型数据">2.5字符型数据<a class="anchor" href="#2.5字符型数据" aria-label="本节链接">#</a></h4>
+<h5 id="1.字符型">1.字符型<a class="anchor" href="#1.字符型" aria-label="本节链接">#</a></h5>
+<p>在C++中，字符用单引号括起来，表示的是该字符的ASCII编码，例如（'A'就是65）</p>
+<p><strong>ASCII码表中96个可见字符</strong>分别是字母、数字和标点符号，C++程序语言都是用字符型常量的形式引用这些常用的西文字符的，如'a'、'1'、'0'、'+'等。</p>
+<p><strong>ASCII码表中32个控制字符和单引号、双引号、反斜杠</strong>符等用上述方法是无法表示的。为此，C++中提供了另一种表示字符型常量的方法，即所谓的<strong>转义字符</strong>。转义字符以转义符“\”开始，后跟一个字符或字符的ASCII编码值的形式来表示一个字符。</p>
+<div class="table-wrap"><table><thead><tr><th>转义字符</th><th>名称</th><th>功能或用途</th></tr></thead><tbody><tr><td><code>\a</code></td><td>响铃</td><td>用于输出</td></tr><tr><td><code>\b</code></td><td>退格(Backspace键)</td><td>用于退回一个字符</td></tr><tr><td><code>\f</code></td><td>换页</td><td>用于输出</td></tr><tr><td><code>\n</code></td><td>换行符</td><td>用于输出</td></tr><tr><td><code>\r</code></td><td>回车符</td><td>用于输出</td></tr><tr><td><code>\t</code></td><td>水平制表符(Tab键)</td><td>用于输出</td></tr><tr><td><code>\v</code></td><td>纵向制表符</td><td>用于输出</td></tr><tr><td><code>\\</code></td><td>反斜杠字符</td><td>用于输出或文件的路径名中</td></tr><tr><td><code>\'</code></td><td>单引号</td><td>用于需要单引号的地方</td></tr><tr><td><code>\&quot;</code></td><td>双引号</td><td>用于需要双引号的地方</td></tr><tr><td><code>\ddd</code></td><td>1~3位八进制数代表的字符</td><td>可表示任意一个ASCII码</td></tr><tr><td><code>\xhh</code></td><td>1~2位十六进制数代表的字符</td><td>可表示任意一个ASCII码</td></tr></tbody></table></div>
+<blockquote><p>若转义符后跟字符的ASCII编码值，则其必须是一个八进制或十六进制数，取值范围在0~255之间。<strong>八进制数可以以0开头，也可以不以0开头，而十六进制数必须以x开头</strong></p></blockquote>
+<p><strong>注意</strong>：字符可以和整数进行算术运算（本质是ASCII码运算），如 <code>'A' + 1</code> 得到 <code>'B'</code>（66）。并且可以用整型常量为字符型变量赋值</p>
+<h5 id="2.字符串常量："><strong>2.字符串常量</strong>：<a class="anchor" href="#2.字符串常量：" aria-label="本节链接">#</a></h5>
+<p><mark>要用双引号括起来，如 <code>&quot;A&quot;</code>。并且在存储过程中会自动以字符<code>\n</code>结束。所以字符串中有n个字符就占n+1个字节的存储空间。</mark></p>
+<blockquote><p>🚨 <strong>注意</strong>：<code>&quot;A&quot;</code> 占<strong>2个字节</strong>（包含字符 <code>'A'</code> 和结束符 <code>\0</code>），而 <code>'A'</code> 占<strong>1个字节</strong>。</p></blockquote>
+<h4 id="2.6类型转换">2.6类型转换<a class="anchor" href="#2.6类型转换" aria-label="本节链接">#</a></h4>
+<p>在C++中，类型转换分为两种，包括：<strong>隐形类型转换，强制类型转换</strong></p>
+<h5 id="1.隐形类型转换"><strong>1.隐形类型转换</strong><a class="anchor" href="#1.隐形类型转换" aria-label="本节链接">#</a></h5>
+<p><mark>C++规定</mark>，不同类型的数据在参加运算之前会自动转换成相同的类型，然后再进行运算，运算的结果是转换后的类型。转换的规则是级别低的转换成级别高的类型。<strong><code>char</code>转换成<code>int</code>转换成<code>unsigned int</code>转换成<code>long </code>转换成<code>double</code>。<code>float</code>可以直接转化成<code>double</code>。</strong></p>
+<p>另外，C++规定，有符号类型数据和无符号类型数据进行混合运算时，结果是无符号类型数据。</p>
+<h5 id="2.赋值时的类型转换">2.赋值时的类型转换<a class="anchor" href="#2.赋值时的类型转换" aria-label="本节链接">#</a></h5>
+<blockquote><p><strong>核心原则</strong>：在赋值表达式 <code>左值 = 右值</code> 中，如果左右两边数据类型不一致，系统会自动将<strong>右值（表达式的类型）</strong>转换为<strong>左值（变量类型）</strong>，然后再赋值。<strong>最终结果是什么类型，完全由左边的变量决定。</strong></p></blockquote>
+<h6 id="1-浮点型-→-整型"><font color="red">1> 浮点型 → 整型</font><a class="anchor" href="#1-浮点型-→-整型" aria-label="本节链接">#</a></h6>
+<p><strong>规则</strong>：直接<strong>丢弃</strong>小数部分，<strong>不进行四舍五入</strong>。</p>
+<ul><li><strong>具体表现</strong>：</li></ul>
+<p>  - 正数：<code>int a = 3.99;</code> → <code>a = 3</code>（不是4）   - 负数：<code>int b = -3.99;</code> → <code>b = -3</code>（不是-4，直接砍掉小数点后）</p>
+<ul><li><strong>代码示例</strong>：</li></ul>
+<p>  ``<code>c++   int a = 3.14;   // a 的值为 3   int b = 3.99;   // b 的值为 3（绝不四舍五入）   int c = -3.99;  // c 的值为 -3   </code>``</p>
+<h6 id="2长整型-→-短整型截断与溢出"><font color="red">2>长整型 → 短整型（截断与溢出）</font><a class="anchor" href="#2长整型-→-短整型截断与溢出" aria-label="本节链接">#</a></h6>
+<ul><li><strong>规则</strong>：直接截断高位字节，保留低位字节。这会导致数据完全失真（溢出）。</li></ul>
+<ul><li><strong>代码示例</strong>（ <code>short</code> 占2字节，<code>int</code> 占4字节）：</li></ul>
+<p>  ``<code>c++   int a = 65537;        // 二进制为 1 0000 0000 0000 0001   short b = a;          // 截断高16位，只保留低16位：0000 0000 0000 0001   cout &lt;&lt; b &lt;&lt; endl;    // 输出 1   </code>``</p>
+<ul><li> <strong>注意</strong>：这种转换非常危险，容易产生不可预知的 Bug，C++编译器通常会给出警告。</li></ul>
+<h6 id="3有符号整型-↔-无符号整型补码的重新解释"><font color="red">3>有符号整型 ↔ 无符号整型（补码的重新解释）</font><a class="anchor" href="#3有符号整型-↔-无符号整型补码的重新解释" aria-label="本节链接">#</a></h6>
+<ul><li><strong>规则</strong>：内存中的二进制位（补码）<strong>原封不动地拷贝</strong>过去，只是改变了“解释方式”。</li></ul>
+<ul><li><strong>代码示例</strong>：</li></ul>
+<p>  ``<code>   int a = -1;           // 内存补码：1111...1111 (32个1)   unsigned int b = a;   // b 依然存储 32个1   cout &lt;&lt; b &lt;&lt; endl;    // 输出 4294967295 (2^32 - 1)   </code>``</p>
+<ul><li> <strong>易错点</strong>：负数赋给无符号数会变成一个极大的正数。这也是为什么循环中写 <code>for (unsigned int i = 10; i &gt;= 0; i--)</code> 会导致死循环（当 i 减到 -1 时，变成最大正数，条件永远成立）。</li></ul>
+<h6 id="4高精度浮点型-→-低精度浮点型精度丢失"><font color="red">4>高精度浮点型 → 低精度浮点型（精度丢失）</font><a class="anchor" href="#4高精度浮点型-→-低精度浮点型精度丢失" aria-label="本节链接">#</a></h6>
+<ul><li><strong>规则</strong>：如 <code>double</code> 赋给 <code>float</code>。数值大小通常没问题，但<strong>有效数字会减少</strong>（<code>float</code> 只有约6-7位有效数字），导致数据不准。</li></ul>
+<ul><li><strong>代码示例</strong>：</li></ul>
+<p>  ``<code>   double d = 1.234567890123;   float f = d; // f 只能保留约7位，变为 1.234568 左右   </code>``</p>
+<h6 id="5-整型-→-浮点型"><font color="red">5> 整型 → 浮点型</font><a class="anchor" href="#5-整型-→-浮点型" aria-label="本节链接">#</a></h6>
+<ul><li><strong>规则</strong>：数值通常不会溢出（因为 <code>float</code> 和 <code>double</code> 的范围远大于 <code>int</code>），但如果 <code>int</code> 的值非常大，转换为 <code>float</code> 时也会丢失精度（因为 <code>float</code> 的尾数位只有23位，而 <code>int</code> 有31位数值位）。</li></ul>
+<ul><li><strong>代码示例</strong>：</li></ul>
+<p>  ``<code>   int i = 123456789;   float f = i;   cout &lt;&lt; f &lt;&lt; endl; // 可能输出 123456792.000000，末尾数字发生舍入   </code>``</p>
+<h6 id="6字符型-↔-整型"><font color="red">6>字符型 ↔ 整型</font><a class="anchor" href="#6字符型-↔-整型" aria-label="本节链接">#</a></h6>
+<ul><li><strong>规则</strong>：直接将字符的 ASCII 码值赋给整型变量，或者将整型值当作 ASCII 码赋给字符变量。</li></ul>
+<ul><li><strong>代码示例</strong>：</li></ul>
+<p>  ``<code>   char c = 'A';   int i = c;       // i 为 65   char d = 66;     // d 为 'B'   </code>``</p>
+<h6 id="7布尔型bool的特殊规则"><font color="red">7>布尔型（bool）的特殊规则</font><a class="anchor" href="#7布尔型bool的特殊规则" aria-label="本节链接">#</a></h6>
+<ul><li><strong>其他类型 → bool</strong>：非零值转换为 <code>true</code>（即1），零值转换为 <code>false</code>（即0）。</li><li><strong>bool → 其他类型</strong>：<code>true</code> 转换为 <code>1</code>，<code>false</code> 转换为 <code>0</code>。</li></ul>
+<h5 id="3.强制类型转换"><strong>3.强制类型转换</strong><a class="anchor" href="#3.强制类型转换" aria-label="本节链接">#</a></h5>
+<p>在C++中，可以利用强制类型转换符来将一个类型转换成所需类型。</p>
+<div class="table-wrap"><table><thead><tr><th>风格</th><th>语法</th><th>示例</th></tr></thead><tbody><tr><td>C语言风格</td><td><code>(类型名)表达式</code></td><td><code>(int)3.14</code></td></tr><tr><td>C++风格推荐</td><td><code>static_cast&lt;类型名&gt;(表达式)</code></td><td><code>static_cast&lt;int&gt;(3.14)</code></td></tr></tbody></table></div>
+<blockquote><p><strong>易错点</strong>：强制类型转换只是产生一个<strong>临时变量</strong>，原变量的值并未改变。</p></blockquote>
+<h4 id="2.7运算符和表达式">2.7运算符和表达式<a class="anchor" href="#2.7运算符和表达式" aria-label="本节链接">#</a></h4>
+<h5 id="1.算数运算符">1.算数运算符<a class="anchor" href="#1.算数运算符" aria-label="本节链接">#</a></h5>
+<div class="table-wrap"><table><thead><tr><th>运算符</th><th>说明</th><th>优先级</th></tr></thead><tbody><tr><td>+</td><td>加法运算符，如 3+8</td><td>相同（低）</td></tr><tr><td>+</td><td>正值运算符，如 +3</td><td>相同（低）</td></tr><tr><td>-</td><td>减法运算符，如 8-3</td><td>相同（低）</td></tr><tr><td>-</td><td>负值运算符，如 -3</td><td>相同（低）</td></tr><tr><td>*</td><td>乘法运算符，如 8*3</td><td>相同（高）</td></tr><tr><td>/</td><td>除法运算符，如 8/3</td><td>相同（高）</td></tr><tr><td>%</td><td>求余运算符（或称模运算符），如 8%3</td><td>相同（高）</td></tr></tbody></table></div>
+<p><strong>注意：</strong></p>
+<blockquote><p>(1) 运算符的优先级：乘法(*)、除法(/)、求余(%)的优先级相同，比加法(+)和减法(-)的优先级高。</p><p>(2) 对于除法运算符(/)，如果除数和被除数均为<strong>整型数据</strong>，则结果也是<strong>整型</strong>，<strong>否则结果为实型。</strong>例如，3/2 的结果为 1，而 3.0/2 的结果为 1.5，2/3 的结果为 0。</p><p>(3) 对于求余运算符(%)。<mark><strong>%运算符两侧均应为整型数据</strong></mark>，其运算结果为两个操作数作除法运算的<strong>余数</strong>，<mark>并且余数的符号同左边操作数的符号相同。</mark>例如，8%3 结果为 2，-8%3 结果为 -2，8%-3 结果为 2。</p></blockquote>
+<h5 id="2.关系运算符">2.关系运算符<a class="anchor" href="#2.关系运算符" aria-label="本节链接">#</a></h5>
+<div class="table-wrap"><table><thead><tr><th>运算符</th><th>说明</th><th>优先级</th></tr></thead><tbody><tr><td><</td><td>小于，如 3<6(结果为true)，8<2(结果为false)</td><td>相同(高)</td></tr><tr><td><=</td><td>小于或等于，如 3<=3(结果为true)，8<=2(结果为false)</td><td>相同(高)</td></tr><tr><td>></td><td>大于，如 6>3(结果为true)，2>8(结果为false)</td><td>相同(高)</td></tr><tr><td>>=</td><td>大于或等于，如 3>=3(结果为true)，2>=8(结果为false)</td><td>相同(高)</td></tr><tr><td>==</td><td>等于，如 3<mark>3(结果为true)，2</mark>8(结果为false)</td><td>相同(低)</td></tr><tr><td>!=</td><td>不等于，如 2!=8(结果为true)，3!=3(结果为false)</td><td>相同(低)</td></tr></tbody></table></div>
+<p><strong>注：</strong>关系运算符的结果是布尔型。编译系统处理布尔型数据时，将 <code>false</code> 处理为 0，<code>true</code> 处理为 1。也就是说，布尔型变量在内存中占用 1 个字节，内容是 0 或是 1。</p>
+<h5 id="3.逻辑运算符">3.逻辑运算符<a class="anchor" href="#3.逻辑运算符" aria-label="本节链接">#</a></h5>
+<div class="table-wrap"><table><thead><tr><th>运算符</th><th>说明</th><th>优先级</th></tr></thead><tbody><tr><td><code>&amp;&amp;</code>（与）</td><td>只有两个操作数都为ture结果才是ture</td><td>2</td></tr><tr><td>`</td><td></td><td>`（或）</td><td>只要一个操作数是ture结果就是ture</td><td>3</td></tr><tr><td><code>!</code>（非）</td><td>false的结果是ture，ture的结果是false</td><td>1</td></tr></tbody></table></div>
+<blockquote><p>（1）作为逻辑运算符的操作数，所有非 0 值均为 true；作为逻辑运算的结果，只有 true 和 false 两种。</p><p>（2） 如果要判断一个数是否在一个区间内，比如判断x∈[a,b]<em>x</em>∈[<em>a</em>,<em>b</em>]，则 C++ 中的正确表达应为 <code>a&lt;=x &amp;&amp; x&lt;=b</code>，而不是 <code>a&lt;=x&lt;=b</code>。</p><p>（3）逻辑表达式的求解顺序为自左至右。并不是所有的逻辑运算符都被执行，只是在必须执行下一个表达式才能求解时，才求解该运算符。例如：<mark>① <code>a&amp;&amp;b&amp;&amp;c</code>。只有 a 为 true（值非 0）时，才需要判别 b 的值；只有 a 和 b 都为 true 的情况下才需要判别 c 的值。只要 a 为 false（值为 0），就不必判别 b 和 c（此时整个表达式已确定为 false）。如果 a 为 true，b 为 false，则不判别 c。② <code>a||b||c</code>。只要 a 为 true（值非 0），就不必判断 b 和 c；只有 a 为 false，才判别 b；a 和 b 都为 false 才判别 c。</mark></p><p>也就是说，对“<code>&amp;&amp;</code>”运算符来说，只有 a 为 true（不为 0）时，才继续进行右面的运算。对“<code>||</code>”运算符来说，只有 a 为 false 时，才继续进行其右面的运算。</p></blockquote>
+<h5 id="4.赋值运算符">4.赋值运算符<a class="anchor" href="#4.赋值运算符" aria-label="本节链接">#</a></h5>
+<p>赋值运算符包括<code>=</code>,<code>+=</code>,<code>-=</code>,<code>*=</code>,<code>/=</code>和<code>%=</code>。他们的结合性都是<strong>从右向左</strong>。</p>
+<blockquote><p>其中，复合赋值运算符，例如<code>a+=1</code>就是<code>a=a+1</code></p></blockquote>
+<h5 id="5.自增减运算符">5.自增减运算符<a class="anchor" href="#5.自增减运算符" aria-label="本节链接">#</a></h5>
+<p>自增减运算符有两种表现方式，<code>++a</code>和<code>a++</code>。</p>
+<blockquote><p><code>++a</code>表示先执行<code>a=a+1</code>在使用<code>a</code>的值。</p><p><code>a++</code>表示，先用<code>a</code>的值，再执行<code>a=a+1</code></p></blockquote>
+<p><strong>注意：</strong>自增减运算符只能用于变量。<code>a++</code>执行时，<code>a++</code>的值是原本的值，<code>a</code>的值是原本值加一</p>
+<h5 id="6.逗号运算符">6.逗号运算符<a class="anchor" href="#6.逗号运算符" aria-label="本节链接">#</a></h5>
+<ul><li>形式：<code>表达式1, 表达式2</code></li><li>整个表达式的值是<strong>表达式2的值</strong>。</li><li>示例：<code>int a = (1, 2, 3);</code> → <code>a</code> 的值为 3。</li></ul>
+<h5 id="7.sizeof运算符">7.sizeof运算符<a class="anchor" href="#7.sizeof运算符" aria-label="本节链接">#</a></h5>
+<ul><li><strong>作用</strong>：计算某种类型或某个变量在内存中占用的<strong>字节数</strong>。</li></ul>
+<ul><li><strong>两种用法</strong>：</li></ul>
+<p>  ``<code>c++   sizeof(类型名)   // 如 sizeof(int)   sizeof 表达式    // 如 sizeof x   </code>``</p>
+<ul><li><code>sizeof(char)</code> 始终返回 1。</li></ul>
+<h5 id="8.表达式中运算符的运算顺序">8.表达式中运算符的运算顺序<a class="anchor" href="#8.表达式中运算符的运算顺序" aria-label="本节链接">#</a></h5>
+<div class="table-wrap"><table><thead><tr><th>优先级别</th><th>运算符</th><th>运算形式</th><th>结合方向</th><th>名称或含义</th></tr></thead><tbody><tr><td>1</td><td><code>()</code></td><td><code>(e)</code></td><td>自左至右</td><td>圆括号</td></tr><tr><td>1</td><td><code>[]</code></td><td><code>a[e]</code></td><td>自左至右</td><td>数组下标</td></tr><tr><td>1</td><td><code>.</code></td><td><code>x.y</code></td><td>自左至右</td><td>成员引用符</td></tr><tr><td>1</td><td><code>-&gt;</code></td><td><code>p-&gt;x</code></td><td>自左至右</td><td>用指针访问结构体成员</td></tr><tr><td>2</td><td><code>+ -</code></td><td><code>-e</code></td><td><strong>自右至左</strong></td><td>正号和负号</td></tr><tr><td>2</td><td><code>++ --</code></td><td><code>++x 或 x++</code></td><td><strong>自右至左</strong></td><td>自增运算和自减运算</td></tr><tr><td>2</td><td><code>!</code></td><td><code>!e</code></td><td><strong>自右至左</strong></td><td>逻辑非</td></tr><tr><td>2</td><td><code>~</code></td><td><code>~e</code></td><td><strong>自右至左</strong></td><td>按位取反</td></tr><tr><td>2</td><td><code>(t)</code></td><td><code>(t)e</code></td><td><strong>自右至左</strong></td><td>类型转换</td></tr><tr><td>2</td><td><code>*</code></td><td><code>*p</code></td><td><strong>自右至左</strong></td><td>由地址求值</td></tr><tr><td>2</td><td><code>&amp;</code></td><td><code>&amp;x</code></td><td><strong>自右至左</strong></td><td>求变量的地址</td></tr><tr><td>2</td><td><code>sizeof</code></td><td><code>sizeof(t)</code></td><td><strong>自右至左</strong></td><td>求某类型变量的长度</td></tr><tr><td>3</td><td><code>* / %</code></td><td><code>e1 * e2</code></td><td>自左至右</td><td>乘、除和求余</td></tr><tr><td>4</td><td><code>+ -</code></td><td><code>e1 + e2</code></td><td>自左至右</td><td>加和减</td></tr><tr><td>5</td><td><code>&lt;&lt; &gt;&gt;</code></td><td><code>e1 &lt;&lt; e2</code></td><td>自左至右</td><td>左移和右移</td></tr><tr><td>6</td><td><code>&lt; &lt;= &gt; &gt;=</code></td><td><code>e1 &lt; e2</code></td><td>自左至右</td><td>关系(比较)运算</td></tr><tr><td>7</td><td><code>== !=</code></td><td><code>e1 == e2</code></td><td>自左至右</td><td>等于和不等于比较</td></tr><tr><td>8</td><td><code>&amp;</code></td><td><code>e1 &amp; e2</code></td><td>自左至右</td><td>按位与</td></tr><tr><td>9</td><td><code>^</code></td><td><code>e1 ^ e2</code></td><td>自左至右</td><td>按位异或</td></tr><tr><td>10</td><td>`\</td><td>`</td><td>`e1 \</td><td>e2`</td><td>自左至右</td><td>按位或</td></tr><tr><td>11</td><td><code>&amp;&amp;</code></td><td><code>e1 &amp;&amp; e2</code></td><td>自左至右</td><td>逻辑与</td></tr><tr><td>12</td><td>`\</td><td>\</td><td>`</td><td>`e1 \</td><td>\</td><td>e2`</td><td>自左至右</td><td>逻辑或</td></tr><tr><td>13</td><td><code>? :</code></td><td><code>e1 ? e2 : e3</code></td><td><strong>自右至左</strong></td><td>条件运算</td></tr><tr><td>14</td><td><code>=</code></td><td></td><td><strong>自右至左</strong></td><td>赋值运算</td></tr><tr><td>14</td><td>`+= -= *= /= %= >>= <<= &= ^= \</td><td>=`</td><td></td><td><strong>自右至左</strong></td><td>复合赋值运算</td></tr><tr><td>15</td><td><code>,</code></td><td><code>e1, e2</code></td><td>自左至右</td><td>逗号运算</td></tr></tbody></table></div>
+<p><strong>优先级：</strong><mark>括号>单目>算数>移位>关系></mark>二、 六大位运算符详解</p>
+<p><strong>（补充）逻辑位运算符：</strong></p>
+<blockquote><h5 id="1.-按位与-&amp;">1. 按位与 <code>&amp;</code><a class="anchor" href="#1.-按位与-&amp;" aria-label="本节链接">#</a></h5><ul><li><strong>规则</strong>：两位同时为 1 时，结果才为 1，否则为 0。（和位为1的按位与不改变值）</li></ul><ul><li><strong>口诀</strong>：全1才1。</li></ul><p>  ```c++     0000 0110  (6)   & 0000 0011  (3)</p><hr><p>    0000 0010  (2)   ```</p><ul><li><strong>核心用途</strong>：</li></ul><p>  - <strong>清零特定位</strong>：<code>x &amp; 0</code> 结果为 0。   - <strong>取指定位</strong>：<code>x &amp; 1</code> 可以判断奇偶（结果为1是奇数，0是偶数）。   - <strong>保留特定几位</strong>：如 <code>x &amp; 0x0F</code> 只保留最低4位。</p><h5 id="2.-按位或">2. 按位或 <code>|</code><a class="anchor" href="#2.-按位或" aria-label="本节链接">#</a></h5><ul><li><strong>规则</strong>：两位只要有一个为 1，结果就为 1。（和位为1的按位或值变成1）</li></ul><ul><li><strong>口诀</strong>：有1就1。</li></ul><p>  ```     0000 0110  (6)   | 0000 0011  (3)</p><hr><p>    0000 0111  (7)   ```</p><ul><li><strong>核心用途</strong>：</li></ul><p>  - <strong>将特定位置 1</strong>：如 <code>x | 0x01</code> 可以将最低位强制设为 1（常用于权限开启）。</p><h5 id="3.-按位异或-^">3. 按位异或 <code>^</code><a class="anchor" href="#3.-按位异或-^" aria-label="本节链接">#</a></h5><ul><li><strong>规则</strong>：两位相同为 0，不同为 1。</li><li><strong>口诀</strong>：同0异1。</li><li><strong>逆天特性</strong>：</li></ul><p>  - <strong>归零律</strong>：<code>x ^ x = 0</code>   - <strong>恒等律</strong>：<code>x ^ 0 = x</code>   - <strong>自反律</strong>：<code>x ^ y ^ y = x</code>（这导致了异或的经典应用）。</p><ul><li><strong>核心用途</strong>：</li></ul><p>  - <strong>交换两个数（不需要临时变量）</strong>：   - <strong>翻转特定位</strong>：如 <code>x ^ 1</code> 可以实现最低位翻转。   - <strong>找出数组中唯一出现一次的数字</strong>（其他数字都出现两次）：全部异或一遍即可。   - <strong>加密与解密</strong>：明文 ^ 密钥 = 密文；密文 ^ 密钥 = 明文。</p><h5 id="4.-按位取反">4. 按位取反 <code>~</code><a class="anchor" href="#4.-按位取反" aria-label="本节链接">#</a></h5><ul><li><strong>规则</strong>：0 变 1，1 变 0。这是一个<strong>单目运算符</strong>（只操作一个数）。</li><li><strong>数学公式</strong>：<code>~x = -(x + 1)</code>。记住这个公式，遇到取反可以直接算。</li><li><strong>核心用途</strong>：常配合 <code>&amp;</code> 使用来清零特定位：<code>x &amp; ~(1 &lt;&lt; n)</code> 可以将第 n 位清零。</li></ul><p><mark>位>逻辑>条件>赋值>逗号</mark></p></blockquote>
+<h4 id="2.8简单的输入输出语句">2.8简单的输入输出语句<a class="anchor" href="#2.8简单的输入输出语句" aria-label="本节链接">#</a></h4>
+<blockquote><p> <strong>核心概念</strong>：C++通过流对象进行输入输出，需要引入头文件 <code>&lt;iostream&gt;</code> 并使用命名空间 <code>std</code>。</p></blockquote>
+<h5 id="1.-十进制整数、实数与字符数据的输入cin">1. 十进制整数、实数与字符数据的输入（<code>cin</code>）<a class="anchor" href="#1.-十进制整数、实数与字符数据的输入cin" aria-label="本节链接">#</a></h5>
+<ul><li><strong>语法</strong>：<code>cin &gt;&gt; 变量1 &gt;&gt; 变量2 ...;</code></li></ul>
+<ul><li><strong>深度机制：</strong></li></ul>
+<p>  - <code>cin</code> 是标准输入流对象，<code>&gt;&gt;</code> 是提取运算符。   - <strong>空白符处理</strong>：<code>cin</code> 默认会<mark><strong>跳过</strong>输入<strong>前面</strong>的空格、Tab或换行符。遇到空格、Tab或换行符则停止读取当前变量，继续读取下一个。</mark>   - <strong>连续输入</strong>：<code>cin &gt;&gt; a &gt;&gt; b;</code> 可以在一行内输入多个数据（用空格或回车隔开），也可以分多行输入。</p>
+<ul><li><strong>代码示例</strong>：</li></ul>
+<p>  ``<code>c++   int a;   double b;   char c;   cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;    // 用户输入：10 3.14 A   // 结果：a=10, b=3.14, c='A'   </code>``</p>
+<ul><li> <strong>输入错误陷阱</strong>：如果用户输入了字母，而 <code>cin</code> 期待一个整数，<code>cin</code> 会进入错误状态（fail state），后续所有输入都会失败。需要 <code>cin.clear()</code> 和 <code>cin.ignore()</code> 来恢复</li></ul>
+<blockquote><p><strong>补充：</strong><code>cin.get</code>单个字符读取，可以读取空格和回车</p><p><strong>补充：</strong><code>cin.getline</code>逐行读取</p></blockquote>
+<h5 id="2.-十六进制或八进制数据的输入">2. 十六进制或八进制数据的输入<a class="anchor" href="#2.-十六进制或八进制数据的输入" aria-label="本节链接">#</a></h5>
+<p>教材特别提到了这一点。在 C++ 中，默认输入输出都是十进制。如果要输入八进制或十六进制，需要使用<strong>流操纵符（Manipulators）</strong>。</p>
+<ul><li><strong>注意</strong>：使用这些操纵符需要包含 <code>&lt;iostream&gt;</code>，它们定义在 <code>std</code> 命名空间中。</li></ul>
+<div class="table-wrap"><table><thead><tr><th>进制</th><th>操纵符</th><th>输入示例</th><th>说明</th></tr></thead><tbody><tr><td>十进制</td><td><code>dec</code></td><td><code>cin &gt;&gt; dec &gt;&gt; a;</code></td><td>默认，可省略</td></tr><tr><td>八进制</td><td><code>oct</code></td><td><code>cin &gt;&gt; oct &gt;&gt; a;</code></td><td>输入的 <code>17</code> 会当作八进制，存储为十进制的 15</td></tr><tr><td>十六进制</td><td><code>hex</code></td><td><code>cin &gt;&gt; hex &gt;&gt; a;</code></td><td>输入的 <code>1A</code> 会当作十六进制，存储为十进制的 26</td></tr></tbody></table></div>
+<ul><li><strong>代码示例</strong>：</li></ul>
+<p>  ``<code>c++   int a, b;   cin &gt;&gt; oct &gt;&gt; a;  // 输入 17   cin &gt;&gt; hex &gt;&gt; b;  // 输入 1A   cout &lt;&lt; &quot;a=&quot; &lt;&lt; a &lt;&lt; &quot; b=&quot; &lt;&lt; b &lt;&lt; endl;    // 输出：a=15 b=26   </code>``</p>
+<ul><li> <strong>易错点</strong>：一旦使用了 <code>hex</code> 或 <code>oct</code>，后续的 <code>cin</code> 都会保持这个进制，直到你用 <code>dec</code> 恢复，或遇到下一个数据类型操纵符。这也同样适用于 <code>cout</code>（例如 <code>cout &lt;&lt; hex &lt;&lt; a;</code>）。并且，八进制和十六进制的输入只支持<strong>整型变量</strong></li></ul>
+<h5 id="3.-数据的输出cout">3. 数据的输出（<code>cout</code>）<a class="anchor" href="#3.-数据的输出cout" aria-label="本节链接">#</a></h5>
+<ul><li><strong>语法</strong>：<code>cout &lt;&lt; 数据1 &lt;&lt; 数据2 ...;</code></li></ul>
+<ul><li><strong>换行方式对比</strong>：</li></ul>
+<p>  - <code>cout &lt;&lt; &quot;Hello&quot; &lt;&lt; endl;</code>：<code>endl</code> 不仅换行，还会<strong>刷新输出缓冲区</strong>（保证立刻显示在屏幕上，但频繁使用会影响性能）。   - <code>cout &lt;&lt; &quot;Hello\n&quot;;</code>：<code>\n</code> 只是换行，不强制刷新缓冲区，效率更高。</p>
+<ul><li><strong>连续输出</strong>：<code>cout &lt;&lt; &quot;a=&quot; &lt;&lt; a &lt;&lt; &quot; b=&quot; &lt;&lt; b &lt;&lt; endl;</code>（注意拼接时字符串和变量的无缝衔接）。</li></ul>
+<ul><li><strong>格式化输出（进阶）</strong>：</li></ul>
+<p>  如果要做保留小数位数、设置宽度等格式化输出，需要引入 <code>&lt;iomanip&gt;</code> 头文件。（默认的有效位数是6位）</p>
+<p>  ``<code>c++   #include &lt;iomanip&gt;   double pi = 3.1415926;   cout &lt;&lt; setprecision(2) &lt;&lt; pi &lt;&lt; endl; // 输出 3.14   cout &lt;&lt; setw(10) &lt;&lt; 123 &lt;&lt; endl;       // 输出右对齐的 10 位宽度   </code>``</p>
+<blockquote><p><code>setprecision()</code>我作用域从出现到程序结尾或者下一次出现这个控制符</p></blockquote>
+<h5 id="4.补充：C语言风格的输入输出printf-scanf">4.补充：C语言风格的输入输出（<code>printf</code> / <code>scanf</code>）<a class="anchor" href="#4.补充：C语言风格的输入输出printf-scanf" aria-label="本节链接">#</a></h5>
+<p> C 语言风格的输入输出需要包含 <code>&lt;stdio&gt;</code> 头文件。</p>
+<ul><li><strong><code>scanf</code> 格式控制</strong>：</li></ul>
+<p>  - <code>%d</code> (整数)，<code>%f</code> / <code>%lf</code> (浮点数，<code>double</code> 必须用 <code>%lf</code>)，<code>%c</code> (字符)，<code>%s</code> (字符串)。   - <strong>致命易错</strong>：<code>scanf</code> 的变量参数必须加<strong>取地址符 <code>&amp;</code></strong>（字符串数组名除外）。</p>
+<ul><li><strong><code>printf</code> 格式控制</strong>：</li></ul>
+<p>  - 不需要 <code>&amp;</code>，需要指定格式。   - <code>%d</code> (整数)，<code>%f</code> (浮点数，默认6位小数)，<code>%.2f</code> (保留2位小数)，<code>%c</code> (字符)。</p>
+<ul><li><strong>代码示例</strong>：</li></ul>
+<p>  ``<code>c   int a; float b;   scanf(&quot;%d %f&quot;, &amp;a, &amp;b);   printf(&quot;a=%d, b=%.2f\n&quot;, a, b);   </code>``</p>
+<p>  > <strong><code>cout</code> / <code>cin</code> vs <code>printf</code> / <code>scanf</code> 对比</strong>：   >   > > <code>cin/cout</code> 不用管类型（自动推导），更安全，是 C++ 推荐的做法。   > >   > > <code>printf/scanf</code> 需要手动指定格式，效率更高，格式控制更灵活（如 <code>%02d</code> 补零）.</p>
+<h2 id="附录">附录<a class="anchor" href="#附录" aria-label="本节链接">#</a></h2>
+<h3 id="其他命名空间"><strong>其他命名空间</strong><a class="anchor" href="#其他命名空间" aria-label="本节链接">#</a></h3>
+<p><strong><a name="其他空间">其他空间</a></strong></p>
+<h4 id="一、-std核心命名空间"><strong>一、 <code>std</code>（核心命名空间）</strong><a class="anchor" href="#一、-std核心命名空间" aria-label="本节链接">#</a></h4>
+<p><strong>这是你用得最多的。它包含了 C++ 标准库的大部分内容。为了方便理解，我们按头文件来分类：</strong></p>
+<h5 id="1.-输入输出流"><strong>1. 输入输出流 (<code>&lt;iostream&gt;</code>)</strong><a class="anchor" href="#1.-输入输出流" aria-label="本节链接">#</a></h5>
+<ul><li><strong><code>std::cin</code> / <code>std::cout</code>：标准输入/输出。</strong></li></ul>
+<ul><li><strong><code>std::cerr</code>：标准错误输出（无缓冲，遇到错误立刻输出，适合报错）。</strong></li></ul>
+<ul><li><strong><code>std::clog</code>：标准日志输出（有缓冲，适合记录普通日志）。</strong></li></ul>
+<ul><li><strong><code>std::endl</code> vs <code>&quot;\n&quot;</code>：<code>endl</code> 会强制刷新缓冲区，保证立刻显示；<code>&quot;\n&quot;</code> 只换行不刷新，在大规模输出时效率更高。</strong></li></ul>
+<ul><li><strong>代码示例：</strong></li></ul>
+<p>  ``<code>c++   #include &lt;iostream&gt;   int main() {       int age;       std::cout &lt;&lt; &quot;请输入年龄：&quot;;       std::cin &gt;&gt; age;       if (age &lt; 0) {           std::cerr &lt;&lt; &quot;错误：年龄不能为负数！&quot; &lt;&lt; std::endl;       }       return 0;   }   </code>``</p>
+<h5 id="2.-容器-,-,-,"><strong>2. 容器 (<code>&lt;vector&gt;</code>, <code>&lt;map&gt;</code>, <code>&lt;set&gt;</code>, <code>&lt;string&gt;</code>)</strong><a class="anchor" href="#2.-容器-,-,-," aria-label="本节链接">#</a></h5>
+<p><strong>这些是你写程序时用来存数据的“容器”。</strong></p>
+<ul><li><strong><code>std::string</code>：字符串。比 C 语言的 <code>char[]</code> 强太多，支持拼接、查找、截取。</strong></li></ul>
+<p>  ``<code>c++   std::string name = &quot;Alice&quot;;   name += &quot; Smith&quot;; // 直接拼接   if (name.find(&quot;Smith&quot;) != std::string::npos) { /* 找到了 */ }   </code>``</p>
+<ul><li><strong><code>std::vector</code>：动态数组（最常用！）。大小可变，内存连续。</strong></li></ul>
+<p>  <strong>cpp</strong></p>
+<p>  ``<code>c++   std::vector&lt;int&gt; nums = {1, 2, 3};   nums.push_back(4);       // 尾部添加   for (int n : nums) { ... } // 范围 for 循环（C++11）   </code>``</p>
+<ul><li><strong><code>std::map</code> / <code>std::unordered_map</code>：键值对字典。<code>map</code> 是红黑树（有序），<code>unordered_map</code> 是哈希表（无序但查找极快）。</strong></li></ul>
+<p>  ``<code>   std::map&lt;std::string, int&gt; scores;   scores[&quot;Alice&quot;] = 95;    // 直接插入   if (scores.count(&quot;Bob&quot;)) { ... } // 判断是否存在   </code>``</p>
+<ul><li><strong><code>std::set</code>：集合，自动去重并从小到大排序。</strong></li></ul>
+<h5 id="3.-算法"><strong>3. 算法 (<code>&lt;algorithm&gt;</code>)</strong><a class="anchor" href="#3.-算法" aria-label="本节链接">#</a></h5>
+<p><strong>配合容器的迭代器使用，能省去你手写循环的麻烦。</strong></p>
+<ul><li><strong><code>std::sort</code>：排序。默认升序，也可以自定义比较器。</strong></li></ul>
+<p>  ```c++   std::vector<int> v = {3, 1, 4, 1, 5};   std::sort(v.begin(), v.end()); // 升序：1 1 3 4 5</p>
+<p>  // 降序排序   std::sort(v.begin(), v.end(), [](int a, int b) { return a > b; });   ```</p>
+<ul><li><strong><code>std::find</code>：查找元素。找到返回迭代器，找不到返回 <code>.end()</code>。</strong></li></ul>
+<ul><li><strong><code>std::max_element</code> / <code>std::min_element</code>：找最大/最小值。</strong></li></ul>
+<ul><li><strong><code>std::reverse</code>：反转容器。</strong></li></ul>
+<ul><li><strong><code>std::unique</code>：去重（通常配合 <code>sort</code> 使用，因为只能去除相邻的重复元素）。</strong></li></ul>
+<h5 id="4.-数学"><strong>4. 数学 (<code>&lt;cmath&gt;</code>)</strong><a class="anchor" href="#4.-数学" aria-label="本节链接">#</a></h5>
+<ul><li><strong><code>std::sqrt(x)</code>：开平方根。</strong></li><li><strong><code>std::pow(x, y)</code>：x 的 y 次方。</strong></li><li><strong><code>std::abs(x)</code>：绝对值。</strong></li><li><strong><code>std::round(x)</code>：四舍五入。</strong></li><li><strong><code>std::ceil(x)</code> / <code>std::floor(x)</code>：向上取整 / 向下取整。</strong></li></ul>
+<h5 id="5.-智能指针"><strong>5. 智能指针 (<code>&lt;memory&gt;</code>)</strong><a class="anchor" href="#5.-智能指针" aria-label="本节链接">#</a></h5>
+<p><strong>C++ 内存管理的核心，替代原始的 <code>new</code> / <code>delete</code>，防止内存泄漏。</strong></p>
+<ul><li><strong><code>std::unique_ptr</code>：独占所有权，同一时间只能有一个指针指向对象，不能复制，只能移动（<code>std::move</code>）。</strong></li></ul>
+<ul><li><strong><code>std::shared_ptr</code>：共享所有权，内部有引用计数，当计数归零时自动释放内存。</strong></li></ul>
+<p>  ``<code>c++   auto ptr = std::make_unique&lt;int&gt;(10); // 推荐用 make_unique 创建   std::cout &lt;&lt; *ptr &lt;&lt; std::endl;       // 像普通指针一样解引用   </code>``</p>
+<hr>
+<h4 id="二、-stdchrono时间与时钟，C++11"><strong>二、 <code>std::chrono</code>（时间与时钟，C++11）</strong><a class="anchor" href="#二、-stdchrono时间与时钟，C++11" aria-label="本节链接">#</a></h4>
+<p><strong>专门用来处理时间和计算耗时，比 C 语言的 <code>&lt;time.h&gt;</code> 优雅且精确。</strong></p>
+<ul><li><strong><code>std::chrono::steady_clock</code>：单调时钟（时间只能往前走，不会被系统时间调整干扰，最适合测耗时）。</strong></li></ul>
+<ul><li><strong><code>std::chrono::system_clock</code>：系统时钟（可以获取当前现实时间，比如 2023年10月1日）。</strong></li></ul>
+<ul><li><strong>时间单位：<code>nanoseconds</code>, <code>microseconds</code>, <code>milliseconds</code>, <code>seconds</code>, <code>minutes</code>, <code>hours</code>。</strong></li></ul>
+<ul><li><strong>代码示例（测试程序运行时间）：</strong></li></ul>
+<p>  ```c++   #include <iostream>   #include <chrono></p>
+<p>  int main() {       auto start = std::chrono::steady_clock::now(); // 开始计时</p>
+<p>      // 模拟耗时操作       for (int i = 0; i < 1000000; ++i) { volatile int x = i; }</p>
+<p>      auto end = std::chrono::steady_clock::now();   // 结束计时</p>
+<p>      // 计算差值并转换为毫秒       auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);       std::cout << "耗时：" << duration.count() << " 毫秒" << std::endl;       return 0;   }   ```</p>
+<hr>
+<h4 id="三、-stdfilesystem文件系统，C++17"><strong>三、 <code>std::filesystem</code>（文件系统，C++17）</strong><a class="anchor" href="#三、-stdfilesystem文件系统，C++17" aria-label="本节链接">#</a></h4>
+<p><strong>以前在 C++ 里操作文件很痛苦，需要调系统的 API，现在有了它，跨平台操作文件就像喝水一样简单。</strong></p>
+<ul><li><strong><code>std::filesystem::path</code>：表示一个路径。</strong></li></ul>
+<ul><li><strong><code>exists()</code>：判断文件/文件夹是否存在。</strong></li></ul>
+<ul><li><strong><code>create_directory()</code>：创建目录（文件夹）。</strong></li></ul>
+<ul><li><strong><code>remove()</code>：删除文件或空目录。</strong></li></ul>
+<ul><li><strong><code>file_size()</code>：获取文件大小。</strong></li></ul>
+<ul><li><strong>代码示例：</strong></li></ul>
+<p>  ```c++   #include <iostream>   #include <filesystem>   namespace fs = std::filesystem; // 起个别名，因为全名太长</p>
+<p>  int main() {       fs::path p = "test.txt";       if (fs::exists(p)) {           std::cout << "文件存在，大小：" << fs::file_size(p) << " 字节\n";       } else {           std::cout << "文件不存在\n";       }</p>
+<p>      // 遍历当前目录下的所有文件       for (const auto& entry : fs::directory_iterator(".")) {           std::cout << entry.path() << std::endl;       }       return 0;   }   ```</p>
+<hr>
+<h4 id="四、-stdthisthread当前线程，C++11"><strong>四、 <code>std::this_thread</code>（当前线程，C++11）</strong><a class="anchor" href="#四、-stdthisthread当前线程，C++11" aria-label="本节链接">#</a></h4>
+<p><strong>多线程编程时，用来控制当前线程的行为。需要包含 <code>&lt;thread&gt;</code> 头文件。</strong></p>
+<ul><li><strong><code>get_id()</code>：获取当前线程的 ID。</strong></li></ul>
+<ul><li><strong><code>sleep_for()</code>：让当前线程休眠一段时间（需要配合 <code>chrono</code> 使用）。</strong></li></ul>
+<p>  <strong>cpp</strong></p>
+<p>  ``<code>c++   std::this_thread::sleep_for(std::chrono::seconds(1)); // 睡1秒   </code>``</p>
+<ul><li><strong><code>yield()</code>：当前线程让出 CPU 时间片，让其他线程先执行。</strong></li></ul>
+<hr>
+<h4 id="五、-stdliterals字面量，C++14"><strong>五、 <code>std::literals</code>（字面量，C++14）</strong><a class="anchor" href="#五、-stdliterals字面量，C++14" aria-label="本节链接">#</a></h4>
+<p><strong>这个命名空间比较特殊，它里面定义的是“后缀操作符”，用来给数字或字符串加上单位，让代码更直观。</strong></p>
+<ul><li><strong>前提：需要 <code>using namespace std::literals;</code> 才能生效。</strong></li></ul>
+<ul><li><strong><code>s</code> 后缀：把字符串字面量变成 <code>std::string</code>。</strong></li></ul>
+<p>  <strong>cpp</strong></p>
+<p>  ``<code>c++   using namespace std::literals;   auto str = &quot;hello&quot;s; // str 的类型是 std::string，不再是 const char*   </code>``</p>
+<ul><li><strong>时间后缀：<code>h</code> (小时), <code>min</code> (分钟), <code>s</code> (秒), <code>ms</code> (毫秒)。</strong></li></ul>
+<p>  <strong>cpp</strong></p>
+<p>  ``<code>c++   using namespace std::literals;   auto total_time = 1h + 30min + 15s; // 自动计算出 1小时30分15秒   </code>``</p>
+<hr>
+<h4 id="六、-自定义命名空间高级用法"><strong>六、 自定义命名空间（高级用法）</strong><a class="anchor" href="#六、-自定义命名空间高级用法" aria-label="本节链接">#</a></h4>
+<p><strong>除了用官方的，你可以建自己的命名空间，甚至玩出花来。</strong></p>
+<h5 id="1.-嵌套命名空间C++17-支持简写"><strong>1. 嵌套命名空间（C++17 支持简写）</strong><a class="anchor" href="#1.-嵌套命名空间C++17-支持简写" aria-label="本节链接">#</a></h5>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>namespace Company::Project::Module {
+    void doSomething() { ... }
+}
+// 访问：Company::Project::Module::doSomething();</code></pre></div>
+<h5 id="2.-内联命名空间inline-namespace"><strong>2. 内联命名空间（<code>inline namespace</code>）</strong><a class="anchor" href="#2.-内联命名空间inline-namespace" aria-label="本节链接">#</a></h5>
+<p><strong>这是 C++ 提供的一种版本管理机制。</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>namespace MyLib {
+    inline namespace v1 {      // 是 inline 的，可以直接被父空间访问
+        void func() { /* 版本1的实现 */ }
+    }
+    namespace v2 {             // 不是 inline，必须带 v2 才能访问
+        void func() { /* 版本2的实现 */ }
+    }
+}
+
+// 默认调用的是 v1 的 func()
+MyLib::func(); 
+// 如果强行调用 v2，必须显式写：
+MyLib::v2::func(); </code></pre></div>
+<h5 id="3.-匿名命名空间"><strong>3. 匿名命名空间</strong><a class="anchor" href="#3.-匿名命名空间" aria-label="本节链接">#</a></h5>
+<p><strong>没有名字的命名空间。作用等同于 C 语言里的 <code>static</code>，它里面的东西只能在本文件内访问，不会暴露给链接器，防止全局名字冲突。</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>namespace {
+    int secret_value = 100; // 其他文件无法访问这个变量
+}</code></pre></div>
+<h3 id="常见的乱码图谱"><strong>常见的乱码图谱</strong><a class="anchor" href="#常见的乱码图谱" aria-label="本节链接">#</a></h3>
+<p><strong><a name="乱码图谱跳转">乱码图谱跳转</a></strong></p>
+<h4 id="一，图谱">一，图谱<a class="anchor" href="#一，图谱" aria-label="本节链接">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>名称</th><th>示例</th><th>特点</th><th>产生原因 (核心逻辑)</th><th>可逆性</th></tr></thead><tbody><tr><td><strong>古文码</strong></td><td>鑾辨渶鍑犱兘瀛槓鍙ｆˊ涔犲 澧十悾涓?</td><td>大都为不认识的古文，夹杂日韩文</td><td><strong>以 GBK 方式读取 UTF-8 编码的中文</strong></td><td>可逆（GBK转回字节，再按UTF-8解码）</td></tr><tr><td><strong>口字码</strong></td><td><code>���</code> 或小方块</td><td>大部分字符为小方块（替换字符）</td><td><strong>以 UTF-8 的方式读取 GBK 编码的中文</strong></td><td>部分可逆（需找回原始字节）</td></tr><tr><td><strong>符号码</strong></td><td><code>ç ±æ è¡ å¥½å¥½</code></td><td>大部分字符为各种符号/带声调字母</td><td><strong>以 ISO8859-1 (Latin1) 方式读取 UTF-8 编码的中文</strong></td><td><strong>完全可逆</strong>（Latin1无损保留字节）</td></tr><tr><td><strong>拼音码</strong></td><td><code>ÓÉÓÀòàøÃ...</code></td><td>大部分字符为头顶带有声调符号的字母</td><td><strong>以 ISO8859-1 (Latin1) 方式读取 GBK 编码的中文</strong></td><td><strong>完全可逆</strong></td></tr><tr><td><strong>问句码</strong></td><td><code>由月要好好学习天天向??</code></td><td>偶数长度时正确，奇数长度最后变问号</td><td><strong>以 GBK 方式读取 UTF-8，然后又用 UTF-8 再次读取</strong></td><td>基本不可逆（问号已破坏数据）</td></tr><tr><td><strong>锟斤拷</strong></td><td><code>锟斤拷锟斤拷</code></td><td>全中文字符，且大部分为“锟斤拷”</td><td><strong>以 UTF-8 方式读取 GBK，然后又用 GBK 再次读取</strong></td><td>基本不可逆</td></tr><tr><td><strong>烫烫烫 / 屯屯屯</strong></td><td><code>烫烫烫</code>、<code>屯屯屯</code></td><td>大量重复的特定汉字</td><td><strong>C/C++ 未初始化栈/堆内存</strong>，被当作字符串打印（VS 调试模式下 0xCC 对应“烫”，0xCD 对应“屯”）</td><td>不可逆（属于内存垃圾数据）</td></tr><tr><td><strong>锘匡拷</strong></td><td><code>锘匡拷</code></td><td>开头出现“锘”字</td><td><strong>带 BOM 的 UTF-8 文件被当作 GBK 读取</strong>（BOM 字节 <code>EF BB BF</code> 被 GBK 解读为“锘匡拷”的一部分）</td><td>可逆（去掉 BOM 即可）</td></tr><tr><td><strong>EF BF BD</strong></td><td><code>ï¿½</code></td><td>连续出现 <code>ï¿½</code></td><td><strong>UTF-8 的替换字符 `` (EF BF BD) 被 Latin1 解码</strong></td><td>不可逆（原始信息已丢失）</td></tr><tr><td><strong>Base64 残留</strong></td><td><code>5L2g5aW9</code></td><td>一堆字母数字，结尾常有 <code>=</code></td><td><strong>Base64 编码后的数据被直接当文本读取</strong>，未解码</td><td>可逆（Base64 解码即可）</td></tr><tr><td><strong>URL 编码残留</strong></td><td><code>%E4%BD%A0%E5%A5%BD</code></td><td>大量 <code>%</code> 加十六进制数字</td><td><strong>URL 编码后的数据未解码</strong>，直接显示</td><td>可逆（URL 解码即可）</td></tr><tr><td><strong>HTML 实体残留</strong></td><td><code>你好</code></td><td><code>&amp;#</code> 加数字加 <code>;</code></td><td><strong>HTML 实体编码未被浏览器解析</strong>，当作纯文本显示</td><td>可逆（HTML 解码即可）</td></tr></tbody></table></div>
+<h4 id="二，是否可以恢复">二，是否可以恢复<a class="anchor" href="#二，是否可以恢复" aria-label="本节链接">#</a></h4>
+<blockquote><p>理解乱码能否恢复，关键看<strong>信息在转码过程中是否丢失</strong>：</p></blockquote>
+<h5 id="1，完全可逆的乱码">1，完全可逆的乱码<a class="anchor" href="#1，完全可逆的乱码" aria-label="本节链接">#</a></h5>
+<ul><li><strong>符号码、拼音码</strong>：因为 <strong>ISO8859-1 (Latin1)</strong> 是单字节映射，每个字节都能一一对应回原来的数值。只要用 <code>latin1</code> 重新编码回字节，再按正确的编码（UTF-8 或 GBK）解码，就能完美恢复。</li></ul>
+<p>  python</p>
+<p>  ``<code>   # 示例：恢复“符号码”   wrong_str = 'ç ±æ è¡ å¥½å¥½'   original = wrong_str.encode('latin1').decode('utf-8')  # 恢复成功   </code>``</p>
+<h5 id="2，部分可逆的乱码">2，部分可逆的乱码<a class="anchor" href="#2，部分可逆的乱码" aria-label="本节链接">#</a></h5>
+<ul><li><strong>古文码</strong>：如果只是单纯 GBK 读 UTF-8，且<strong>未经过二次编码</strong>，可逆。但如果经历了二次编码（如问句码、锟斤拷），就不可逆了。</li></ul>
+<h5 id="3，不可逆的乱码">3，不可逆的乱码<a class="anchor" href="#3，不可逆的乱码" aria-label="本节链接">#</a></h5>
+<ul><li><strong>口字码、问句码、锟斤拷</strong>：因为解码器遇到非法字节时，用 `<code> (U+FFFD) 或 </code>?` 替换了原始字节，<strong>原始信息已经永久丢失</strong>，无法通过算法还原。</li></ul>
+<h3 id="C++-的关键字部分">C++ 的关键字（部分）<a class="anchor" href="#C++-的关键字部分" aria-label="本节链接">#</a></h3>
+<p><a name="关键字">关键字</a></p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td>asm</td><td>auto</td><td>bool</td><td>break</td><td>case</td><td></td></tr><tr><td>char</td><td>class</td><td>const</td><td>constexpr</td><td>continue</td><td></td></tr><tr><td>delete</td><td>do</td><td>double</td><td>dynamic_cast</td><td>default</td><td></td></tr><tr><td>explicit</td><td>export</td><td>extern</td><td>false</td><td>else</td><td></td></tr><tr><td>friend</td><td>goto</td><td>if</td><td>inline</td><td>enum</td><td></td></tr><tr><td>mutable</td><td>namespace</td><td>new</td><td>operator</td><td>float</td><td></td></tr><tr><td>public</td><td>register</td><td>reinterpret_cast</td><td>return</td><td>for</td><td></td></tr><tr><td>sizeof</td><td>static</td><td>static_cast</td><td>struct</td><td>long</td><td></td></tr><tr><td>this</td><td>throw</td><td>true</td><td>try</td><td>signed</td><td></td></tr><tr><td>typename</td><td>union</td><td>unsigned</td><td>using</td><td>template</td><td></td></tr><tr><td>volatile</td><td>wchar_t</td><td>while</td><td>virtual</td><td>typedef</td><td></td></tr><tr><td>or</td><td>xor_eq</td><td>bitand</td><td>not</td><td>or_eq</td><td></td></tr><tr><td>and</td><td>bitor</td><td>not_eq</td><td>xor</td><td>and_eq</td><td>compl</td></tr></tbody></table></div>
+<h3 id="其他头文件">其他头文件<a class="anchor" href="#其他头文件" aria-label="本节链接">#</a></h3>
+<h4 id="：数学计算"><code>&lt;cmath&gt;</code>：数学计算<a class="anchor" href="#：数学计算" aria-label="本节链接">#</a></h4>
+<p><code>&lt;cmath&gt;</code> 将许多数学运算封装成了函数。<mark><strong>注意</strong>：绝大多数函数接受的参数和返回值都是 <strong>浮点类型</strong>（如 <code>double</code>），三角函数的参数单位是 <strong>弧度</strong>。</mark></p>
+<p><strong>三角函数</strong></p>
+<ul><li><strong><code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code></strong>：计算正弦、余弦、正切值。</li><li><strong><code>asin(x)</code>, <code>acos(x)</code>, <code>atan(x)</code></strong>：计算反三角函数，返回值为弧度。</li><li><strong><code>atan2(y, x)</code></strong>：根据 <code>y/x</code> 的符号确定象限，返回正确范围（<code>-π</code> 到 <code>π</code>）的反正切值。</li></ul>
+<p><strong>指数与对数</strong></p>
+<ul><li><strong><code>exp(x)</code></strong>：计算自然常数 e*e* 的 x*x* 次方。</li><li><strong><code>log(x)</code> / </strong><code>log10(x)</code>：分别计算自然对数（以 <em>e</em> 为底）和常用对数（以 10 为底）。</li><li><strong><code>pow(base, exp)</code></strong>：计算 <code>base</code> 的 <code>exp</code> 次方（如 <code>pow(2, 3)</code> 得 8）。</li><li><strong><code>sqrt(x)</code> / </strong><code>cbrt(x)</code>：计算平方根和立方根。</li></ul>
+<p><strong>取整与余数</strong></p>
+<ul><li><strong><code>ceil(x)</code></strong>：<strong>向上取整</strong>，得到不小于 <code>x</code> 的最小整数（如 <code>ceil(2.3)</code> 得 <code>3.0</code>）。</li><li><strong><code>floor(x)</code></strong>：<strong>向下取整</strong>，得到不大于 <code>x</code> 的最大整数（如 <code>floor(2.7)</code> 得 <code>2.0</code>）。</li><li><strong><code>round(x)</code></strong>：<strong>四舍五入</strong>到最接近的整数。</li><li><strong><code>fmod(x, y)</code></strong>：计算浮点数 <code>x</code> 除以 <code>y</code> 的<strong>余数</strong>，与整数的 <code>%</code> 运算对应。</li></ul>
+<p><strong>绝对值</strong></p>
+<ul><li><strong><code>fabs(x)</code></strong>：计算<strong>浮点数</strong>的绝对值。如果处理的是整数，应使用 <code>&lt;cstdlib&gt;</code> 中的 <code>abs()</code>。</li></ul>
+<h4 id="：标准输入输出流"><code>&lt;iostream&gt;</code>：标准输入输出流<a class="anchor" href="#：标准输入输出流" aria-label="本节链接">#</a></h4>
+<p><code>&lt;iostream&gt;</code> 定义了四个标准流对象：<code>cin</code>（输入）、<code>cout</code>（输出）、<code>cerr</code>（错误）、<code>clog</code>（日志）。<strong><mark>注意：使用 <code>cin &gt;&gt;</code> 读取数据时，遇到空格、制表符或换行符会自动停止，若需读取包含空格的整行文本，请使用成员函数 <code>getline()</code>。</mark></strong></p>
+<p><strong>基本输入输出</strong></p>
+<ul><li><code>cin &gt;&gt; var</code>：从标准输入读取数据，存入变量 <code>var</code>（自动跳过空白字符）。</li><li><code>cout &lt;&lt; var</code>：将变量 <code>var</code> 的值输出到标准输出。</li><li><code>endl</code>：输出换行符并刷新缓冲区（频繁使用会影响性能，单纯换行建议用 <code>&quot;\n&quot;</code>）。</li></ul>
+<p><strong>cin 的成员函数</strong></p>
+<ul><li><code>cin.get(char&amp; ch)</code>：读取<strong>一个字符</strong>（包括空格和换行）存入 <code>ch</code>。</li><li><code>cin.getline(char* buf, int n)</code>：读取一行字符存入 <code>buf</code>，最多读取 <code>n-1</code> 个，并<strong>丢弃行末的换行符</strong>。</li><li><code>cin.ignore(int n, char delim)</code>：丢弃输入流中的 <code>n</code> 个字符，或直到遇到字符 <code>delim</code>（常用于清除缓冲区）。</li><li><code>cin.peek()</code>：查看下一个字符，但不从流中提取。</li><li><code>cin.putback(char ch)</code>：将字符 <code>ch</code> 放回到输入流中。</li></ul>
+<p><strong>流状态检测</strong></p>
+<ul><li><code>cin.good()</code>：检查流状态是否正常（无错误）。</li><li><code>cin.eof()</code>：检查是否已到达文件末尾（End of File）。</li><li><code>cin.fail()</code>：检查最近的 I/O 操作是否失败（如类型不匹配）。</li><li><code>cin.clear()</code>：清除流的错误状态标志。</li></ul>
+<h4 id="：格式化输出"><code>&lt;iomanip&gt;</code>：格式化输出<a class="anchor" href="#：格式化输出" aria-label="本节链接">#</a></h4>
+<p><code>&lt;iomanip&gt;</code> 提供了各种流操纵符，用于格式化输出内容。<strong><mark>注意：大部分操纵符（如 fixed, left, hex）一旦设置便会持续生效，直到被修改；但 setw(n) 例外，它是一次性的，只对紧接着的下一次输出有效。</mark></strong></p>
+<p><strong>宽度与对齐</strong></p>
+<ul><li><code>setw(n)</code>：设置<strong>下一次</strong>输出的字段宽度为 <code>n</code> 个字符。</li><li><code>left</code> / <code>right</code> / <code>internal</code>：设置输出内容左对齐、右对齐或内部对齐（符号在左，数值在右）。</li><li><code>setfill(c)</code>：设置空白处的填充字符为 <code>c</code>（默认为空格）。</li></ul>
+<p><strong>浮点数精度</strong></p>
+<ul><li><code>fixed</code>：强制以固定小数位数显示浮点数。</li><li><code>scientific</code>：强制以科学计数法显示浮点数。</li><li><code>setprecision(n)</code>：设置浮点数精度（在 <code>fixed</code> 模式下表示<strong>小数点后保留 n 位</strong>）。</li></ul>
+<p><strong>进制表示</strong></p>
+<ul><li><code>dec</code> / <code>hex</code> / <code>oct</code>：分别设置以十进制、十六进制、八进制输出整数。</li><li><code>showbase</code>：显示进制前缀（如十六进制的 <code>0x</code>，八进制的 <code>0</code>）。</li><li><code>noshowbase</code>：取消显示进制前缀（默认）。</li></ul>
+<p><strong>布尔值格式</strong></p>
+<ul><li><code>boolalpha</code>：将布尔值输出为 <code>true</code> 或 <code>false</code>。</li><li><code>noboolalpha</code>：将布尔值输出为 <code>1</code> 或 <code>0</code>（默认）。</li></ul>
+<h4 id="c形式的字符串处理"><code>&lt;cstring&gt;</code>:c形式的字符串处理<a class="anchor" href="#c形式的字符串处理" aria-label="本节链接">#</a></h4>
+<h4 id="：c++里面的字符串处理"><code>&lt;string&gt;</code>：c++里面的字符串处理<a class="anchor" href="#：c++里面的字符串处理" aria-label="本节链接">#</a></h4>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#一，c++程序的基本要素">一，c++程序的基本要素</a></li><li class="lvl-3"><a href="#二，数据基本类型和表达式">二，数据基本类型和表达式</a></li><li class="lvl-2"><a href="#附录">附录</a></li><li class="lvl-3"><a href="#其他命名空间">其他命名空间</a></li><li class="lvl-3"><a href="#常见的乱码图谱">常见的乱码图谱</a></li><li class="lvl-3"><a href="#C++-的关键字部分">C++ 的关键字（部分）</a></li><li class="lvl-3"><a href="#其他头文件">其他头文件</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

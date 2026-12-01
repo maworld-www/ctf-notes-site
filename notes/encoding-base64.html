@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字符编码与 Base64 · 逆向笔记站</title>
+<meta name="description" content="从字符到字节，再到 Base64 的表示形式。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/crypto.html">密码学</a><span>/</span><span class="cur">字符编码与 Base64</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>字符编码与 Base64</h1>
+    <p class="lede">从字符到字节，再到 Base64 的表示形式。</p>
+    
+<div class="meta-row">
+  <span class="chip">密码学</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=%E7%BC%96%E7%A0%81">#编码</a></li><li><a href="../search.html?tag=Base64">#Base64</a></li><li><a href="../search.html?tag=ASCII">#ASCII</a></li><li><a href="../search.html?tag=%E5%AD%97%E8%8A%82">#字节</a></li></ul>
+    <p class="muted small">来源：桌面《spark知识总结.md》第 15–16 节</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p><strong>用途</strong>：看懂一串文本代表什么字节，或者把二进制内容写进文本字段。</p>
+<h3 id="从字符到字节，再到-Base64">从字符到字节，再到 Base64<a class="anchor" href="#从字符到字节，再到-Base64" aria-label="本节链接">#</a></h3>
+<p>来源：《spark知识总结.md》的 ASCII、Base64 两节。原稿列出了主题，这里补上用途和可运行的例子。</p>
+<p>拿到一串十六进制数据时，先问「这些字节是文本，还是二进制数据」。ASCII 可以解释 0 到 127 的单字节字符。像「好」这样的汉字要选 UTF-8 等其他编码。Base64 接收的是任意字节，常用于把图片、附件等二进制内容表示成可以放入文本字段的字符。</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">python</span></div><pre class="code"><code>import base64
+
+raw = &quot;Hi&quot;.encode(&quot;ascii&quot;)
+print(raw.hex())  # 4869
+
+encoded = base64.b64encode(raw)
+print(encoded.decode(&quot;ascii&quot;))  # SGk=
+print(base64.b64decode(encoded).decode(&quot;ascii&quot;))  # Hi</code></pre></div>
+<aside class="callout c-tip"><p class="callout-title">先把两次转换分开</p><div class="callout-body"><p>ASCII 或 UTF-8 负责字符与字节之间的转换。Base64 负责字节与可打印表示之间的转换。对于原本就是图片或其他二进制的数据，Base64 解码后保留字节即可。</p></div></aside>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#从字符到字节，再到-Base64">从字符到字节，再到 Base64</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

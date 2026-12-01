@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>银河售后中心·一：垃圾桶也要验证码？ · 逆向笔记站</title>
+<meta name="description" content="APK 静态分析：jadx 全局搜索定位校验逻辑。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html">按内容预览</a>
+      <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../events/index.html">按赛事浏览</a><span>/</span><a href="../events/spark-2026.html">spark 2026</a><span>/</span><span class="cur">银河售后中心·一：垃圾桶也要验证码？</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>银河售后中心·一：垃圾桶也要验证码？</h1>
+    <p class="lede">APK 静态分析：jadx 全局搜索定位校验逻辑。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  <span class="chip chip-alt">赛事 · spark 2026</span>
+  <span class="chip chip-ghost">难度 · 中等</span>
+  <span class="chip chip-ghost">已解出</span>
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=APK">#APK</a></li><li><a href="../search.html?tag=jadx">#jadx</a></li><li><a href="../search.html?tag=Android">#Android</a></li><li><a href="../search.html?tag=%E6%B7%B7%E6%B7%86">#混淆</a></li></ul>
+    <p class="muted small">来源：spark 2026 题解（配图已遮挡）</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<blockquote><p>开拓者在路边发现了一个崭新的垃圾桶。它外观端庄、内心丰富，甚至给自己装了一个安卓面板。</p><p>你刚想打开，它就弹出提示：“为保护桶内珍贵资产，请输入开桶凭证。” 旁边贴着一张分类回收表，看起来比这份安保系统更像说明书。</p><p>你已经和它对视三分钟了。今天这桶，必须翻。</p></blockquote>
+<p>这是题目内容</p>
+<h3 id="1，先进行静态分析">1，先进行静态分析<a class="anchor" href="#1，先进行静态分析" aria-label="本节链接">#</a></h3>
+<p>尝试将文件拖入ide中得到一些信息</p>
+<p><figure class="fig"><img src="../assets/img/galactic-1/1.png" alt="银河1" loading="lazy"><figcaption>银河1</figcaption></figure></p>
+<p><strong>得到信息为：</strong>这是一个<strong>apk文件</strong>（安卓安装包），并且是由Kotlin语言开发，并且包含 <code>classes.dex</code> 和 <code>classes2.dex</code> 两个存档记录（核心代码文件）。<code>classes.dex</code> 使用了 <strong>R8</strong> 编译器，这通常意味着代码经过了<strong>混淆</strong>。<code>classes2.dex</code> 使用了 <code>dx</code>，可能是<strong>第三方库或辅助代码。</strong>并且无壳</p>
+<p><strong><font color="red">怎么得到混淆的猜测？</font></strong></p>
+<p><strong>1.</strong><code>R8</code> 是 Google 官方推出的一款新一代代码缩减、优化和<strong>混淆工具</strong>。虽然严格来说 R8 的核心是<strong>缩减和优化</strong>，但在实际工程实践中，它<strong>默认会连带开启混淆</strong>，<mark>将代码中的类名、方法名、变量名替换为 <code>a</code>, <code>b</code>, <code>c</code> 这种无意义的短字符，以增加逆向难度并减小 APK 体积。</mark></p>
+<p><strong>2.</strong><code>dx</code> 是 Android 早期的编译器，它<strong>只负责将 Java 字节码转换为 Dalvik 字节码，不包含任何混淆功能</strong>。一个 APK 中，主代码（<code>classes.dex</code>）用 R8，而次代码（<code>classes2.dex</code>）用 dx，这通常意味着：<code>classes2.dex</code> 是直接引入的第三方库（没有经过主工程的 R8 处理），而 <code>classes.dex</code> 包含了开发者自己编写的核心业务逻辑，并且开启了 R8 编译。<mark>这种差异进一步印证了主代码（<code>classes.dex</code>）极有可能被开启了混淆。</mark></p>
+<p><font color="blue"><strong>结果：</strong>虽然 <code>classes.dex</code> 使用了 R8（大概率混淆了），但还要看<code>classes2.dex</code>。如果 <code>classes2.dex</code> 是未混淆的第三方库或辅助代码，Flag 的校验逻辑或者解密算法<strong>有可能藏在 classes2.dex 里</strong>，或者是由主代码（混淆）去调用次代码（未混淆）里的解密函数。</font></p>
+<h3 id="2.在虚拟机中打开这个文件">2.在虚拟机中打开这个文件<a class="anchor" href="#2.在虚拟机中打开这个文件" aria-label="本节链接">#</a></h3>
+<p><figure class="fig"><img src="../assets/img/galactic-1/2.png" alt="银河2" loading="lazy"><figcaption>银河2</figcaption></figure></p>
+<p>发现要求我输入密码，格式为<code>flag{}</code></p>
+<h3 id="3.启动jadx反编译"><strong>3.启动jadx反编译</strong><a class="anchor" href="#3.启动jadx反编译" aria-label="本节链接">#</a></h3>
+<p>启动后按<code>Ctrl + Shift + F</code>（全局搜索）。尝试搜索界面中的字符<code>open politely</code></p>
+<blockquote><p>再我输入一串密码后，程序一定会开始校验我的密码，而触发校验的前提是我点了那个按钮，所以我搜索程序中出现的字符<code>open politely</code>可能会知道这个按钮对应的名字进而找到校验逻辑</p></blockquote>
+<p><figure class="fig"><img src="../assets/img/galactic-1/3.png" alt="银河3" loading="lazy"><figcaption>银河3</figcaption></figure></p>
+<p>从图片我们可以发现，按钮名字是<code>open_button</code>现在继续搜索这个名字</p>
+<p><figure class="fig"><img src="../assets/img/galactic-1/4.png" alt="银河4" loading="lazy"><figcaption>银河4</figcaption></figure></p>
+<p>我们可以看到出现了多个文件，现在我们要判断那个文件可能有校验逻辑存在。</p>
+<blockquote><p><strong>首先</strong>我们排除掉名字带有<code>R</code>的文件</p><blockquote><p>在安卓里<code>R</code>类只是资源索引，相当于“字典的页码”，它只告诉你“有这个资源”，但不包含任何逻辑。</p></blockquote><p><strong>接着</strong>排除<strong><code>res/layout/activity_main.xml</code></strong></p><blockquote><p>这是界面的“装修图纸”。如果你点进去，只能看到按钮的位置、颜色、初始文字。这里<strong>没有</strong>点击按钮后该做什么的逻辑。</p></blockquote><p><strong>最后</strong>我们排除<strong><code>resources.arsc</code></strong></p><blockquote><p>这是打包后的二进制资源文件，无法直接阅读逻辑。</p></blockquote></blockquote>
+<p>所以我们最后锁定第一个文件。</p>
+<hr>
+<h4 id="补充"><strong>补充</strong><a class="anchor" href="#补充" aria-label="本节链接">#</a></h4>
+<h5 id="1">1<a class="anchor" href="#1" aria-label="本节链接">#</a></h5>
+<p>在安卓逆向里找破解逻辑，有一个黄金法则： <strong>UI文字 -> 资源ID（R.id） -> 布局文件（Layout XML） -> 界面类（Activity/Fragment） -> 点击事件（OnClickListener） -> 核心算法。</strong></p>
+<p>刚才就是在走这条链路。搜了文字（Open politely），找到了按钮ID（open_button），现在要去抓那个“按下按钮后到底发生了什么”的代码，而<strong>只有 Activity 类里才会写这些交互逻辑</strong>。</p>
+<h5 id="2">2<a class="anchor" href="#2" aria-label="本节链接">#</a></h5>
+<p>在安卓的 <strong>MVC/MVVM</strong> 架构中，<code>MainActivity</code> 是主界面的生命周期类，负责把界面（XML）加载进来并绑定交互逻辑。出题人在这里获取了按钮，接下来 99% 的概率会紧接着写点击事件，或者调用一个专门的验证类。<strong>并且</strong>在安卓开发中，只有在代码（Java/Kotlin）里拿到了这个按钮的实例，才能在代码里给它设置“点击监听器”（<code>setOnClickListener</code>）。</p>
+<p><strong><font color="red">什么是点击监听器？</font></strong></p>
+<p>在正常的 App 开发中，如果开发者想让一个按钮（Button）或者图片被点击时执行某个动作，就需要给这个控件绑定一个点击监听器。</p>
+<blockquote><p><strong>Java 代码中</strong>：通常是 <code>button.setOnClickListener(new View.OnClickListener() { ... })</code>。</p><p><strong>XML 布局中</strong>：可以通过 <code>android:onClick=&quot;myClickMethod&quot;</code> 属性直接绑定。</p></blockquote>
+<p>当用户点击屏幕上的按钮时，Android 系统会去调用监听器里的 <code>onClick(View v)</code> 方法，执行开发者写好的代码（比如：跳转页面、发送登录请求、验证密码等）。</p>
+<hr>
+<p><em>补充是为了自己可以明白，我们继续。</em></p>
+<p>现在我们进入 <strong><code>org.galactic.aftercare.bin.MainActivity</code></strong>。并且按<code>Ctrl+F</code> （<strong>界面搜索</strong>）在当前文件内搜索 <code>setOnClickListener</code></p>
+<p><figure class="fig"><img src="../assets/img/galactic-1/5.png" alt="银河5" loading="lazy"><figcaption>银河5</figcaption></figure></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">java</span></div><pre class="code"><code>button.setOnClickListener(new View.OnClickListener() { // from class: org.galactic.aftercare.bin.MainActivity$$ExternalSyntheticLambda0
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                this.f$0.lambda$onCreate$0(view);
+            }
+        });</code></pre></div>
+<p>分析这串代码</p>
+<blockquote><p>在 Kotlin 中，写点击事件通常很简洁：<code>button.setOnClickListener { ... }</code>。</p><p>但当 Kotlin 编译器把它编译成 JVM 字节码时，它不能直接塞一个匿名内部类，而是会生成一个<strong>合成类（Synthetic Class）</strong>，名字就叫 <code>MainActivity$$ExternalSyntheticLambda0</code>。</p><p>真正干活的逻辑，被编译器自动提取成了一个方法，命名规则是 <code>lambda$原方法名$索引</code>。<mark>在这里就是 <code>lambda$onCreate$0</code>（意思是：在 <code>onCreate</code> 方法里的第 0 个 lambda 表达式）。</mark></p></blockquote>
+<p>现在，我们进入核心方法的源码中（<strong>按住 <code>Ctrl</code> 键并且点击</strong>） <figure class="fig"><img src="../assets/img/galactic-1/6.png" alt="银河6" loading="lazy"><figcaption>银河6</figcaption></figure></p>
+<p><strong>解释这串代码</strong></p>
+<ol><li>花括号的内容为代码的核心逻辑</li><li><strong><code>submitToken();</code></strong>：这是点击按钮后执行的唯一一句代码。把真正的校验逻辑全部封装在了 <code>submitToken()</code> 这个方法里。</li></ol>
+<p>现在，我们只能再次跳入 <strong><code>submitToken()</code></strong>的具体代码中，<strong>得到</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">Java</span></div><pre class="code"><code>private void submitToken() {
+    BinVerifier binVerifier = this.verifier; // 1. 获取验证器实例
+    if (binVerifier == null) { // 2. 防空判断
+        return;
+    }
+    this.accepted = binVerifier.check(this.tokenInput.getText().toString()); // 3. 核心校验逻辑！
+    this.submitted = true; // 4. 标记已提交
+    showResult(); // 5. 展示结果
+}</code></pre></div>
+<p><strong>解释</strong></p>
+<ol><li><strong><code>BinVerifier binVerifier = this.verifier;</code></strong>：<code>MainActivity</code> 里有一个全局变量 <code>verifier</code>，它是 <code>BinVerifier</code> 类型的对象。</li><li><strong><code>this.tokenInput.getText().toString()</code></strong>：这就是你输入 <code>flag{test}</code> 的输入框（<code>tokenInput</code>），它的内容被提取成了字符串。</li><li><strong><code>binVerifier.check(...)</code></strong>：<strong>这是最关键的一句话！</strong> 你的输入被交给了 <code>BinVerifier</code> 这个类的 <code>check</code> 方法。<strong>真正决定 Flag 对不对，以及“分类回收表”到底长什么样的所有逻辑，可能全都在这个 <code>check</code> 方法里。</strong></li><li><strong><code>showResult()</code></strong>：这个方法只是根据 <code>this.accepted</code>（一个布尔值）来决定 UI 上是显示“成功”还是“失败”。</li></ol>
+<p><mark>现在我们再打开这个<strong><code>check</code></strong> 方法。</mark>得到</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">Java</span></div><pre class="code"><code>public boolean check(String str) {
+        if (str == null || str.length() != 30 || !str.startsWith(&quot;flag{&quot;) || !str.endsWith(&quot;}&quot;)) {
+            return false;
+        }
+        String strSubstring = str.substring(5, str.length() - 1);
+        for (int i = 0; i &lt; strSubstring.length(); i++) {
+            if (strSubstring.charAt(i) &lt; '!' || strSubstring.charAt(i) &gt; '~') {
+                return false;
+            }
+        }
+        byte[] bytes = strSubstring.getBytes(StandardCharsets.US_ASCII);
+        byte[] bArr = new byte[24];
+        for (int i2 = 0; i2 &lt; 24; i2++) {
+            byte b = bytes[this.order[i2]];
+            byte[] bArr2 = this.mask;
+            bArr[i2] = (byte) (b ^ bArr2[i2 % bArr2.length]);
+        }
+        return TARGET.equals(Base64.encodeToString(bArr, 2));
+    }</code></pre></div>
+<p>我们逐行分析一下</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">Java</span></div><pre class="code"><code>if (str == null || str.length() != 30 || !str.startsWith(&quot;flag{&quot;) || !str.endsWith(&quot;}&quot;)) {
+            return false;
+        }</code></pre></div>
+<blockquote><p>这串代码规定，如果输入框是空白或者不是30个字符或者格式不是<code>flag{}</code>就会显示<code>false</code></p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">java</span></div><pre class="code"><code>for (int i = 0; i &lt; strSubstring.length(); i++) {
+            if (strSubstring.charAt(i) &lt; '!' || strSubstring.charAt(i) &gt; '~') {
+                return false;
+            }
+        }</code></pre></div>
+<blockquote><p>这串代码是检验flag内部的24个字符是不是可见的<strong>ASCII 字符</strong></p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">Java</span></div><pre class="code"><code> byte[] bytes = strSubstring.getBytes(StandardCharsets.US_ASCII);
+        byte[] bArr = new byte[24];
+        for (int i2 = 0; i2 &lt; 24; i2++) {
+            byte b = bytes[this.order[i2]];
+            byte[] bArr2 = this.mask;
+            bArr[i2] = (byte) (b ^ bArr2[i2 % bArr2.length]);
+        }</code></pre></div>
+<blockquote><p> 这串代码先把这 24 个字符转换成 ASCII 编码的字节数组 <code>bytes</code>。此时 <code>bytes</code> 就是原始的明文密码。</p><p>然后创建一个长度是24的新字节数组 <code>bArr</code>，用来存放<strong>加密后</strong>的结果。</p><p>接着开始循环加密24次，它以<code>this.order</code>数组中第<code>i2</code>索引的值作为索引去<code>bytes</code>中提取字符并且赋值给<code>b</code>，例如<code>order[0]</code> 是 10，那么第一个拿到的就是明文的第 10 个字符。  <strong>这是“分类回收表”的核心</strong></p><p>然后获取另一个名为 <code>mask</code> 的字节数组放到<code>bArr2</code>中。这通常是密钥（Key）</p><p>最后将<code>b</code>与<code>bArr2</code>数组里的值进行异或加密（如果不够24个字节，就会循环使用key）</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">Java</span></div><pre class="code"><code> return TARGET.equals(Base64.encodeToString(bArr, 2));
+    }</code></pre></div>
+<blockquote><p>最终校验。把刚刚加密生成的 24 字节数组 <code>bArr</code> 进行 Base64 编码（参数 <code>2</code> 代表 <code>NO_WRAP</code>，即不要换行），然后把结果与代码中硬编码的字符串常量 <code>TARGET</code> 进行比对。如果相等，说明你的输入是正确的。</p></blockquote>
+<p><strong>整个的逻辑为</strong><mark>输入 -> 截取内部24位 -> 按order打乱顺序 -> 与mask异或 -> Base64编码 -> 与TARGET比对。</mark></p>
+<h3 id="4.数据收集准备解密">4.数据收集准备解密<a class="anchor" href="#4.数据收集准备解密" aria-label="本节链接">#</a></h3>
+<p><strong>目标是找到</strong></p>
+<ol><li><strong>TARGET</strong>（密文，Base64字符串）</li><li><strong>this.order</strong>（整数数组，打乱顺序的索引）</li><li><strong>this.mask</strong>（字节数组，异或用的密钥）</li></ol>
+<p>其中，通过再当前页面查询，我们发现</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">Java</span></div><pre class="code"><code>TARGET = &quot;IVQHKgkWY1AdJRZJMEUAFAIRNEUcFBZY&quot;</code></pre></div>
+<p>此外</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">java</span></div><pre class="code"><code>public BinVerifier(AssetManager assetManager) throws IOException {
+    // 1. 读取 assets 目录下的 sorting_order.txt
+    String[] strArrSplit = readAsset(assetManager, &quot;sorting_order.txt&quot;).trim().split(&quot;\\s+&quot;);
+    // 校验长度必须为 24
+    if (strArrSplit.length != 24) throw new IOException(&quot;Invalid sorting table&quot;);
+    
+    this.order = new int[24];
+    boolean[] zArr = new boolean[24];
+    // 2. 解析排序表，确保它是 0-23 的一个乱序排列（每个数字只出现一次）
+    for (int i = 0; i &lt; 24; i++) {
+        int i2 = Integer.parseInt(strArrSplit[i]);
+        if (i2 &lt; 0 || i2 &gt;= 24 || zArr[i2]) throw new IOException(&quot;Invalid sorting table&quot;);
+        zArr[i2] = true;
+        this.order[i] = i2;
+    }
+    
+    // 3. 读取 assets 目录下的 sorting_mask.txt
+    byte[] bytes = readAsset(assetManager, &quot;sorting_mask.txt&quot;).trim().getBytes(StandardCharsets.US_ASCII);
+    this.mask = bytes;
+    if (bytes.length == 0) throw new IOException(&quot;Empty sorting mask&quot;);
+}</code></pre></div>
+<p><strong>经过分析：</strong>出题人把 <code>order</code>（打乱顺序表）和 <code>mask</code>（异或密钥）藏在了 APK 的 <code>assets</code> 文件夹下的两个 TXT 文件里（<code>sorting_order.txt</code> 和 <code>sorting_mask.txt</code>）。</p>
+<p>打开对应文件得到</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>B1nKey     //sorting_mask.txt异或密钥</code></pre></div>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>5 12 19 2 9 16 23 6 13 20 3 10 17 0 7 14 21 4 11 18 1 8 15 22     //sorting_order.txt打乱顺序表</code></pre></div>
+<h3 id="5，开始解密"><strong>5，开始解密</strong><a class="anchor" href="#5，开始解密" aria-label="本节链接">#</a></h3>
+<p>将他的加密方法反过来就是解密思路，即:</p>
+<p>先将<code>TARGET</code>中的数据用<code>Base64</code>解码，然后用key进行异或，最后根据order中的数字为索引按顺序重新排版得到密钥</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">python</span></div><pre class="code"><code>import base64
+t = &quot;IVQHKgkWY1AdJRZJMEUAFAIRNEUcFBZY&quot;  # TARGET（目标密文）
+o = [5, 12, 19, 2, 9, 16, 23, 6, 13, 20, 3, 10, 17, 0, 7, 14, 21, 4, 11, 18, 1, 8, 15, 22]  # order（打乱顺序表）
+m = &quot;B1nKey&quot;  # mask（异或密钥）
+k = [ord(c) for c in m]                  #将 mask 转换为 ASCII 字节数组
+                                         #ord是将字符转换为对应的ASCII码值的函数
+c = base64.b64decode(t)                  #Base64 解码
+
+u = [0] * 24                             #这一步是生成24个零的列表              
+for i in range(24):
+    u[i] = c[i] ^ k[i % len(k)]          #逆向异或
+
+f = [0] * 24                             #逆向置换（还原打乱前的顺序）
+for i in range(24):
+    f[o[i]] = u[i]
+
+s = &quot;&quot;.join(chr(b) for b in f)           #得到输出结果
+print(&quot;flag{&quot;+s+&quot;}&quot;)</code></pre></div>
+<p>解密得到</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>flag{trashcan_l0ves_sorting!!}</code></pre></div>
+<h3 id="关联知识">关联知识<a class="anchor" href="#关联知识" aria-label="本节链接">#</a></h3>
+<ul><li><a class="xlink" href="../notes/android-jni.html">Android ABI 与 JNI 基础</a>。复习从界面文字找到按钮，再从点击回调追到实际处理逻辑的过程。</li></ul>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#1，先进行静态分析">1，先进行静态分析</a></li><li class="lvl-3"><a href="#2.在虚拟机中打开这个文件">2.在虚拟机中打开这个文件</a></li><li class="lvl-3"><a href="#3.启动jadx反编译">3.启动jadx反编译</a></li><li class="lvl-3"><a href="#4.数据收集准备解密">4.数据收集准备解密</a></li><li class="lvl-3"><a href="#5，开始解密">5，开始解密</a></li><li class="lvl-3"><a href="#关联知识">关联知识</a></li></ul></nav>
+  </div>
+</article>
+<section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="../notes/android-jni.html">Android ABI 与 JNI 基础</a></h3><p class="muted small">APK 里的 lib/ 多 ABI、native 与 JNI、符号命名与显式注册。</p></li></ul></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

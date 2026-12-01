@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>spark 2026 · 逆向笔记站</title>
-<meta name="description" content="中文 CTF 知识库：按方向与赛事浏览笔记和题解，支持标题、标签与正文搜索。">
+<meta name="description" content="中文 CTF 知识库：按方向与赛事浏览笔记和题解，支持标题、标签与正文搜索，公式与提示框完整渲染。">
 <meta name="color-scheme" content="dark light">
 <link rel="stylesheet" href="../assets/style.css">
+
+
 </head>
 <body>
 <header class="topbar">
@@ -14,7 +16,7 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
-      <a href="../categories/index.html">按方向浏览</a>
+      <a href="../categories/index.html">按内容预览</a>
       <a href="index.html" class="on" aria-current="page">按赛事浏览</a>
       <a href="../search.html">搜索</a>
     </nav>
@@ -24,7 +26,7 @@
 
 <nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="index.html">按赛事浏览</a><span>/</span><span class="cur">spark 2026</span></nav>
 <h1>spark 2026</h1>
-<p class="lede">2026 年度 spark 赛事逆向题解。</p>
+<p class="lede">2026 年度 spark 赛事逆向题解，覆盖 PE 静态分析、GDB 动态调试与 Android/APK 逆向。</p>
 <div class="table-wrap"><table>
   <thead><tr><th>题目</th><th>方向</th><th>难度</th><th>状态</th><th>相关知识点</th></tr></thead>
   <tbody>
@@ -34,15 +36,57 @@
       <td>入门</td>
       <td>已解出</td>
       <td><a href="../notes/windows-pe-basics.html">Windows 逆向基础</a></td>
+    </tr><tr>
+      <td><a href="../writeups/teyvat-2.html">提瓦特委托局·二：前面的区域，以后再来吧</a></td>
+      <td>逆向工程</td>
+      <td>中等</td>
+      <td>已解出</td>
+      <td><a href="../notes/asm-basics.html">汇编语言</a></td>
+    </tr><tr>
+      <td><a href="../writeups/teyvat-3.html">提瓦特委托局·三：构造与混沌</a></td>
+      <td>逆向工程</td>
+      <td>进阶</td>
+      <td>已解出</td>
+      <td><a href="../notes/crypto-stream.html">加密与流密码</a></td>
+    </tr><tr>
+      <td><a href="../writeups/teyvat-4.html">提瓦特委托局·四：向着星辰与1&amp;￥……%！</a></td>
+      <td>逆向工程</td>
+      <td>进阶</td>
+      <td>已解出</td>
+      <td><a href="../notes/asm-basics.html">汇编语言</a></td>
+    </tr><tr>
+      <td><a href="../writeups/manbo-1.html">曼波维修部·一：你先别急，让它跑一下</a></td>
+      <td>逆向工程</td>
+      <td>中等</td>
+      <td>已解出</td>
+      <td><a href="../notes/gdb-basics.html">GDB 基础调试</a></td>
+    </tr><tr>
+      <td><a href="../writeups/galactic-1.html">银河售后中心·一：垃圾桶也要验证码？</a></td>
+      <td>逆向工程</td>
+      <td>中等</td>
+      <td>已解出</td>
+      <td><a href="../notes/android-jni.html">Android ABI 与 JNI 基础</a></td>
+    </tr><tr>
+      <td><a href="../writeups/galactic-2.html">银河售后中心·二：黑塔女士，别转了</a></td>
+      <td>逆向工程</td>
+      <td>进阶</td>
+      <td>已解出</td>
+      <td><a href="../notes/android-jni.html">Android ABI 与 JNI 基础</a></td>
+    </tr><tr>
+      <td><a href="../writeups/asara-1.html">阿萨拉下班指南·一：机密档案</a></td>
+      <td>逆向工程</td>
+      <td>中等</td>
+      <td>已解出</td>
+      <td><a href="../notes/upx-guide.html">UPX 使用手册</a></td>
     </tr>
   </tbody>
 </table></div>
-<p class="muted small">共 1 篇题解。首版按题目逐篇归档，暂未收录本赛事其他题目。</p>
+<p class="muted small">共 8 篇题解。部分配图已对用户名与本机路径做过不透明遮挡；正文未做改动。</p>
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>逆向笔记站 · 本地预览版（首版）· 内容来源：个人 CTF 知识库</p>
-    <p class="muted">本站为静态构建，未接入账号、在线编辑或自动发布。</p>
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
   </div>
 </footer>
 <script src="../assets/app.js" defer></script>

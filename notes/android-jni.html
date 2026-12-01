@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android ABI 与 JNI 基础 · 逆向笔记站</title>
+<meta name="description" content="APK 里的 lib/ 多 ABI、native 与 JNI、符号命名与显式注册。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reverse.html">逆向工程</a><span>/</span><span class="cur">Android ABI 与 JNI 基础</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>Android ABI 与 JNI 基础</h1>
+    <p class="lede">APK 里的 lib/ 多 ABI、native 与 JNI、符号命名与显式注册。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=Android">#Android</a></li><li><a href="../search.html?tag=APK">#APK</a></li><li><a href="../search.html?tag=JNI">#JNI</a></li><li><a href="../search.html?tag=ABI">#ABI</a></li><li><a href="../search.html?tag=native">#native</a></li></ul>
+    <p class="muted small">来源：桌面笔记 + Spark《银河售后中心》补充</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>来源：桌面《spark知识总结.md》。在原来的 ABI 对照表与 native 说明基础上，补全 JNI、参数和注册方式。</p>
+<aside class="callout c-summary"><p class="callout-title">找到了 native 方法，接下来去哪看？</p><div class="callout-body"><p>假设你找到 Java 里的 NativeMath.add，APK 却有两份同名 .so。先用 ABI 确认设备跑的是哪一份，再用 JNI 确认 add 对应哪个原生函数。下面就用这一个例子把两件事串起来。</p></div></aside>
+<h3 id="ABI-是什么">ABI 是什么<a class="anchor" href="#ABI-是什么" aria-label="本节链接">#</a></h3>
+<p>ABI 全称 Application Binary Interface，即<strong>应用二进制接口</strong>。可以把它理解为编译后的代码之间约定的一套规则，包括使用哪种机器指令、参数放在哪些寄存器或栈位置、返回值怎么传，以及数据类型的大小与对齐方式。</p>
+<p>比如，同一份 C++ 源码可以分别编译成 ARM64 和 x86-64 的共享库。它们可以提供同样的函数，但机器指令和调用细节不同。Android 会按设备和应用进程支持的 ABI 来选择原生库。</p>
+<h3 id="APK-为什么有多个-lib-子目录">APK 为什么有多个 lib 子目录<a class="anchor" href="#APK-为什么有多个-lib-子目录" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>目录</th><th>架构</th><th>如何理解</th></tr></thead><tbody><tr><td>arm64-v8a</td><td>ARM 64 位</td><td>常见于 ARM64 真机</td></tr><tr><td>armeabi-v7a</td><td>ARM 32 位</td><td>给支持该 ABI 的环境使用</td></tr><tr><td>x86_64</td><td>x86 64 位</td><td>常见于部分模拟器镜像</td></tr><tr><td>x86</td><td>x86 32 位</td><td>可见于部分旧环境</td></tr></tbody></table></div>
+<p>同名 .so 出现在不同目录，通常是同一模块为不同架构编译后的产物。阅读反汇编前先核对分析目标的 ABI。不同构建的指令和地址不能直接互用。</p>
+<h3 id="native-与-JNI">native 与 JNI<a class="anchor" href="#native-与-JNI" aria-label="本节链接">#</a></h3>
+<p>原笔记说，native 告诉虚拟机「这个方法没有 Java 实现」。在 Android 中，这类方法的实现通常来自原生库。JNI 全称 Java Native Interface，即 <strong>Java 本地接口</strong>。原笔记把它称为连接 Java/Kotlin 世界与 C/C++ 原生世界的一座<strong>双向桥梁</strong>。Java 可以通过 JNI 调用原生函数，原生代码也可以用 JNIEnv 提供的接口读取 Java 对象、创建字符串或调用 Java 方法。</p>
+<aside class="callout c-example"><p class="callout-title">一个声明和它的入口</p><div class="callout-body"><p>假设 Java 类示例 NativeMath 声明实例方法 native int add(int a, int b)。原生入口通常收到四个参数：JNIEnv 指针、当前对象、a、b。前两个用于 JNI 环境和接收对象，后两个才来自 Java 声明。静态方法的第二个参数对应 jclass。</p></div></aside>
+<aside class="callout c-tip"><p class="callout-title">ABI 和 JNI 怎么配合</p><div class="callout-body"><p>假设 APK 同时带了 ARM64 和 x86-64 两份 NativeMath 库。在 ARM64 环境中，ABI 决定加载 ARM64 那份库。加载后，JNI 把 Java 声明的 add 方法对应到那份库里的原生实现。可以先问「加载哪一份库」，再问「声明对应哪个函数」。</p></div></aside>
+<h3 id="靠名字查找与显式注册">靠名字查找与显式注册<a class="anchor" href="#靠名字查找与显式注册" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>方式</th><th>用什么建立对应关系</th></tr></thead><tbody><tr><td>按符号名查找</td><td>类和方法名按 JNI 规则转换为符号名；重载还可能涉及参数签名。</td></tr><tr><td>显式注册</td><td>RegisterNatives 将 Java 方法名、方法签名和原生函数指针关联起来。注册可以在加载阶段执行，例如由 JNI_OnLoad 发起。</td></tr></tbody></table></div>
+<aside class="callout c-tip"><p class="callout-title">容易混淆的地方</p><div class="callout-body"><p>看到 native 声明时，先区分「Java 方法的参数」与「C 入口额外接收的 JNI 参数」。找不到同名导出时，原生实现仍可能通过显式注册关联。</p></div></aside>
+<h3 id="从界面文字找到交互逻辑">从界面文字找到交互逻辑<a class="anchor" href="#从界面文字找到交互逻辑" aria-label="本节链接">#</a></h3>
+<p>来源：Spark《银河售后中心·一》的「补充」。</p>
+<p>原题解用这条链路解释如何阅读界面代码：<strong>UI 文字 → 资源 ID → 布局 XML → 界面类 → 点击事件 → 后续逻辑</strong>。</p>
+<p>以题解里的 Open politely 和 open_button 为例，先用文字找到控件定义，再用控件 ID 找到引用位置。发现点击回调后，顺着回调里的方法调用阅读业务逻辑。遇到 native 方法时，再用本文前面的 ABI 与 JNI 对应方式理解 Java 声明和原生实现的关系。</p>
+<aside class="callout c-tip"><p class="callout-title">点击监听器是什么</p><div class="callout-body"><p>它是控件收到点击时会调用的回调。传统 View 可以在 Java 或 Kotlin 绑定监听器，也可以通过布局中的 android:onClick 指定方法。交互逻辑还可能位于 Fragment、自定义 View 或其他组件，不能只在 Activity 中找。</p></div></aside>
+<h3 id="读懂-JNI-方法签名">读懂 JNI 方法签名<a class="anchor" href="#读懂-JNI-方法签名" aria-label="本节链接">#</a></h3>
+<p>来源：《spark知识总结.md》的 JNI 注册与参数说明。保留「Java 方法名、方法签名和 C/C++ 函数指针」这三个对应项。</p>
+<aside class="callout c-example"><p class="callout-title">(II)I 里的三个 I 分别是什么意思？</p><div class="callout-body"><p>假设 NativeMath 有一个声明 native int add(int a, int b)。它的 JNI 方法描述符是 (II)I。括号里的两个 I 分别表示两个 int 参数，括号后的 I 表示返回 int。若参数是一个 int 数组，则用 [I。对象类型由 L 开头、分号结束，例如 Ljava/lang/String; 表示 String。</p></div></aside>
+<div class="table-wrap"><table><thead><tr><th>看到的条目</th><th>读法</th></tr></thead><tbody><tr><td>方法名 add</td><td>确认类中哪个声明被绑定</td></tr><tr><td>描述符 (II)I</td><td>两个 int 参数，返回 int</td></tr><tr><td>原生函数</td><td>对照目标 ABI 理解实际调用时的参数位置</td></tr></tbody></table></div>
+<aside class="callout c-example"><p class="callout-title">Java 参数和原生入口参数分别数</p><div class="callout-body"><p>描述符只有两个参数。实例方法在原生入口还会接收 JNI 环境与当前对象，这两个属于 JNI 调用约定。静态方法对应的第二项是类引用。</p></div></aside>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#ABI-是什么">ABI 是什么</a></li><li class="lvl-3"><a href="#APK-为什么有多个-lib-子目录">APK 为什么有多个 lib 子目录</a></li><li class="lvl-3"><a href="#native-与-JNI">native 与 JNI</a></li><li class="lvl-3"><a href="#靠名字查找与显式注册">靠名字查找与显式注册</a></li><li class="lvl-3"><a href="#从界面文字找到交互逻辑">从界面文字找到交互逻辑</a></li><li class="lvl-3"><a href="#读懂-JNI-方法签名">读懂 JNI 方法签名</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

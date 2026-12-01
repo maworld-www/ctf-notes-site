@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>按赛事浏览 · 逆向笔记站</title>
-<meta name="description" content="中文 CTF 知识库：按方向与赛事浏览笔记和题解，支持标题、标签与正文搜索。">
+<meta name="description" content="中文 CTF 知识库：按方向与赛事浏览笔记和题解，支持标题、标签与正文搜索，公式与提示框完整渲染。">
 <meta name="color-scheme" content="dark light">
 <link rel="stylesheet" href="../assets/style.css">
+
+
 </head>
 <body>
 <header class="topbar">
@@ -14,7 +16,7 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
-      <a href="../categories/index.html">按方向浏览</a>
+      <a href="../categories/index.html">按内容预览</a>
       <a href="index.html" class="on" aria-current="page">按赛事浏览</a>
       <a href="../search.html">搜索</a>
     </nav>
@@ -25,18 +27,19 @@
 <h1>按赛事浏览</h1>
 <p class="lede">同一场比赛的题解集中在一页，便于按题目顺序复盘。</p>
 <div class="cards">
-  <article class="card">
-      <p class="card-kicker">赛事 · 2026</p>
+  <article class="card"><p class="card-kicker">赛事 · 2026</p>
       <h2><a href="spark-2026.html">spark 2026</a></h2>
-      <p class="muted">2026 年度 spark 赛事逆向题解。</p>
-      <p class="muted small">逆向（Reverse） · 1 篇题解</p>
-    </article>
+      <p class="muted">2026 年度 spark 赛事逆向题解，覆盖 PE 静态分析、GDB 动态调试与 Android/APK 逆向。</p>
+      <p class="muted small">逆向（Reverse） · 8 篇题解</p></article><article class="card"><p class="card-kicker">赛事 · 2026</p>
+      <h2><a href="moectf-2026.html">moectf 2026</a></h2>
+      <p class="muted">2026 年度 moectf 逆向题解：基础异或与汇编复制循环。</p>
+      <p class="muted small">逆向（Reverse） · 2 篇题解</p></article>
 </div>
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>逆向笔记站 · 本地预览版（首版）· 内容来源：个人 CTF 知识库</p>
-    <p class="muted">本站为静态构建，未接入账号、在线编辑或自动发布。</p>
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
   </div>
 </footer>
 <script src="../assets/app.js" defer></script>

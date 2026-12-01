@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PE 节区与 ELF 标识 · 逆向笔记站</title>
+<meta name="description" content="节区含义速查，以及 `file` 输出里 PIE / stripped / dynamically linked 的含义。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reverse.html">逆向工程</a><span>/</span><span class="cur">PE 节区与 ELF 标识</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>PE 节区与 ELF 标识</h1>
+    <p class="lede">节区含义速查，以及 `file` 输出里 PIE / stripped / dynamically linked 的含义。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=PE">#PE</a></li><li><a href="../search.html?tag=%E8%8A%82%E5%8C%BA">#节区</a></li><li><a href="../search.html?tag=ELF">#ELF</a></li><li><a href="../search.html?tag=file%20%E5%91%BD%E4%BB%A4">#file 命令</a></li><li><a href="../search.html?tag=PIE">#PIE</a></li></ul>
+    <p class="muted small">来源：桌面《spark知识总结.md》第 2–3 节</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>来源：桌面《spark知识总结.md》。</p>
+<aside class="callout c-example"><p class="callout-title">这个可以用来干什么？</p><div class="callout-body"><p>拿到 Windows PE，想读代码就先看节区表里的 .text，想找常量就先看只读数据；实际范围由节区表决定。拿到 Linux ELF，先看 file 的输出。看到 stripped，分析时就可能需要自己按地址和用途给函数做笔记。</p></div></aside>
+<h5 id="2.PE文件的节区">2.PE文件的节区<a class="anchor" href="#2.PE文件的节区" aria-label="本节链接">#</a></h5>
+<div class="table-wrap"><table><thead><tr><th>节区</th><th>内容</th></tr></thead><tbody><tr><td><code>.text</code></td><td>机器码，核心代码</td></tr><tr><td><code>.rdata</code></td><td>只读数据：常量、字符串</td></tr><tr><td><code>.data</code></td><td>已初始化且可写的全局/静态变量</td></tr><tr><td><code>.bss</code></td><td>未初始化全局变量</td></tr><tr><td><code>.idata</code></td><td>导入表（用到哪些 DLL / API）</td></tr><tr><td><code>.edata</code></td><td>导出表（对外提供哪些符号）</td></tr><tr><td><code>.pdata</code> / <code>.xdata</code></td><td>64 位异常处理 / 与异常有关的数据</td></tr><tr><td><code>.rsrc</code></td><td>资源（图标、版本信息）</td></tr><tr><td><code>.reloc</code></td><td>重定位信息</td></tr></tbody></table></div>
+<aside class="callout c-warning"><p class="callout-title">节名以节表为准。字符串扫描中的点号或 @ 只是字符，不能据此确认节名。</p><div class="callout-body"></div></aside>
+<h5 id="3.ELF-文件用file-输出后结果的含义">3.ELF 文件用<code>file</code> 输出后结果的含义<a class="anchor" href="#3.ELF-文件用file-输出后结果的含义" aria-label="本节链接">#</a></h5>
+<div class="table-wrap"><table><thead><tr><th>关键字</th><th>含义</th><th>对逆向的影响</th></tr></thead><tbody><tr><td><code>PIE</code></td><td>位置无关可执行</td><td>系统启用地址随机化时，加载基址可以变化</td></tr><tr><td><code>stripped</code></td><td>部分符号或调试信息已移除</td><td>仍可能保留动态符号</td></tr><tr><td><code>dynamically linked</code></td><td>依赖运行时动态链接</td><td>可以找到库函数</td></tr></tbody></table></div>
+    </div>
+    
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

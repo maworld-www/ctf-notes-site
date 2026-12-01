@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bbxor 逆向题解 · 逆向笔记站</title>
+<meta name="description" content="查壳、静态分析到异或解码的完整流程。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html">按内容预览</a>
+      <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../events/index.html">按赛事浏览</a><span>/</span><a href="../events/moectf-2026.html">moectf 2026</a><span>/</span><span class="cur">bbxor 逆向题解</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>bbxor 逆向题解</h1>
+    <p class="lede">查壳、静态分析到异或解码的完整流程。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  <span class="chip chip-alt">赛事 · moectf 2026</span>
+  <span class="chip chip-ghost">难度 · 入门</span>
+  <span class="chip chip-ghost">已解出</span>
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=%E5%BC%82%E6%88%96">#异或</a></li><li><a href="../search.html?tag=%E5%8F%8D%E8%B0%83%E8%AF%95">#反调试</a></li><li><a href="../search.html?tag=%E9%9D%99%E6%80%81%E5%88%86%E6%9E%90">#静态分析</a></li></ul>
+    <p class="muted small">来源：站点副本（2 张图未完成复核，已挂起）</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<blockquote><p><strong>来源说明</strong> 本文由本地既有题解迁移入库，原件保留在： <code>桌面/题解/moectf 2026/bbxor逆向题解.md</code> 迁移时仅做三处规范化：补 front matter、把图片绝对路径改为库内相对路径、去掉标题行多余的 <code>**</code>。正文内容未改写。</p><p><strong>关联笔记</strong>：<span class="pending" title="本站尚未收录该笔记">IDA 使用过程中的常见问题<span class="pending-tag">暂未收录</span></span> —— 本文的静态分析全程依赖 IDA 的 F5 与「双击变量跳转」，那篇笔记记录了 IDA 图形视图等问题的处置方法。</p></blockquote>
+<h3 id="1，文件的检测">1，文件的检测<a class="anchor" href="#1，文件的检测" aria-label="本节链接">#</a></h3>
+<p>将文件拖入 die 中得到</p>
+<p><figure class="fig"><img src="../assets/img/moectf-bbxor/1.png" alt="bbxor1" loading="lazy"><figcaption>bbxor1</figcaption></figure></p>
+<p><strong>可以得出的结论是：</strong></p>
+<p>该文件是 Linux 系统下的可执行文件，采用 x86-64 位架构，由 gcc 编译并且编写语言是 c/c++</p>
+<h3 id="2，文件基础信息收集">2，文件基础信息收集<a class="anchor" href="#2，文件基础信息收集" aria-label="本节链接">#</a></h3>
+<h4 id="提取字符串">提取字符串<a class="anchor" href="#提取字符串" aria-label="本节链接">#</a></h4>
+<p>采用</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>strings chal14</code></pre></div>
+<p>提取，得到</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>/lib64/ld-linux-x86-64.so.2
+__libc_start_main
+printf
+__isoc99_scanf
+libc.so.6
+GLIBC_2.7
+GLIBC_2.2.5
+GLIBC_2.34
+__gmon_start__
+PTE1
+Input: 
+9*3$&quot;
+GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+crt1.o
+__abi_tag
+crtstuff.c
+deregister_tm_clones
+__do_global_dtors_aux
+completed.0
+__do_global_dtors_aux_fini_array_entry
+frame_dummy
+__frame_dummy_init_array_entry
+xor4.c
+__FRAME_END__
+_DYNAMIC
+__GNU_EH_FRAME_HDR
+_GLOBAL_OFFSET_TABLE_
+__libc_start_main@GLIBC_2.34
+_edata
+_fini
+printf@GLIBC_2.2.5
+__data_start
+__gmon_start__
+__dso_handle
+_IO_stdin_used
+_end
+_dl_relocate_static_pie
+__bss_start
+main
+cipher
+__isoc99_scanf@GLIBC_2.7
+__TMC_END__
+_init
+.symtab
+.strtab
+.shstrtab
+.interp
+.note.gnu.property
+.note.gnu.build-id
+.note.ABI-tag
+.gnu.hash
+.dynsym
+.dynstr
+.gnu.version
+.gnu.version_r
+.rela.dyn
+.rela.plt
+.init
+.plt.sec
+.text
+.fini
+.rodata
+.eh_frame_hdr
+.eh_frame
+.init_array
+.fini_array
+.dynamic
+.got
+.got.plt
+.data
+.bss
+.comment</code></pre></div>
+<p>其中 <code>xor4.c</code> 说明可能文件内容有部分被异或加密</p>
+<h4 id="动态行为观察">动态行为观察<a class="anchor" href="#动态行为观察" aria-label="本节链接">#</a></h4>
+<aside class="callout c-warning"><p class="callout-title">此图暂不上线</p><div class="callout-body"><p>原图（bbxor2）未完成隐私复核，按本轮决定挂起；正文保留说明，不插图。</p></div></aside>
+<ol><li><strong>输入读取</strong>：<code>read(0, &quot;1\n&quot;, 1024) = 2</code> 等。程序使用了 <code>scanf</code> 或 <code>fgets</code> 读取了你的输入。你一共输入了 6 个字符（1, 2, 3, 4, 5, w），程序逐个读取了它们（每个读取 2 字节，包含换行符）。</li><li><strong>输出错误</strong>：<code>write(1, &quot;no&quot;, 2)</code>。程序输出了 <code>&quot;no&quot;</code>，这说明验证失败。</li><li><strong>诡异的 <code>lseek</code></strong>：程序尝试 <code>lseek(0, -2, SEEK_CUR)</code>，试图把标准输入（stdin）往回退 2 个字节。但因为你是直接在终端交互运行的，<strong>终端输入是不可回退的</strong>（报错 <code>ESPIPE</code> 非法 seek 操作）。这导致程序触发了异常逻辑，随后 <code>exit_group(0)</code> 退出了。</li><li><strong>结论</strong>：动态调试（strace）在这个程序上效果很差，因为它的代码逻辑存在这种奇怪的指针回退或者反调试机制（或者它原本是设计为读取文件的，而不是交互式终端输入）。</li></ol>
+<h3 id="3，静态分析">3，静态分析<a class="anchor" href="#3，静态分析" aria-label="本节链接">#</a></h3>
+<h4 id="使用-ida-工具">使用 ida 工具<a class="anchor" href="#使用-ida-工具" aria-label="本节链接">#</a></h4>
+<p>找到 main 函数，用 f5 查看伪代码，结果是</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int __fastcall main(int argc, const char **argv, const char **envp)
+{
+  _DWORD v4[38]; // [rsp+0h] [rbp-A0h] BYREF
+  int j; // [rsp+98h] [rbp-8h]
+  int i; // [rsp+9Ch] [rbp-4h]
+
+  printf(&quot;Input: &quot;);
+  for ( i = 0; i &lt;= 35; ++i )
+    __isoc99_scanf(&quot;%d&quot;, &amp;v4[i]);
+  for ( j = 0; j &lt;= 35; ++j )
+  {
+    if ( (v4[j] ^ 0x66) != cipher[j] )
+    {
+      printf(&quot;no&quot;);
+      return 0;
+    }
+  }
+  printf(&quot;yes&quot;);
+  return 0;
+}</code></pre></div>
+<p>首先它定义了一个定义了一个整数数组 <code>v4</code>，用来存放输入的数据。并且将 <code>i</code> 和 <code>j</code> 定义为整型数。</p>
+<p>然后</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>printf(&quot;Input: &quot;);
+  for ( i = 0; i &lt;= 35; ++i )
+    __isoc99_scanf(&quot;%d&quot;, &amp;v4[i]);</code></pre></div>
+<p>循环 36 次，读取你输入的 36 个整数并且存入数组 <code>v4</code> 中第 <code>i</code> 个位置（因为 <code>%d</code> 要求程序读取的是十进制整数）</p>
+<blockquote><ul><li><code>__isoc99_scanf</code> 就是 c 语言中的代码 <code>scanf</code> 用于读取用户输入的数据</li><li><code>v4[i]</code> 代表数组的第 i 个数据</li><li><code>&amp;</code> 是取地址运算符，<code>&amp;v4[i]</code> 得到该元素在内存中的地址。</li></ul></blockquote>
+<hr>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>for ( j = 0; j &lt;= 35; ++j )
+  {
+    if ( (v4[j] ^ 0x66) != cipher[j] )
+    {
+      printf(&quot;no&quot;);
+      return 0;
+    }
+  }
+  printf(&quot;yes&quot;);
+  return 0;
+}</code></pre></div>
+<p>在这串代码中依旧是进行 36 次循环，将数组 <code>v4</code> 中的第 <code>j</code> 个数据进行异或（key=0x66=102=1100110）后与 <code>cipher</code> 数组中的值比较</p>
+<p><strong>结论：</strong>flag 存放在 <code>cipher</code> 数组中</p>
+<h4 id="寻找-cipher-数组的内容">寻找 <code>cipher</code> 数组的内容<a class="anchor" href="#寻找-cipher-数组的内容" aria-label="本节链接">#</a></h4>
+<p>回到 IDA 的伪代码界面（<code>F5</code> 视图）然后鼠标双击代码中的 <strong><code>cipher</code></strong> 这个变量名，跳转界面为：</p>
+<aside class="callout c-warning"><p class="callout-title">此图暂不上线</p><div class="callout-body"><p>原图（bbxor3）未完成隐私复核，按本轮决定挂起；正文保留说明，不插图。</p></div></aside>
+<p>其中数组内容是</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>.data:0000000000404040 cipher          dd 0Bh, 9, 3, 5, 12h, 0, 1Dh, 24h, 52h, 15h, 0Fh, 5, 39h
+.data:0000000000404040                                         ; DATA XREF: main+88↑o
+.data:0000000000404074                 dd 1Eh, 56h, 14h, 39h, 5, 0Eh, 7, 57h, 0Ah, 3, 8, 1, 3
+.data:00000000004040A8                 dd 39h, 15h, 9, 0Ah, 10h, 3, 2, 2 dup(47h), 1Bh
+.data:00000000004040A8 _data           ends</code></pre></div>
+<ul><li>其中 <code>dd</code> 代表 "Define Dword"（定义 32 位/4 字节的数据）。因为你的伪代码中 <code>v4</code> 是 <code>_DWORD</code> 类型，所以 <code>cipher</code> 也是同样类型。数组长度声明为 <code>cipher[36]</code>，正好对应 3 行数据。</li><li>带 <code>h</code> 的是十六进制（如 <code>08h</code>, <code>12h</code>, <code>1Dh</code>）。不带 <code>h</code> 的是十进制（如 <code>9</code>, <code>3</code>, <code>5</code>, <code>0</code>）。IDA 为了方便阅读，会自动把小于 10 的数字显示为十进制。</li><li>第三行有 <code>2 dup(47h)</code>，意思是"重复两次 47h"，即 <code>47h, 47h</code>。</li></ul>
+<p>对应的 16 进制为</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x08, 0x09, 0x03, 0x05, 0x12, 0x00, 0x1D, 0x24,0x52, 0x15, 0x0F, 0x05, 0x39, 0x1E, 0x56, 0x14,0x39, 0x05, 0x0E, 0x07, 0x57, 0x0A, 0x03, 0x08,0x01, 0x03, 0x39, 0x15, 0x09, 0x0A, 0x10, 0x03,0x02, 0x47, 0x47, 0x1B</code></pre></div>
+<h3 id="4，开始异或解码">4，开始异或解码<a class="anchor" href="#4，开始异或解码" aria-label="本节链接">#</a></h3>
+<p>编写 python 脚本</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">python</span></div><pre class="code"><code>cipher = [
+    0x0B, 0x09, 0x03, 0x05, 0x12, 0x00, 0x1D, 0x24,
+    0x52, 0x15, 0x0F, 0x05, 0x39, 0x1E, 0x56, 0x14,
+    0x39, 0x05, 0x0E, 0x07, 0x57, 0x0A, 0x03, 0x08,
+    0x01, 0x03, 0x39, 0x15, 0x09, 0x0A, 0x10, 0x03,
+    0x02, 0x47, 0x47, 0x1B]
+key = 0x66
+print(&quot;&quot;.join([chr(c ^ key) for c in cipher]))</code></pre></div>
+<p>得出结果为</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>moectf{B4sic_x0r_cha1lenge_solved!!}</code></pre></div>
+<h3 id="关联">关联<a class="anchor" href="#关联" aria-label="本节链接">#</a></h3>
+<ul><li>工具笔记：<span class="pending" title="本站尚未收录该笔记">IDA 使用过程中的常见问题<span class="pending-tag">暂未收录</span></span></li><li>方向目录：<span class="pending" title="本站尚未收录该笔记">04-Reverse<span class="pending-tag">暂未收录</span></span></li><li>知识索引：<span class="pending" title="本站尚未收录该笔记">知识索引<span class="pending-tag">暂未收录</span></span></li><li>赛事清单：<span class="pending" title="本站尚未收录该笔记">moectf 2026<span class="pending-tag">暂未收录</span></span></li><li>写作模板：<span class="pending" title="本站尚未收录该笔记">CTF题解模板<span class="pending-tag">暂未收录</span></span></li></ul>
+<h3 id="关联知识">关联知识<a class="anchor" href="#关联知识" aria-label="本节链接">#</a></h3>
+<ul><li><span class="pending" title="本站尚未收录该笔记">加密与流密码<span class="pending-tag">暂未收录</span></span>。对照流密码小节的单字节例子，复习为什么用同一个字节异或两次会回到原值。</li></ul>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#1，文件的检测">1，文件的检测</a></li><li class="lvl-3"><a href="#2，文件基础信息收集">2，文件基础信息收集</a></li><li class="lvl-3"><a href="#3，静态分析">3，静态分析</a></li><li class="lvl-3"><a href="#4，开始异或解码">4，开始异或解码</a></li><li class="lvl-3"><a href="#关联">关联</a></li><li class="lvl-3"><a href="#关联知识">关联知识</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

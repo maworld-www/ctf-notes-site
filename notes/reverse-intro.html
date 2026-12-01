@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件逆向入门 · 逆向笔记站</title>
+<meta name="description" content="逆向策略、工具链与文件识别，先把流程走顺再谈技巧。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reverse.html">逆向工程</a><span>/</span><span class="cur">软件逆向入门</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>软件逆向入门</h1>
+    <p class="lede">逆向策略、工具链与文件识别，先把流程走顺再谈技巧。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=%E9%80%86%E5%90%91">#逆向</a></li><li><a href="../search.html?tag=%E5%B7%A5%E5%85%B7%E9%93%BE">#工具链</a></li><li><a href="../search.html?tag=%E6%96%87%E4%BB%B6%E8%AF%86%E5%88%AB">#文件识别</a></li><li><a href="../search.html?tag=%E5%8F%8D%E7%BC%96%E8%AF%91">#反编译</a></li></ul>
+    <p class="muted small">来源：桌面《软件逆向入门》</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>[TOC]</p>
+<h3 id="前言">前言<a class="anchor" href="#前言" aria-label="本节链接">#</a></h3>
+<h4 id="逆向策略：">逆向策略：<a class="anchor" href="#逆向策略：" aria-label="本节链接">#</a></h4>
+<p><strong>C 或 C++</strong> 编写的程序，会被编译成机器代码。所以进⾏逆向需要从<mark><strong>机器代码</strong></mark>的层⾯开 始。</p>
+<p><strong>Python</strong> 要先看手里是什么文件。有 .py 就从源码看；拿到 .pyc 就先确认 CPython 版本，再看字节码；如果工具真的生成了原生机器码，就从机器码开始。</p>
+<p><strong>Java</strong> 常见产物是 JVM 字节码；Android 应用里常见的是 DEX。可以先从文件里保存的字节码看程序逻辑。JIT 是运行期间把部分代码编译成机器码的过程。</p>
+<p><strong>C#</strong> 编译后的程序集常见的是 .NET 中间语言（IL，也叫 MSIL）。这时可以先看 IL 或反编译结果。遇到原生编译产物时，再看实际机器码。</p>
+<aside class="callout c-tip"><p class="callout-title">这个可以用来干什么？</p><div class="callout-body"><p>比如你拿到一个 Python 项目里的 .pyc。先按 CPython 字节码来读，比看到「已编译」就直接按 x86 机器码分析更合适。</p></div></aside>
+<blockquote><p>字节码 (Bytecode) 是⼀种介于源代码和机器码之间的中间代码，通常由 Java 等语 ⾔编译⽣成并交由虚拟机（如 JVM）来运⾏。参考链接： https://en.wikipedia.org/wiki/Bytecode</p></blockquote>
+<blockquote><p>MSIL (Microsoft Intermediate Language) 是⼀种微软 .NET 平台专属的中间代码， 通常由 C# 等语⾔编译⽣成并交由 CLR 运⾏环境来执⾏。参考链接： https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process</p></blockquote>
+<h4 id="工具：">工具：<a class="anchor" href="#工具：" aria-label="本节链接">#</a></h4>
+<h5 id="文件识别与反编译工具：">文件识别与反编译工具：<a class="anchor" href="#文件识别与反编译工具：" aria-label="本节链接">#</a></h5>
+<p><strong>Exeinfo PE</strong> 是⼀款专 ⻔⽤于检测程序编写语⾔、编译⽅式及是否加壳的识别⼯具。参考链接：https://github.com/ExeinfoASL/ASL </p>
+<p><strong>DIE (Detect It Easy)</strong> 是⼀款跨平台的综合⽂件检测 ⼯具，能够快速识别可执⾏⽂件的类型、编译器以及加壳状态。参考链接：https://github.com/horsicq/Detect-It-Easy</p>
+<blockquote><p>在电脑上看⻅⼀个 程序 .exe  ，我怎么知道它是⽤什么语⾔编写的呢？ 其实可以使⽤专⻔的⼯具来进⾏测。这⾥我们常⽤的有 exeinfope 和 DIE 等等。将程序拖 进这些检测⼯具⾥⾯，你就能看到它是⽤什么语⾔编写的。</p></blockquote>
+<p><strong>PE-bear</strong>专门用来看 Windows PE 文件结构，用于，查看 PE 结构：文件头、节表、导入表、导出表等，识别加壳、编译器、保护方式，辅助恶意软件分析和逆向工程，修复或编辑 PE 文件以及<strong>节区</strong>的相关内容</p>
+<p><strong>IDA</strong> 是⼀款通⽤的反汇编与反编译⼯具，主要⽤于将编译后的机器代码还原成汇编代 码和可读性更⾼的伪代码。参考链接：https://hex-rays.com/</p>
+<p><strong>Ghidra</strong> 是⼀款免费开源的通⽤逆向⼯程框架，同样具备将机器代码反编译并提升为伪 代码的功能。参考链接：https://ghidra-sre.org/</p>
+<blockquote><p>如果是以机器代码形式存在的程序，那么我们有通⽤的反编 译⼯具，⽐如著名的 IDA 或者 Ghidra。</p></blockquote>
+<p><strong>JADX</strong> 是⼀款专⻔针对 Java 和 Android 程序的反编译⼯具，能够将字节码还原成直观 的 Java 源代码。参考链接：https://github.com/skylot/jadx</p>
+<p><strong>dnSpy</strong> 是⼀款 针对 C# 和 .NET 程序的专属⼯具，不仅能将 MSIL 中间代码反编译为  C# 源码，还内置了动态调试功能。参考链接：https://github.com/dnSpyEx/dnSpy</p>
+<blockquote><p>如果是以中间代码形式存在的程序，那么对于不同的中间代码，我们有不同的反编译⼯具。 例如，对 Java 程序来说，我们可以⽤ JADX 进⾏反编译。⽽对于 C# 程序来说，我们可以⽤  dnSpy 进⾏反编译</p></blockquote>
+<aside class="callout c-tip"><p class="callout-title">先识别文件，再选择分析视图</p><div class="callout-body"><p>编译器识别结果是线索。可以再查看文件格式和架构，判断应先看机器指令还是中间代码。</p></div></aside>
+<p>进一步阅读：<span class="pending" title="本站尚未收录该笔记">IDA 使用手册<span class="pending-tag">暂未收录</span></span>。</p>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#前言">前言</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

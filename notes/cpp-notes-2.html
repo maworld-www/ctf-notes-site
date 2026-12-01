@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ 笔记（二） · 逆向笔记站</title>
+<meta name="description" content="基本流程输入、函数、编译预处理。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reference.html">离线参考资料</a><span>/</span><span class="cur">C++ 笔记（二）</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>C++ 笔记（二）</h1>
+    <p class="lede">基本流程输入、函数、编译预处理。</p>
+    
+<div class="meta-row">
+  <span class="chip">离线参考资料</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=C%2B%2B">#C++</a></li><li><a href="../search.html?tag=%E5%87%BD%E6%95%B0">#函数</a></li><li><a href="../search.html?tag=%E9%A2%84%E5%A4%84%E7%90%86">#预处理</a></li><li><a href="../search.html?tag=%E6%8E%A7%E5%88%B6%E6%B5%81">#控制流</a></li></ul>
+    <p class="muted small">来源：离线课程笔记</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<h3 id="三，基本流程输入">三，基本流程输入<a class="anchor" href="#三，基本流程输入" aria-label="本节链接">#</a></h3>
+<h4 id="3.1结构化程序设计">3.1结构化程序设计<a class="anchor" href="#3.1结构化程序设计" aria-label="本节链接">#</a></h4>
+<p>C++源程序是由若干个函数构成，而函数又是又若干个语句构成的</p>
+<h5 id="1.基本控制结构">1.基本控制结构<a class="anchor" href="#1.基本控制结构" aria-label="本节链接">#</a></h5>
+<div class="table-wrap"><table><thead><tr><th>结构</th><th>说明</th><th>对应语句</th></tr></thead><tbody><tr><td><strong>顺序结构</strong></td><td>程序按代码书写顺序依次执行</td><td>默认执行顺序</td></tr><tr><td><strong>选择结构</strong></td><td>根据条件判断，选择执行不同的分支</td><td><code>if</code>、<code>switch</code></td></tr><tr><td><strong>循环结构</strong></td><td>在条件满足时，重复执行某段代码</td><td><code>while</code>、<code>do-while</code>、<code>for</code></td></tr></tbody></table></div>
+<h6 id="1顺序结构"><font color="red">1>顺序结构</font><a class="anchor" href="#1顺序结构" aria-label="本节链接">#</a></h6>
+<div class="code-wrap"><div class="code-head"><span class="lang">mermaid</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span></div><pre class="code"><code>flowchart LR
+    A[程序模块1] --&gt; B[程序模块2]</code></pre></div>
+<h6 id="2选择结构"><font color="red">2>选择结构</font><a class="anchor" href="#2选择结构" aria-label="本节链接">#</a></h6>
+<div class="code-wrap"><div class="code-head"><span class="lang">mermaid</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span></div><pre class="code"><code>flowchart LR
+    Cond{条件}
+    Cond -- 成立 --&gt; M1[程序模块1]
+    Cond -- 不成立 --&gt; M2[程序模块2]</code></pre></div>
+<h6 id="3循环结构"><font color="red">3>循环结构</font><a class="anchor" href="#3循环结构" aria-label="本节链接">#</a></h6>
+<p><strong>单分支循环结构</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">mermaid</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span></div><pre class="code"><code>flowchart LR
+    Cond{条件}
+    Cond -- 成立 --&gt; M[程序模块]
+    Cond -- 不成立 --&gt; Exit((出口))</code></pre></div>
+<p><strong>当型循环结构</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">mermaid</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span></div><pre class="code"><code>flowchart LR
+    Cond{条件}
+    Cond -- 成立 --&gt; M[程序模块]
+    M -- 循环返回 --&gt; Cond
+    Cond -- 不成立 --&gt; Exit((出口))</code></pre></div>
+<p><strong>直到型循环结构</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">mermaid</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span></div><pre class="code"><code>flowchart LR
+    M[程序模块]
+    M --&gt; Cond{条件}
+    Cond -- 成立 --&gt; M
+    Cond -- 不成立 --&gt; Exit((出口))</code></pre></div>
+<h5 id="2.C++中语言的语句分类">2.C++中语言的语句分类<a class="anchor" href="#2.C++中语言的语句分类" aria-label="本节链接">#</a></h5>
+<p><mark><strong>包括</strong>说明语句，控制语句，函数调用语句，表达式语句，空语句，复合语句。</mark></p>
+<h4 id="3.2选择结构语句">3.2选择结构语句<a class="anchor" href="#3.2选择结构语句" aria-label="本节链接">#</a></h4>
+<h5 id="1.if语句">1.<code>if</code>语句<a class="anchor" href="#1.if语句" aria-label="本节链接">#</a></h5>
+<p><strong>三种基本形式</strong>：</p>
+<ol><li><strong>单分支</strong>：</li></ol>
+<p>   ``<code>c++    if (条件)     语句;    </code>``</p>
+<ol><li><strong>双分支</strong>：</li></ol>
+<p>   ``<code>c++    if (条件)     语句1;    else     语句2;    </code>``</p>
+<ol><li><strong>多分支</strong>：</li></ol>
+<p>   ``<code>c++    if (条件1)     语句1;     else if (条件2)     语句2;     ...    else     语句n;    </code>``</p>
+<blockquote><p><code>if</code>语句中的条件可以是符合C++语法的任何一个表达式，一般是逻辑表达式，关系表达式，或则算数表达式。并且表达式的输出结果是布尔值</p><p>如果语句是复合语句，要用花括号<code>{}</code>括起来。如果没括起来，<code>if</code>的控制范围只到条件表达式后的第一个分号处。</p><p><code>else</code>子句不能单独使用，它必须与<code>if</code>配对使用，并且与最近的if对应。</p></blockquote>
+<h5 id="2.条件运算符">2.条件运算符<code>? : </code><a class="anchor" href="#2.条件运算符" aria-label="本节链接">#</a></h5>
+<p><strong>语法</strong>：<code>表达式1 ? 表达式2 : 表达式3</code> <strong>执行逻辑</strong>：如果 <code>表达式1</code> 为真（非0），整个表达式的值为 <code>表达式2</code> 的值；否则为 <code>表达式3</code> 的值。</p>
+<p><strong>例如</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int a = 10, b = 20;
+int max = (a &gt; b) ? a : b;  // max 的值为 20</code></pre></div>
+<h5 id="3.switch语句">3.<code>switch</code>语句<a class="anchor" href="#3.switch语句" aria-label="本节链接">#</a></h5>
+<p><strong>语法：</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>switch (表达式) {  // 表达式必须是整型、字符型或枚举型，不能是浮点型和字符串
+    case 常量1:语句序列1;
+        break;     // 跳出 switch
+    case 常量2:语句序列2;
+        break;
+    ...
+    default:
+        语句序列n;  // 所有 case 都不匹配时执行
+}</code></pre></div>
+<blockquote><p>如果某个 <code>case</code> 后面没有 <code>break</code>，程序会继续执行下一个 <code>case</code> 的代码，直到遇到 <code>break</code> 或 <code>switch</code> 结束。</p><p><strong><code>case</code> 后必须是常量表达式</strong>，不能是变量，其值也必须是<strong>整型或字符型</strong>，且各个 <code>case</code> 的值必须互不相同。</p><p><code>switch</code>后的表达式可以是任何符合c++语法的表达式，但是其值必须是整型或字符型。</p><p><strong><code>default</code> 可以放在任意位置</strong>，不一定是最后，通常放在最后。</p></blockquote>
+<p><code>switch</code>语句在执行时，先计算表达式的值，然后将其按顺序的与<code>case</code>后的常量表达式比较，如果相同就会进入相应的语句，如果没有<code>break</code>就会依次执行后面的所有语句。</p>
+<h4 id="3.3循环结构语句">3.3循环结构语句<a class="anchor" href="#3.3循环结构语句" aria-label="本节链接">#</a></h4>
+<h5 id="1.while语句">1.<code>while</code>语句<a class="anchor" href="#1.while语句" aria-label="本节链接">#</a></h5>
+<p><code>while</code>语句可以实现<strong>当型循环结构</strong>，他的一般格式是</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>while（表达式）
+循环体;</code></pre></div>
+<blockquote><p><code>while</code>语句的执行是<strong>先判断循环条件，再执行循环体</strong>，所以循环体可以被执行很多次，也可能一次都不执行</p><p>在循环体或表达式中，应该有使循环趋向于结束的成分，否则循环永远不结束（除非有<code>break</code>）</p><p>当循环体中有很多个语句时，必须用<code>{}</code>将他们括起来，构成一个复合语句。如果没有<code>{}</code>，<code>while</code>语句只能控制到其后的第一个分号处</p></blockquote>
+<h5 id="2.do-while语句">2.<code>do-while</code>语句<a class="anchor" href="#2.do-while语句" aria-label="本节链接">#</a></h5>
+<p><code>do-while</code>语句可以时实现<strong>直到型循环结构</strong>，他的一般格式是</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>do
+{
+循环体
+}while(表达式);</code></pre></div>
+<blockquote><p><code>do-while</code>语句中，<code>while</code>后的分号是<strong>必不可少的</strong></p></blockquote>
+<h5 id="3.for循环语句">3.<code>for</code>循环语句<a class="anchor" href="#3.for循环语句" aria-label="本节链接">#</a></h5>
+<p>他的一般格式是</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>for(表达式1;表达式2;表达式3)
+    循环体;</code></pre></div>
+<blockquote><p>表达式1来给循环控制变量赋值，表达式2来决定什么时候退出循环，表达式3决定循环控制变量每次循环后按什么方式变换。这三个表达式不一定都必须写，但是分号<code>;</code>不可以省略。也就是说，<mark><code>for</code>循环语句里必须有两个分号</mark></p></blockquote>
+<blockquote><p><code>for</code> 循环的循环变量在 C++ 中可以在 <code>for</code> 内部声明（如 <code>int i = 0</code>），其作用域<strong>仅限于该循环中</strong>。</p></blockquote>
+<h4 id="3.4控制执行顺序的语句">3.4控制执行顺序的语句<a class="anchor" href="#3.4控制执行顺序的语句" aria-label="本节链接">#</a></h4>
+<h5 id="1.break语句">1.<code>break</code>语句<a class="anchor" href="#1.break语句" aria-label="本节链接">#</a></h5>
+<p><code>break</code>语句只能用在循环语句和<code>switch</code>语句中，他可以让程序跳出当前的循环语句或者<code>switch</code>语句</p>
+<blockquote><p>注意：</p><blockquote><p><code>break</code>语句对<code>if</code>语句不起作用</p><p>在多层循环中，一个<code>break</code>语句只能向外跳出一层。</p></blockquote></blockquote>
+<h5 id="2.cotinue语句">2.<code>cotinue</code>语句<a class="anchor" href="#2.cotinue语句" aria-label="本节链接">#</a></h5>
+<p>只能用在循环语句中，<strong>作用是</strong>结束<mark>本轮循环</mark>，即跳过循环体中的 剩余语句，转到判断循环条件的位置，直接判断循环条件，决定是否重新开始下一次循环。</p>
+<h5 id="3.goto语句">3.<code>goto</code>语句<a class="anchor" href="#3.goto语句" aria-label="本节链接">#</a></h5>
+<p>他是一种无条件转移语句，他的使用格式是：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>goto 语句标号；</code></pre></div>
+<p>其中，语句标号是一个有效的标识符，这个表示符加一个冒号<code>：</code>一起出现在程序中的某处，执行<code>goto</code>语句后，程序将跳转到该标号处并且执行其后的语句。</p>
+<p><mark>结构化程序设计方法主张限制使用<code>goto</code>语句，但一般有两种用途</mark></p>
+<blockquote><p>1.与<code>if</code>语句组成循环结构</p><p>2.从循环体内跳出循环体外。</p></blockquote>
+<h3 id="四，函数">四，函数<a class="anchor" href="#四，函数" aria-label="本节链接">#</a></h3>
+<h4 id="4.1概述">4.1概述<a class="anchor" href="#4.1概述" aria-label="本节链接">#</a></h4>
+<p>函数是构成C++程序的基本模块，每个函数都具有相对独立的功能。因此程序的设计最终都要落实到一个一个函数的设计和编写上。在 C++ 中，关于函数的规定如下：</p>
+<blockquote><p>（1）一个 C++ 程序由一个或多个源程序文件（程序模块）组成。这样便于分别编写、分别编译，提高调试效率。一个源程序文件可以为多个 C++ 程序共用。</p><p>（2）一个源程序文件由<strong>一个或多个</strong>函数以及其他有关内容（如命令行、变量定义等）构成。一个源程序文件是一个编译单位，即在程序编译时是以源程序文件为单位进行编译的，而不是以函数为单位进行编译的。</p><p>（3）C++ 程序的执行是从 main 函数开始的，并在 main 函数中结束整个程序的运行。如果在 main 函数中调用其他函数，则在调用后流程还<strong>返回</strong>到 main 函数。</p><p>（4）所有函数都是平等的。在定义函数时是分别进行的，即函数不能嵌套定义。函数间可以互相调用，但不能调用 main 函数。main 函数是由系统调用的。</p><p>（5）从用户使用的角度看，函数有如下两种</p><blockquote><p>① <strong>标准函数</strong>。标准函数即库函数，它们是由系统提供的，用户不必自己定义而直接使用。使用库函数时，必须要包含相应的头文件。</p><p>② <strong>用户自定义函数</strong>。它们是用户自己定义的函数，用以实现用户专门需要的功能。</p></blockquote><p>（6）从函数的形式看，函数分为以下两类。</p><blockquote><p>① <strong>无参函数</strong>。在调用无参函数时，主调函数不向被调用函数传递数据。无参函数一般用来执行指定的一组操作。 ② <strong>有参函数</strong>。在调用该类函数时，主调函数通过参数向被调用函数传递数据。一般情况下，执行有参函数会得到一个函数值，供主调函数使用。</p></blockquote></blockquote>
+<h4 id="4.2函数的定义和调用">4.2函数的定义和调用<a class="anchor" href="#4.2函数的定义和调用" aria-label="本节链接">#</a></h4>
+<h5 id="1.函数的定义">1.函数的定义<a class="anchor" href="#1.函数的定义" aria-label="本节链接">#</a></h5>
+<p>一个函数必须定义后才能使用。所谓定义函数就是编写完成函数功能的程序块。函数的定义格式是：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>类型标识符 函数名 （形参类型说明表）
+（函数体）</code></pre></div>
+<p>定义一个函数要包括<strong>函数名，函数的参数，和函数值的类型。</strong></p>
+<h6 id="1函数名"><font color="red">1>函数名</font><a class="anchor" href="#1函数名" aria-label="本节链接">#</a></h6>
+<p>要满足标识符的命名规则，命名方式与变量名相同。</p>
+<h6 id="2函数的参数"><strong><font color="red">2>函数的参数</font></strong><a class="anchor" href="#2函数的参数" aria-label="本节链接">#</a></h6>
+<p>有参函数中，接受外部数据的变量是<strong>形式参数</strong>，而从外部传过来的数据称为<strong>实际参数</strong>。有参函数的参数传递应当注意下面几点：</p>
+<blockquote><p>1，未运行函数调用语句时，形参不分配内存空间，只有在函数调用时才给形参分配内存空间</p><p>2，实参对形参的传递是值的传递，他们在内存中占不同的内存单元，并且<mark>实参和形参的类型要一致</mark></p><p>3，实参可以是变量，常量，数组或者表达式。<mark><strong>如果是表达式</strong>，会先计算后调用</mark></p><p>4，形参通常是变量和数组，定义有参函数的形参时必须要定义他们的类型，比如：</p><div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int max(int x,int y){
+函数体
+}</code></pre></div></blockquote>
+<p><font color="blue" size=5>（这是注意点）</font><mark><strong>注意：</strong>类型名字<code>void</code></mark>定义参数类型表示这个函数<strong>没有参数</strong></p>
+<h6 id="3函数值的类型"><strong><font color="red">3>函数值的类型</font></strong><a class="anchor" href="#3函数值的类型" aria-label="本节链接">#</a></h6>
+<p>函数值的类型又称为函数的类型。<strong>注意：</strong></p>
+<blockquote><p>1，如果函数运行后有一个确定的值，无论这个值是怎么求出来的，主调函数必须通过被调函数里的<code>return</code>语句才能得到这个值。</p><p>2，如果函数的类型与<code>return</code>表达式中值的类型不一致，以函数的类型为准。</p><p>3，在函数体内可以有多个<code>return</code>语句，但是每次调用只能有一个<code>return</code>语句被执行，也就是说每次函数调用只能返回一个返回值。</p><p>4，有些函数不需要返回值，所以可以把他们定义为<code>void</code>类型</p></blockquote>
+<h5 id="2.函数的调用">2.函数的调用<a class="anchor" href="#2.函数的调用" aria-label="本节链接">#</a></h5>
+<p>函数调用的一般格式是</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>函数名（实参表）</code></pre></div>
+<p>其中，实参表是调用函数时所提供的实际参数值，这些参数值可以是常量，也可以是变量，或者是表达式。每个实参之间用<strong>逗号</strong>隔开。实参和形参应该<strong>个数相等，类型匹配，顺序一致</strong>。如果调用的是无参函数那么实参列表为空，但是括号不能省略。</p>
+<blockquote><p><strong>注意：</strong>如果一个函数的定义在调用之后，那再调用前要出现函数的原型声明。例如：</p><div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int max(int a,int b);    //函数的原型声明
+int main(){
+......
+int m=max(a,b);         //函数的调用
+}
+int max(int a,int b){   //函数的定义
+......
+}</code></pre></div><p>其中，函数的原型声明也可以写成<mark>(<strong>注意：</strong>函数原型要分号结尾)</mark></p><div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int max(int,int);</code></pre></div></blockquote>
+<h5 id="3.引用作为函数的参数">3.引用作为函数的参数<a class="anchor" href="#3.引用作为函数的参数" aria-label="本节链接">#</a></h5>
+<p><strong>引用</strong>时c++中一种特殊的变量，系统不为引用变量再次分配内存空间，而是规定<strong>引用变量和与其相关联的变量使用同一个内存空间。</strong></p>
+<p>定义引用变量的格式是：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int i;
+int &amp;t=i;</code></pre></div>
+<blockquote><p><strong>定义一个引用时，必须同时对它进行初始化，使它指向一个已存在的<mark>变量</mark>。</strong>并且<strong>一旦一个引用被初始化后，就不能改为指向其它对象</strong>。</p><p><mark>如果载定义一个引用时使用了<code>const</code>呢说明禁止通过引用来修改它所引用的变量的值。</mark><strong>但是</strong>变量的值可以通过变量本身来改变。</p></blockquote>
+<p>例如下：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+void swap(float &amp;x , float &amp;y )
+{   
+    float t;
+    t = y;
+    y = x;
+    x = t;
+}
+int main()
+{   
+    float a = 10 , b = 20 ;
+    cout&lt;&lt;&quot;交换前: a = &quot;&lt;&lt;a&lt;&lt;'\t'&lt;&lt;&quot;b = &quot;&lt;&lt;b&lt;&lt;'\n';
+    swap( a , b );
+    cout&lt;&lt;&quot;交换后: a = &quot;&lt;&lt;a&lt;&lt;'\t'&lt;&lt;&quot;b = &quot;&lt;&lt;b&lt;&lt;'\n';
+    return 0;
+}</code></pre></div>
+<h4 id="4.3函数的嵌套调用">4.3函数的嵌套调用<a class="anchor" href="#4.3函数的嵌套调用" aria-label="本节链接">#</a></h4>
+<p>c++的函数定义是平行的，独立的。也就是说，再一个函数体内不能定义另一个函数，即函数不能嵌套定义。<strong>但是函数允许嵌套调用，</strong></p>
+<p><figure class="fig"><img src="../assets/img/cpp-notes-2/1.jpg" alt="bb6ad26e33f9a727b43dd76657b57204_720" loading="lazy"><figcaption>bb6ad26e33f9a727b43dd76657b57204_720</figcaption></figure></p>
+<p>遇到调用语句时，程序转而执行被调函数的语句，直至被调函数执行完毕。</p>
+<h4 id="4.4函数的递归调用">4.4函数的递归调用<a class="anchor" href="#4.4函数的递归调用" aria-label="本节链接">#</a></h4>
+<p>当一个函数在他的函数体内直接或者间接调用它自身时称为递归调用，这种函数叫做递归函数。<figure class="fig"><img src="../assets/img/cpp-notes-2/2.jpg" alt="a8144a72e37f653e2169f7e9db64f115" loading="lazy"><figcaption>a8144a72e37f653e2169f7e9db64f115</figcaption></figure></p>
+<p>例如：（求阶乘）</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int factorial(int n) {
+    if (n &lt;= 1) {
+        return 1;           // 递归基（出口）
+    } else {
+        return n * factorial(n - 1); // 递归调用，并利用返回值参与计算
+    }
+}</code></pre></div>
+<blockquote><p>递归函数的执行过程比较复杂，存在<strong>连续递归调用和回归</strong>的过程，每次递归就进入新的一层，直至递归终止。终止后就开始回归，一直回归到第一次调用。</p></blockquote>
+<h4 id="4.5内联函数不推荐">4.5内联函数（不推荐）<a class="anchor" href="#4.5内联函数不推荐" aria-label="本节链接">#</a></h4>
+<p>定义一个内联函数，只需要在定义函数时，在函数的类型前加一个关键字<code>inline</code>就可以，例如</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int inline max(int a,int b){
+......
+}</code></pre></div>
+<blockquote><p>1，除了函数体带有循环，switch语句和复杂if嵌套语句外，所有的函数都可以定义为内联函数<mark>（内联函数里<strong>不能有静态变量</strong>，也<strong>不能是递归函数</strong>）</mark></p><p>2，内联函数也遵循定义在前，调用在后的原则，形参和实参必须是一一对应。</p><p>3，内联函数是用空间换取时间的方法，内联函数会将函数代码直接插入调用处。</p></blockquote>
+<h4 id="4.6函数重载">4.6函数重载<a class="anchor" href="#4.6函数重载" aria-label="本节链接">#</a></h4>
+<p>函数重载是指：完成不同功能的函数可以有相同的函数名。c++编译器是根据函数的实参来确定应该调用哪一个函数的。</p>
+<blockquote><p>1，定义的重载函数必须要有不同的<strong>参数个数</strong>，或者不同的<strong>参数类型</strong>。</p><p>2，仅仅返回值不同时，不能定义为重载函数。仅有函数的定义类型不同时不能定义为重载函数。</p></blockquote>
+<h4 id="4.7带有默认参数的函数">4.7带有默认参数的函数<a class="anchor" href="#4.7带有默认参数的函数" aria-label="本节链接">#</a></h4>
+<p>c++允许在函数声明或者函数定义时为参数预赋一个或者多个初始值，这样的函数称为带有默认参数的函数。<mark>这样的函数在调用时，对于默认参数可以给出实参值，也可以不给出实参值。如果给出实参值，就将实参传给形参；如果不给实参值，就用默认值。</mark></p>
+<p><strong>注意：</strong></p>
+<blockquote><p>1，默认参数个数不限，但是<strong>所有的默认参数必须放到参数表的最右边。</strong>即先定义所有非默认参数（缺省参数），在定义默认参数。</p><p>2，如果既有函数原型声明又有函数定义，则默认参数必须在函数原型声明中给出，不能在函数定义中给出。</p></blockquote>
+<h4 id="4.8局部变量和全局变量">4.8局部变量和全局变量<a class="anchor" href="#4.8局部变量和全局变量" aria-label="本节链接">#</a></h4>
+<p>程序中定义的变量由于定义的位置不同，在程序中的作用范围是不同的。根据作用范围的大小，我们可以把变量分成局部变量和全局变量两类。</p>
+<h5 id="1.局部变量">1.局部变量<a class="anchor" href="#1.局部变量" aria-label="本节链接">#</a></h5>
+<blockquote><p>在函数中定义的变量称为局部变量。</p><p>局部变量仅在定义的函数中有效。</p><p>形参也是局部变量。</p><p>在复合语句中也可以定义局部变量，此时作用域为<strong>定义点至本复合语句结束</strong>。</p></blockquote>
+<p><figure class="fig"><img src="../assets/img/cpp-notes-2/3.png" alt="image-20261114182300750" loading="lazy"><figcaption>image-20261114182300750</figcaption></figure></p>
+<h5 id="2.全局变量">2.全局变量<a class="anchor" href="#2.全局变量" aria-label="本节链接">#</a></h5>
+<blockquote><p>在函数外面定义的变量称为全局变量</p><p>全局变量的作用域为从定义点至程序结束</p><p>作用域内的任何函数均能使用或修改全局变量的值，且全程序通用</p><p>全局变量在未赋初值时，自动赋值为0。</p></blockquote>
+<p><strong>变量使用规则</strong></p>
+<blockquote><p>变量应<strong>声明在先，引用在后</strong>。</p><p>在同一作用域中，不能声明同名的变量，不同作用域可以。</p><p>在没有相互包含关系中作用域中声明的同名标识符互不影响</p><p>对于嵌套的作用域，如果内层作用域内声明了与外层作用域中同名的标识符，则外层作用域的标识符暂时不可使用，称为<strong>内层屏蔽</strong>。如果想要访问同名的全局变量，要用<code>::</code>前缀。</p></blockquote>
+<h4 id="4.9变量的存储类别">4.9变量的存储类别<a class="anchor" href="#4.9变量的存储类别" aria-label="本节链接">#</a></h4>
+<h5 id="1.变量的生存期和存储类别">1.变量的生存期和存储类别<a class="anchor" href="#1.变量的生存期和存储类别" aria-label="本节链接">#</a></h5>
+<p>变量的生存期指的是变量占用内存单元的时间，数据存放在静态存储区和动态存储区中。</p>
+<blockquote><p><strong>静态存储区：</strong>静态存储区用来存放全区变量和局部静态变量。在程序开始执行时分配存储单元，在程序执行过程中变量一直占据固定的存储单元，程序执行完毕后才释放该存储单元。</p><p><strong>动态存储区：</strong>动态存储区用来存放<code>auto</code>类型的局部变量，函数的形参，以及函数调用时的保护的现场和返回的地址等数据。对以上这些数据，在函数调用开始时分配动态存储空间，函数结束时释放这些空间。每次调用的内存单元是随机的</p></blockquote>
+<p>在c++中，变量的存储类别主要有四种：<strong>自动类型(<code>auto</code>），静态类型（static），寄存器类型（register），外部类型（extern）</strong></p>
+<hr>
+<p><strong>变量的生存期分类</strong></p>
+<blockquote><p><strong>动态变量</strong></p><blockquote><p><strong>自动变量(auto)</strong> <strong>：系统默认存储类型</strong>。定义时加关键字<code>auto</code>或不加</p><p><strong>寄存器变量(register)：</strong>存放在CPU寄存器中的变量，一般为使用频繁的变量，如循环控制变量（寄存器无法操作时系统将其转换成自动变量）</p></blockquote><p><strong>静态变量</strong></p><blockquote><p><strong>静态局部变量</strong></p><p><strong>所有的全局变量</strong></p></blockquote></blockquote>
+<h5 id="2.auto型变量">2.auto型变量<a class="anchor" href="#2.auto型变量" aria-label="本节链接">#</a></h5>
+<p>在定义局部变量时，用关键字<code>auto</code>修饰的变量称为自动类型变量。自动类型变量是动态变量，对于这种变量，<mark><strong>在函数执行期间，当执行到变量作用域开始处时，系统动态地为变量分配存储空间；当执行到变量的作用域结束处时，系统收回这种变量所占用的存储空间。</strong></mark></p>
+<blockquote><p> C++编译器默认局部变量为自动类型变量，所以在实际应用中，当定义局部变量时，一般不使用关键字 auto 来修饰变量。</p></blockquote>
+<h5 id="3.static局部变量">3.static局部变量<a class="anchor" href="#3.static局部变量" aria-label="本节链接">#</a></h5>
+<p>对于静态局部变量，系统在程序开始执行时为这种变量分配存储空间，当调用函数结束返回后，系统并不收回这些变量所占用的存储空间，当再次调用函数时，变量仍使用原来分配的存储空间，因此这种变量仍<strong>保留上一次函数调用结束时的值</strong>。</p>
+<p>关于静态局部变量要注意的是：</p>
+<blockquote><p>1.静态局部变量是在编译时赋初值的，即只赋初值一次，在程序运行时它已有初值。。而自动变量初值是在函数调用时进行的，且每调用一次函数就重新初始化一次。</p><p>2.定义静态局部变量时，若没有明确地赋初值，则编译时系统自动赋以初值 <code>0</code>(数值变量)或空字符<code>\0</code>(字符变量)。</p><p>3.静态局部变量在函数调用结束后虽然仍存在，但由于变量的作用域所限，其他函数是不能引用它的。</p></blockquote>
+<h5 id="4.register型变量">4.register型变量<a class="anchor" href="#4.register型变量" aria-label="本节链接">#</a></h5>
+<p>为了提高效率，C++语言允许将局部变量的值存放在 CPU 的寄存器中，这种变量称为寄存器类型变量。用关键字 register 作声明。寄存器类型变量采用<strong>动态存储方式</strong>。修饰词 register 指示编译器不要为这类变量分配内存空间，尽可能直接<strong>分配使用 CPU 中的寄存器</strong>，以便提高对这类变量的存取速度。使用寄存器类型变量时，应注意以下三点：</p>
+<blockquote><p>（1）只有局部自动变量和形式参数可以作为寄存器变量。 （2）一个计算机系统中的寄存器数目有限，不能定义任意多个寄存器变量。 （3）静态局部变量不能定义为寄存器变量。</p></blockquote>
+<h5 id="5.extern型变量">5.extern型变量<a class="anchor" href="#5.extern型变量" aria-label="本节链接">#</a></h5>
+<p>在说明变量时，用关键字 extern 修饰的变量称为外部类型变量。外部类型变量一定是全局变量。用 extern 修饰全局变量时，其作用是扩展全局变量的作用域，此时有以下两种情况。</p>
+<p><font color="red"><strong>1. 在同一个源程序文件中修饰全局变量</strong></font></p>
+<p>如果全局变量不在文件的开头定义，其有效的作用范围只限于从定义处到文件结束。如果在定义点之前的函数想引用该全局变量，则应该在引用之前用关键字 extern 对该变量作“外部变量声明”，表示该变量是一个已经定义的全局变量，可以合法地使用。</p>
+<p><font color="red"><strong>2.在多个源文件组成的程序中修饰全局变量</strong></font></p>
+<p>一个 C++程序可以由一个或多个源程序文件组成，一个程序中若在多个源文件使用 extern 说明被引用的全局变量，即将全局变量的作用域扩展到多个源文件。</p>
+<h5 id="6.用static声明全局变量">6.用static声明全局变量<a class="anchor" href="#6.用static声明全局变量" aria-label="本节链接">#</a></h5>
+<p>在定义全局变量时加上修饰词<code>static</code>，则表示所定义的变量仅只限于这个源程序文件内使用，不能被其他文件引用。</p>
+<h4 id="4.10内部函数和外部函数">4.10内部函数和外部函数<a class="anchor" href="#4.10内部函数和外部函数" aria-label="本节链接">#</a></h4>
+<p>在一个源程序文件中定义的函数，如果限定它只能在本源程序文件内使用，叫做内部函数。定义内部函数只需在函数定义时加上static即可。</p>
+<p>在一个源程序文件中定义的函数，不仅能在源程序中使用，还能在其他源程序中使用，叫做外部函数。定义外部函数要在函数定义时前面加上exterm（也可以不加，默认外部）。<strong>注意：</strong></p>
+<blockquote><p>对于多个源文件组成的函数，如果要在一个文件中调用另一个文件中定义的外部函数，<strong>必须在调用文件中先对被调用的函数做原型声明。</strong></p></blockquote>
+<hr>
+<h3 id="五，编译预处理">五，编译预处理<a class="anchor" href="#五，编译预处理" aria-label="本节链接">#</a></h3>
+<blockquote><p>在编译预处理的过程中，不执行程序</p></blockquote>
+<p>编译预处理是在编译源程序之前，由预处理器对源程序进行一些加工处理工作。源程序的编译预处理指令一律用<code>#</code>开头，回车结束<mark>（注意没有分号）</mark>，通常放在源程序文件的开始部分。</p>
+<h4 id="5.1宏定义">5.1宏定义<a class="anchor" href="#5.1宏定义" aria-label="本节链接">#</a></h4>
+<h5 id="1.不带参数的宏定义">1.不带参数的宏定义<a class="anchor" href="#1.不带参数的宏定义" aria-label="本节链接">#</a></h5>
+<p>宏定义是用一个指定的标识符来代表指定的内容（这个指定内容被看作字符串），这个标识符叫做宏名。格式为</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code># define 宏名 字符串</code></pre></div>
+<blockquote><p>为了和变量名区分，宏名一般用大写</p></blockquote>
+<p>宏命令后，凡是出现宏名的地方都会用对应的字符串替换，替换的过程叫做<strong>宏展开</strong>。</p>
+<p>要注意的是</p>
+<blockquote><p>1.宏定义的作用域是定义点到文件的结束。并且在同一作用域内宏不能同名。</p><p>2.可以用<code>#undef 宏名</code>来终止宏定义的执行</p><p>3.宏展开只是一个简单的<strong>机械替换</strong>，不做语法的检查。</p><p>4.对于程序中用双引号括起来的字符串内容，即使和宏名相同，也不进行替换。</p><p>5，可以利用已经有的宏来定义新的宏。</p></blockquote>
+<h5 id="2.带参的宏">2.带参的宏<a class="anchor" href="#2.带参的宏" aria-label="本节链接">#</a></h5>
+<p>宏名可以带参数定义，并且支持参数替换，其格式是</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>#define 宏名（形参表） 宏替换体</code></pre></div>
+<p><mark><strong>注意：</strong>宏替换体里面可以有分号，宏名和形参表之间不能有空格。</mark>实参可以是常量也可以是变量和表达式。</p>
+<h4 id="5.2文件包含">5.2文件包含<a class="anchor" href="#5.2文件包含" aria-label="本节链接">#</a></h4>
+<p>文件包含用<code>#include</code>指令，预处理后将将指令中指明的源程序文件嵌入到当前源文件的指令位置处，格式是</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>#include &lt;文件名&gt;    //方法1
+或者
+#include &quot;文件名&quot;    //方法2</code></pre></div>
+<p>这两种方法的区别是：方法一直接去系统文件夹找，方法二是现在当前文件夹里找，再去系统指定文件夹里找。</p>
+<p><strong>说明：</strong></p>
+<blockquote><p>被包含文件通常是头文件，并且一般以<code>.h</code>为文件扩展名。普通的文件也可以被包含。</p></blockquote>
+<p><mark><strong>注意：</strong></mark></p>
+<blockquote><p>1.一个#include只能指定包含一个文件</p><p>2.被包含文件与所在文件在预处理后已经变成了一个文件，文件中如果有全局变量可以直接使用。</p><p>3.文件包含可以嵌套，但是一定要注意文件次序。</p></blockquote>
+<h4 id="5.3条件编译">5.3条件编译<a class="anchor" href="#5.3条件编译" aria-label="本节链接">#</a></h4>
+<p>条件编译是指根据一定的条件编译源文件的不同部分，得到不同的代码。条件编译结构由<code>#if</code>开始，到<code>#endif</code>结束，中间可以加入<code>#elif</code>和<code>else</code></p>
+<p>条件编译的条件出现在<strong>#if</strong>后面，不用加括号，但是必须使用常量表达式，以非零为真。常用两种格式是</p>
+<p><figure class="fig"><img src="../assets/img/cpp-notes-2/4.png" alt="image-20261125151039925" loading="lazy"><figcaption>image-20261125151039925</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/cpp-notes-2/5.png" alt="image-20261125151100257" loading="lazy"><figcaption>image-20261125151100257</figcaption></figure></p>
+<p>这个常量表达式可以是表达式也可以是宏名。</p>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#三，基本流程输入">三，基本流程输入</a></li><li class="lvl-3"><a href="#四，函数">四，函数</a></li><li class="lvl-3"><a href="#五，编译预处理">五，编译预处理</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

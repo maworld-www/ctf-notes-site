@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>哈希与摘要 · 逆向笔记站</title>
+<meta name="description" content="定长摘要、机密性与表示形式、「不可逆」的两层意思。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/crypto.html">密码学</a><span>/</span><span class="cur">哈希与摘要</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>哈希与摘要</h1>
+    <p class="lede">定长摘要、机密性与表示形式、「不可逆」的两层意思。</p>
+    
+<div class="meta-row">
+  <span class="chip">密码学</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=%E5%93%88%E5%B8%8C">#哈希</a></li><li><a href="../search.html?tag=%E6%91%98%E8%A6%81">#摘要</a></li><li><a href="../search.html?tag=SHA-256">#SHA-256</a></li><li><a href="../search.html?tag=%E7%A2%B0%E6%92%9E">#碰撞</a></li><li><a href="../search.html?tag=%E5%8E%9F%E5%83%8F">#原像</a></li></ul>
+    <p class="muted small">来源：桌面《spark知识总结.md》相关章节整理</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>来源：Spark 2026《不可逆算法》题解中的哈希解释。保留原文的「定长输出」与「鸽巢原理」，补上如何理解碰撞和原像。</p>
+<h3 id="哈希函数做什么">哈希函数做什么<a class="anchor" href="#哈希函数做什么" aria-label="本节链接">#</a></h3>
+<blockquote><p><strong>哈希函数</strong> = 把<strong>任意长度</strong>的一串数据，变成<strong>固定长度</strong>的一串数据的<strong>函数</strong>（也就是说，输入长度不影响输出的固定长度）</p></blockquote>
+<p><strong>这个可以用来干什么？</strong> 比如你手里有一个下载好的文件，想知道它和发布者提供的是不是同一份。先算文件的 SHA-256，再和发布者给出的摘要对照。只要摘要不同，两个文件的字节就一定不同。</p>
+<div class="table-wrap"><table><thead><tr><th>性质</th><th>人话解释</th></tr></thead><tbody><tr><td><strong>定长</strong></td><td>输入 1 个字还是 100 万字，输出<strong>永远一样多</strong>。SHA-256 永远输出 <strong>32 字节</strong></td></tr><tr><td><strong>确定性</strong></td><td>同样的输入，今天算和明天算，<strong>结果一模一样</strong></td></tr><tr><td><strong>雪崩效应</strong></td><td>输入只改<strong>一个比特</strong>，输出通常会有<strong>大约一半的比特</strong>发生变化</td></tr></tbody></table></div>
+<aside class="callout c-example"><p class="callout-title">32 字节与 64 字符为什么都对</p><div class="callout-body"><p>一个字节例如 0xAF，显示为两个字符 A 和 F。32 个字节采用同样的写法就得到 64 个字符。字节数说的是原始摘要，字符数说的是它的文本表示。</p></div></aside>
+<aside class="callout c-warning"><p class="callout-title">摘要一致要看比较对象从哪里来</p><div class="callout-body"><p>检查下载文件时，可以把本地计算的摘要与可信来源给出的摘要比较。如果文件和摘要都来自同一个不可信来源，摘要一致也无法验证发布者身份。</p></div></aside>
+<h3 id="「不可逆」的两层意思">「不可逆」的两层意思<a class="anchor" href="#「不可逆」的两层意思" aria-label="本节链接">#</a></h3>
+<p>原文用抽屉讲鸽巢原理。10 只鸽子放进 9 个抽屉，至少有一个抽屉有两只鸽子。把输入看成鸽子、摘要看成抽屉，只要可能的输入比输出多，就必然存在不同输入得到同一个摘要，这叫<strong>碰撞</strong>。所以一般无法仅凭摘要确定唯一原文。</p>
+<p>另一方面，碰撞必然存在，也不代表能轻松找到一对输入。给定某个摘要，想找任意一个能产生它的输入，这是<strong>寻找原像</strong>。如果候选空间很小，例如只可能是三个已知词之一，可以分别计算摘要再比较。这个过程利用的是候选范围小，和直接从摘要恢复原文是两回事。</p>
+<h3 id="看源码时如何判断">看源码时如何判断<a class="anchor" href="#看源码时如何判断" aria-label="本节链接">#</a></h3>
+<p>原文把加法、移位和异或视为线索。这些操作也出现在其他算法中。更可靠的办法是结合数据如何分块、初始状态、每轮如何更新状态以及输出长度，再和算法定义对照。</p>
+<h3 id="自查">自查<a class="anchor" href="#自查" aria-label="本节链接">#</a></h3>
+<ol><li>SHA-256 输出 64 个十六进制字符，等于多少字节？<strong>32 字节。</strong></li><li>不同输入算出相同摘要叫什么？<strong>碰撞。</strong> 给定摘要去找对应输入则是寻找原像。</li></ol>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#哈希函数做什么">哈希函数做什么</a></li><li class="lvl-3"><a href="#「不可逆」的两层意思">「不可逆」的两层意思</a></li><li class="lvl-3"><a href="#看源码时如何判断">看源码时如何判断</a></li><li class="lvl-3"><a href="#自查">自查</a></li></ul></nav>
+  </div>
+</article>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

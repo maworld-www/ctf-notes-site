@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assembly 逆向题解 · 逆向笔记站</title>
+<meta name="description" content="照着汇编逐段还原复制循环、条件判断与异或解密。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html">按内容预览</a>
+      <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../events/index.html">按赛事浏览</a><span>/</span><a href="../events/moectf-2026.html">moectf 2026</a><span>/</span><span class="cur">Assembly 逆向题解</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>Assembly 逆向题解</h1>
+    <p class="lede">照着汇编逐段还原复制循环、条件判断与异或解密。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  <span class="chip chip-alt">赛事 · moectf 2026</span>
+  <span class="chip chip-ghost">难度 · 中等</span>
+  <span class="chip chip-ghost">已解出</span>
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=%E6%B1%87%E7%BC%96">#汇编</a></li><li><a href="../search.html?tag=%E5%A4%8D%E5%88%B6%E5%BE%AA%E7%8E%AF">#复制循环</a></li><li><a href="../search.html?tag=%E5%BC%82%E6%88%96">#异或</a></li><li><a href="../search.html?tag=%E6%9D%A1%E4%BB%B6%E8%B7%B3%E8%BD%AC">#条件跳转</a></li></ul>
+    <p class="muted small">来源：moectf 2026 题解</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<h3 id="源代码">源代码<a class="anchor" href="#源代码" aria-label="本节链接">#</a></h3>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>; x86-64, Intel syntax
+; rdi points to output buffer
+
+start:
+    lea     rdi, [buf]
+
+    lea     rsi, [byte_404000]
+    mov     ecx, 25
+
+loc_401000:
+    mov     al, byte ptr [rsi]
+    mov     byte ptr [rdi], al
+    inc     rsi
+    inc     rdi
+    loop    loc_401000
+
+    mov     eax, 0x2a
+    add     eax, 0x16
+    cmp     eax, 0x40
+    jne     loc_401080
+
+    mov     ebx, 0x10
+    shl     ebx, 2
+    cmp     eax, ebx
+    jne     loc_401080
+
+    mov     ecx, 0x39
+    sub     ecx, 0x20
+    cmp     ecx, 0x18
+    jg      loc_401050
+
+    jmp     loc_401080
+
+loc_401050:
+    lea     rsi, [byte_404020]
+    mov     ecx, 15
+
+loc_401060:
+    mov     al, byte ptr [rsi]
+    xor     al, 0x42
+    mov     byte ptr [rdi], al
+    inc     rsi
+    inc     rdi
+    loop    loc_401060
+
+    jmp     loc_4010b0
+
+loc_401080:
+    lea     rsi, [byte_404030]
+    mov     ecx, 9
+
+loc_401090:
+    mov     al, byte ptr [rsi]
+    mov     byte ptr [rdi], al
+    inc     rsi
+    inc     rdi
+    loop    loc_401090
+
+loc_4010b0:
+    mov     byte ptr [rdi], 0
+    ret
+
+
+byte_404000:
+    db 0x6d, 0x6f, 0x65, 0x63, 0x74, 0x66, 0x7b
+    db 0x41, 0x73, 0x73, 0x65, 0x6d, 0x62, 0x31, 0x79
+    db 0x5f, 0x4c, 0x34, 0x6e, 0x67, 0x75, 0x61, 0x67, 0x65, 0x5f
+
+byte_404020:
+    db 0x73, 0x11, 0x1d, 0x21, 0x2d
+    db 0x72, 0x2d, 0x72, 0x0d, 0x2d
+    db 0x2d, 0x2e, 0x63, 0x63, 0x3f
+
+byte_404030:
+    db 0x63, 0x6f, 0x72, 0x72, 0x65, 0x63, 0x74, 0x21, 0x7d
+
+buf:
+    db 64 dup(0)</code></pre></div>
+<h3 id="前言">前言<a class="anchor" href="#前言" aria-label="本节链接">#</a></h3>
+<p>首先这是64 位 x86 汇编，使用 Intel 语法</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">x86-64</span></div><pre class="code"><code>; x86-64, Intel syntax
+; rdi points to output buffer</code></pre></div>
+<blockquote><p>其中rdi指向<strong>输出缓冲区</strong>，一段内存区域，程序把结果写进去（是<strong>目标变址</strong>：字符串/数据拷贝时的目标地址指针）</p></blockquote>
+<p>汇编语法为 <code>Intel syntax</code>，即“目标操作数在前，源操作数在后”</p>
+<h3 id="1，入口">1，入口<a class="anchor" href="#1，入口" aria-label="本节链接">#</a></h3>
+<p><a name="my-anchor">rdi锚点</a></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>start:
+    lea     rdi, [buf]</code></pre></div>
+<p>把全局变量 <code>buf</code> 的地址放到 <code>rdi</code> 里，之后往 <code>buf</code> 写数据。</p>
+<blockquote><ul><li><code>start:</code>：标签，表示代码入口位置。</li><li><strong><code>lea</code>：Load Effective Address，加载有效地址。</strong></li><li><code>[buf]</code>：内存寻址表达式，表示 <code>buf</code> 的地址。</li><li><code>buf</code>：数据段中的缓冲区。</li></ul></blockquote>
+<p><font color="red"><strong>buf是哪里来的呢？</strong></font></p>
+<p>在代码的最后有</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>buf:
+    db 64 dup(0)</code></pre></div>
+<p>意思是：从 <code>buf</code> 这个地址开始，分配 64 个字节，并且每个字节的初值都是 0。可以把它想成：</p>
+<blockquote><p>准备一个 64 格的小盒子，盒子名字叫 <code>buf</code>，每格先放 0。以后程序要写字符串，就从 <code>buf</code> 第一格开始往后写。</p></blockquote>
+<p>在汇编源文件里，<code>buf:</code> 定义了一个标签，也就是一个符号名，表示当前地址。 <code>db</code> 是 NASM 的伪指令，意思是“按字节定义数据”。 <code>64 dup(0)</code> 表示把字节 <code>0</code> 重复 64 次。</p>
+<p>整体效果是：</p>
+<blockquote><p>在数据段中定义一个名为 <code>buf</code> 的字节数组，长度 64，初值全为 0。</p></blockquote>
+<p>汇编器会为它分配空间并记录符号，链接器会决定它最终的虚拟地址。程序运行时，<code>lea rdi, [buf]</code> 就是取出 <code>buf</code> 的首地址，把它当作输出缓冲区来用。</p>
+<p>严格说，如果代码里没有写 <code>global buf</code> 或 <code>.globl buf</code>，那 <code>buf</code> 只是本文件内的符号，不一定是链接层面上的全局符号。但它位于数据段，程序运行期间一直存在，所以可以通俗理解为“<strong>全局缓冲区</strong>”。</p>
+<p><a name="rsi">rsi锚点</a></p>
+<hr>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>    lea     rsi, [byte_404000]
+    mov     ecx, 25</code></pre></div>
+<p><code>rsi</code> 作为源指针，指向 <code>byte_404000</code>。<code>ecx</code> 被赋值为 <code>25</code>，后面 <code>loop</code> 指令会用它作为计数器。写 <code>ecx</code> 会清零 <code>rcx</code> 高 32 位，所以 64 位下 <code>rcx</code> 也等于 25。</p>
+<blockquote><ul><li><code>rsi</code>：64 位寄存器，常作为源索引/源指针。</li><li><code>ecx</code>：<code>rcx</code> 的低 32 位计数器。</li><li><code>loop</code> 指令在 64 位模式下实际使用 <code>rcx/ecx</code> 作为递减计数器。</li><li><code>byte_404000</code>：IDA 风格命名，表示地址 <code>0x404000</code> 处的字节数据。</li></ul></blockquote>
+<p><strong><font color="red">同样，地址 <code>0x404000</code> 处的字节数据是哪里来的？</font></strong></p>
+<p>在后续的代码里有</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>byte_404000:
+    db 0x6d, 0x6f, 0x65, 0x63, 0x74, 0x66, 0x7b
+    db 0x41, 0x73, 0x73, 0x65, 0x6d, 0x62, 0x31, 0x79
+    db 0x5f, 0x4c, 0x34, 0x6e, 0x67, 0x75, 0x61, 0x67, 0x65, 0x5f</code></pre></div>
+<p>这就是数据的来源</p>
+<p><code>byte_404000:</code> 是一个标签，表示“从地址 <code>0x404000</code> 开始放后面的数据”。 <code>db</code> 是 NASM 的伪指令，表示按字节定义数据。</p>
+<p><strong><font color="red">为什么反汇编里显示的是 <code>byte_404000</code> 这个名字？</font></strong></p>
+<p>因为反汇编器或 IDA 这类工具会读取符号表或调试信息。如果原始符号名是 <code>byte_404000</code>，它就显示这个名字；如果没有符号信息，工具也可能根据地址自动生成类似 <code>byte_404000</code> 的标签。它本质上还是地址 <code>0x404000</code>。</p>
+<hr>
+<h3 id="2.-第一次复制循环：复制前缀">2. 第一次复制循环：复制前缀<a class="anchor" href="#2.-第一次复制循环：复制前缀" aria-label="本节链接">#</a></h3>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>loc_401000:
+    mov     al, byte ptr [rsi]
+    mov     byte ptr [rdi], al
+    inc     rsi
+    inc     rdi
+    loop    loc_401000</code></pre></div>
+<p>这是一个逐字节内存复制循环。<code>mov al, byte ptr [rsi]</code> （<span class="pending" title="该锚点在本页不存在"><strong>rsi的值</strong><span class="pending-tag">锚点缺失</span></span>）把源地址处 1 字节读入 <code>al</code>；<code>mov byte ptr [rdi], al</code>（<span class="pending" title="该锚点在本页不存在"><strong>rdi的值</strong><span class="pending-tag">锚点缺失</span></span>） 把 <code>al</code> 写入目标地址；<code>inc</code> 递增源、目标指针；<code>loop</code> 递减 <code>ecx/rcx</code>，若不为零则跳回 <code>loc_401000</code>。</p>
+<blockquote><ul><li><code>al</code>：<code>rax</code> 的低 8 位，用于存放一个字节的累加器。</li><li><code>byte ptr</code>：告诉汇编器这里访问的是 1 字节内存。</li><li><code>[rsi]</code>：以 <code>rsi</code> 的值为地址访问内存。</li><li><code>inc</code>：自增 1。</li><li><code>loop</code>：先递减计数器，再判断是否继续跳转。</li><li>逐字节复制：按字节搬运数据，类似 <code>memcpy</code>。</li></ul></blockquote>
+<p>第二行和第三行指令的作用就是把<code>rsi</code>为地址的内存按字节写入<code>rdi</code>为地址的内存</p>
+<p>第四行与第五行是将内存分别指向rsi和rdi的下一个字节。</p>
+<p>完成循环后，前25个字节的内容是</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>moectf{Assemb1y_L4nguage_</code></pre></div>
+<blockquote><p>原内容是由ASCII编码的16进制内容</p><p>例如0x6d，0x表示后面数字是16进制，6d转化成10进制就是109，对应ASCII编码为字符‘m’</p></blockquote>
+<p><strong><font color="red">为什么是ASCII编码？</font></strong>      <mark>不确定</mark></p>
+<p>  1.这些字节都在可打印 ASCII 范围内（ASCII 可打印字符的范围是 <strong><code>0x20</code> 到 <code>0x7E</code></strong>)</p>
+<p>  2.它们拼出来正好是有意义的字符串</p>
+<p>  3.x86-64 Linux 平台的默认文本编码就是 ASCII 兼容的。</p>
+<p>  4.在 x86-64 Linux 环境里，汇编程序、C 字符串、终端输出通常默认使用 ASCII 或 UTF-8。UTF-8 完全兼容 ASCII，所以 <code>0x6d</code> 在 UTF-8 里也还是 <code>'m'</code>。因此即使不是纯 ASCII，也至少是 ASCII 兼容编码。</p>
+<p><font color="red"><strong>怎么确定是Linux环境</strong>？</font></p>
+<ol><li><code>rdi</code>、<code>rsi</code> 用作函数参数，符合 System V AMD64 ABI；</li><li>地址 <code>0x401000</code>、<code>0x404000</code> 像 Linux ELF 非 PIE 可执行文件；</li><li>没有 Windows API 和 Windows x64 调用约定的痕迹；</li><li>CTF 逆向题通常运行在 Linux 下。</li></ol>
+<h3 id="3.-条件判断部分">3. 条件判断部分<a class="anchor" href="#3.-条件判断部分" aria-label="本节链接">#</a></h3>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>    mov     eax, 0x2a
+    add     eax, 0x16
+    cmp     eax, 0x40
+    jne     loc_401080</code></pre></div>
+<p><code>eax = 0x2a + 0x16 = 0x40</code>。<code>cmp eax, 0x40</code> 实际做减法并设置<strong>标志位</strong>；相等时 <code>ZF=1</code>。<code>jne</code> 在 <code>ZF=0</code> 时跳转，因此这里不跳。</p>
+<blockquote><ul><li><code>eax</code>：<code>rax</code> 的低 32 位累加器。</li><li><code>add</code>：加法。</li><li><code>cmp</code>：比较，本质是做减法但不保存结果，只影响<strong>标志寄存器</strong>。</li><li><code>ZF</code>：Zero Flag，零标志。结果为零时置 1。</li><li><code>jne</code>：Jump if Not Equal，不等则跳转。</li></ul></blockquote>
+<p><strong><font color="red">什么是标志位，原理是什么？</font></strong></p>
+<p><a name="标志位">标志位锚点</a></p>
+<ul><li><strong>ZF（零标志位）</strong>：结果为 0 时，ZF = 1。</li><li><strong>SF（符号标志位）</strong>：结果为负时，SF = 1；其他为0</li><li><strong>CF（进位标志位）</strong>：无符号减法，借位时，CF = 1；这里 64 - 64 没有借位，CF = 0。</li><li><strong>OF（溢出标志位）</strong>：有符号溢出时，OF = 1；没有溢出，OF = 0。</li></ul>
+<p><font color="red"><strong>什么是借位？</strong></font></p>
+<p>某一位不够减的时候，向更高的一位借一个单位过来，让自己够减。</p>
+<p><font color="red"><strong>什么是溢出？</strong></font></p>
+<p>算出来的结果，超出了当前位数能表示的范围，导致结果变得不对了。</p>
+<hr>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>    mov     ebx, 0x10
+    shl     ebx, 2
+    cmp     eax, ebx
+    jne     loc_401080</code></pre></div>
+<p><code>ebx = 0x10 &lt;&lt; 2 = 0x40</code>。<code>eax</code> 仍然是 <code>0x40</code>。<code>cmp eax, ebx</code> 相等，<code>ZF=1</code>，<code>jne</code> 不跳。用<strong>白话</strong>解释就是：<mark>把 <code>0x10</code> 放进 <code>ebx</code>，左移 2 位，相当于乘以 4，得到 <code>0x40</code>。再和 <code>eax</code> 比较。它们还是相等，所以不跳。</mark></p>
+<blockquote><ul><li><code>ebx</code>：<code>rbx</code> 的低 32 位<strong>基址寄存器</strong>。</li><li><code>shl</code>：Shift Logical Left，逻辑左移。</li><li>左移 2 位等价于乘以 <code>2^2 = 4</code>。</li><li><code>jne</code>：根据 <code>ZF</code> 判断是否跳转。</li></ul></blockquote>
+<p><font color="red"><strong>什么是逻辑左移（shl）？</strong></font></p>
+<p>逻辑左移的意思是：把二进制位整体往左移动，右边空出来的位补 0。</p>
+<p>从算术上看，左移 n 位相当于乘以 2 的 n次方。</p>
+<p><strong>同理</strong>逻辑右移就是相当于除法</p>
+<hr>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>    mov     ecx, 0x39
+    sub     ecx, 0x20
+    cmp     ecx, 0x18
+    jg      loc_401050
+
+    jmp     loc_401080</code></pre></div>
+<p><code>ecx = 0x39 - 0x20 = 0x19 = 25</code>。<code>cmp ecx, 0x18</code> 即比较 25 和 24。<code>jg</code> 是有符号大于跳转，条件为 <code>ZF=0</code> 且 <code>SF=OF</code>。这里 25 > 24 成立，因此跳到 <code>loc_401050</code>。若没有跳，则执行 <code>jmp loc_401080</code> 进入错误分支。</p>
+<p><span class="pending" title="该锚点在本页不存在"><strong>跳转到标志位锚点</strong><span class="pending-tag">锚点缺失</span></span></p>
+<blockquote><ul><li><code>sub</code>：减法。</li><li><code>jg</code>：Jump if Greater，有符号大于时跳转。</li><li><code>jmp</code>：无条件跳转。</li><li><code>SF</code>：Sign Flag，符号标志位。</li><li><code>OF</code>：Overflow Flag，溢出标志位。</li><li>假分支：程序故意设置的错误路径，可能输出假 flag。</li></ul></blockquote>
+<h3 id="4.-正确分支：异或解密">4. 正确分支：异或解密<a class="anchor" href="#4.-正确分支：异或解密" aria-label="本节链接">#</a></h3>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>loc_401050:
+    lea     rsi, [byte_404020]
+    mov     ecx, 15</code></pre></div>
+<p><code>rsi</code> 指向加密数据 <code>byte_404020</code>，<code>ecx = 15</code>，准备循环 15 次。</p>
+<p><code>byte_404020</code>的内容为</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>byte_404020:
+    db 0x73, 0x11, 0x1d, 0x21, 0x2d
+    db 0x72, 0x2d, 0x72, 0x0d, 0x2d
+    db 0x2d, 0x2e, 0x63, 0x63, 0x3f</code></pre></div>
+<hr>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>loc_401060:
+    mov     al, byte ptr [rsi]
+    xor     al, 0x42
+    mov     byte ptr [rdi], al
+    inc     rsi
+    inc     rdi
+    loop    loc_401060</code></pre></div>
+<p>每次从 <code>byte_404020</code> 读一个字节，把它和 <code>0x42</code> 做异或，得到明文字符，再写到 <code>buf</code>（<code>rdi</code>指向的内存地址） 后面。然后两个指针后移，循环 15 次。</p>
+<blockquote><ul><li><code>xor</code>：按位异或。相同为 0，不同为 1。</li><li>异或解密：如果 <code>密文 = 明文 ^ key</code>，那么 <code>明文 = 密文 ^ key</code>。</li><li>这里 key 是 <code>0x42</code>。</li><li><code>0x42</code> 是十六进制，等于十进制 66，ASCII 是 <code>'B'</code>。</li></ul></blockquote>
+<p><font color="red"><strong>什么是异或，怎么异或？（密码学）</strong></font></p>
+<p>“异或”是一种二进制逻辑运算，英文叫 <strong>XOR</strong>，全称 <strong>exclusive OR</strong>，意思是“排他或”。</p>
+<p><mark>异或的规则很简单</mark>：<strong>两个位不一样，结果就是 1；两个位一样，结果就是 0。</strong></p>
+<p>​                  <font color="blue" size=5><strong>它只看两个二进制位，不看别的。</strong></font></p>
+<p><strong>异或在代码中通常用符号 <code>^</code> 或 <code>⊕</code> 表示。</strong></p>
+<p><mark>重要性质：</mark></p>
+<p>   1.<strong>任何数和 0 异或，还是它自己</strong></p>
+<p>                   2. <strong>任何数和自己异或，结果是 0</strong>                    2. <strong>异或满足交换律</strong>                    2. <strong>异或满足结合律</strong>                    2. <strong>异或两次会还原</strong>（解密的原理）</p>
+<hr>
+<p>最终得到</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>1S_co0o0Oool!!}</code></pre></div>
+<p>结果为</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>moectf{Assemb1y_L4nguage_1S_co0o0Oool!!}</code></pre></div>
+<p>是flag！！！</p>
+<h3 id="5.-结尾：写字符串结束符并返回">5. 结尾：写字符串结束符并返回<a class="anchor" href="#5.-结尾：写字符串结束符并返回" aria-label="本节链接">#</a></h3>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>loc_4010b0:
+    mov     byte ptr [rdi], 0
+    ret</code></pre></div>
+<p>在 <code>buf</code> 当前末尾写一个 <code>0</code>，写入 NUL 终止符，表示 C 风格字符串结束。然后函数返回。</p>
+<blockquote><div class="table-wrap"><table><thead><tr><th>NUL</th><th>ASCII 0，即 <code>\0</code>，C 字符串结束标志</th></tr></thead><tbody><tr><td><code>ret</code></td><td>从子程序返回</td></tr><tr><td>C 风格字符串</td><td>以 <code>\0</code> 结尾的字符数组</td></tr></tbody></table></div></blockquote>
+<h3 id="6.最终-buf-内容变化过程">6.最终 <code>buf</code> 内容变化过程<a class="anchor" href="#6.最终-buf-内容变化过程" aria-label="本节链接">#</a></h3>
+<p>初始：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>buf = [0, 0, 0, ...]</code></pre></div>
+<p>复制 25 字节后：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>buf = &quot;moectf{Assemb1y_L4nguage_&quot;</code></pre></div>
+<p>异或解密并追加 15 字节后：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>buf = &quot;moectf{Assemb1y_L4nguage_1S_co0o0Oool!!}&quot;</code></pre></div>
+<p>写 NUL 后：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>buf = &quot;moectf{Assemb1y_L4nguage_1S_co0o0Oool!!}\0&quot;</code></pre></div>
+<p>最终 flag：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>moectf{Assemb1y_L4nguage_1S_co0o0Oool!!}</code></pre></div>
+<hr>
+<h2 id="考点">考点<a class="anchor" href="#考点" aria-label="本节链接">#</a></h2>
+<h3 id="1.-x86-64-汇编基础">1. x86-64 汇编基础<a class="anchor" href="#1.-x86-64-汇编基础" aria-label="本节链接">#</a></h3>
+<ul><li>寄存器：</li></ul>
+<p>  - <code>rax/eax/al</code>   - <code>rbx/ebx</code>   - <code>rcx/ecx</code>   - <code>rsi</code>   - <code>rdi</code></p>
+<ul><li>指令：</li></ul>
+<p>  - <code>mov</code>   - <code>lea</code>   - <code>add</code>   - <code>sub</code>   - <code>cmp</code>   - <code>inc</code>   - <code>loop</code>   - <code>jmp</code>   - <code>jne</code>   - <code>jg</code>   - <code>shl</code>   - <code>xor</code></p>
+<ul><li>Intel 语法：</li></ul>
+<p>  - 目标在前，源在后。   - <code>mov dest, src</code> 表示 <code>dest = src</code>。</p>
+<h3 id="2.-循环与内存复制">2. 循环与内存复制<a class="anchor" href="#2.-循环与内存复制" aria-label="本节链接">#</a></h3>
+<ul><li>使用 <code>rsi</code> 作为源指针。</li><li>使用 <code>rdi</code> 作为目标指针。</li><li>使用 <code>ecx/rcx</code> 作为循环计数器。</li><li>使用 <code>loop</code> 实现计数循环。</li><li>类似 C 语言的 <code>memcpy</code>。</li></ul>
+<h3 id="3.-条件跳转与标志位">3. 条件跳转与标志位<a class="anchor" href="#3.-条件跳转与标志位" aria-label="本节链接">#</a></h3>
+<ul><li><code>cmp</code> 影响标志位：</li></ul>
+<p>  - <code>ZF</code>：零标志。   - <code>SF</code>：符号标志。   - <code>OF</code>：溢出标志。</p>
+<ul><li><code>jne</code>：不等跳转。</li><li><code>jg</code>：有符号大于跳转。</li><li>条件判断实际是干扰项，最终会走正确分支。</li></ul>
+<h3 id="4.-异或加密解密">4. 异或加密/解密<a class="anchor" href="#4.-异或加密解密" aria-label="本节链接">#</a></h3>
+<ul><li><code>xor al, 0x42</code> 是典型简单加密。</li><li>异或性质：</li></ul>
+<p>  - <code>A ^ B ^ B = A</code></p>
+<ul><li>密文和密钥异或一次即可还原明文。</li><li>密钥是 <code>0x42</code>。</li><li>需要识别密文数据并写脚本解密。</li></ul>
+<h3 id="5.-数据段字节转字符串">5. 数据段字节转字符串<a class="anchor" href="#5.-数据段字节转字符串" aria-label="本节链接">#</a></h3>
+<ul><li><code>db</code> 定义字节数据。</li><li>需要把十六进制转 ASCII。</li><li>识别 flag 格式 <code>moectf{...}</code>。</li><li>注意数字 <code>1</code> 和字母 <code>l</code>、数字 <code>4</code> 和字母 <code>A</code> 的区别。</li></ul>
+<h3 id="6.-控制流混淆与假分支">6. 控制流混淆与假分支<a class="anchor" href="#6.-控制流混淆与假分支" aria-label="本节链接">#</a></h3>
+<ul><li><code>loc_401080</code> 是错误分支。</li></ul>
+<ul><li>错误分支会输出 <code>correct!}</code>。</li></ul>
+<ul><li>如果不仔细看条件，可能误以为答案是：</li></ul>
+<p>  text</p>
+<p>  ``<code>   moectf{Assemb1y_L4nguage_correct!}   </code>``</p>
+<ul><li><strong>这是 CTF 逆向中常见的“假 flag”陷阱。</strong></li></ul>
+<h3 id="7.-字符串终止">7. 字符串终止<a class="anchor" href="#7.-字符串终止" aria-label="本节链接">#</a></h3>
+<ul><li><code>mov byte ptr [rdi], 0</code> 写入 <code>\0</code>。</li><li>最终结果是 C 风格字符串。</li><li>如果没有这个 <code>0</code>，后续打印可能会越界。</li></ul>
+<h3 id="8.-静态分析与动态调试">8. 静态分析与动态调试<a class="anchor" href="#8.-静态分析与动态调试" aria-label="本节链接">#</a></h3>
+<ul><li>静态分析：直接读汇编，追踪寄存器和内存。</li><li>动态调试：单步执行，观察 <code>rdi</code>、<code>rsi</code>、<code>rcx</code>、<code>buf</code>。</li><li>写脚本模拟：提取数据段，异或解密，拼接字符串。</li><li>最终提取 flag。</li></ul>
+<h3 id="关联知识">关联知识<a class="anchor" href="#关联知识" aria-label="本节链接">#</a></h3>
+<ul><li><a class="xlink" href="../notes/asm-basics.html">汇编语言</a></li><li><a class="xlink" href="../notes/endianness-bitmask.html">字节序与位掩码</a></li></ul>
+<p>来源：桌面题解中的 MoeCTF 2026《Assembly 逆向题解》。</p>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#源代码">源代码</a></li><li class="lvl-3"><a href="#前言">前言</a></li><li class="lvl-3"><a href="#1，入口">1，入口</a></li><li class="lvl-3"><a href="#2.-第一次复制循环：复制前缀">2. 第一次复制循环：复制前缀</a></li><li class="lvl-3"><a href="#3.-条件判断部分">3. 条件判断部分</a></li><li class="lvl-3"><a href="#4.-正确分支：异或解密">4. 正确分支：异或解密</a></li><li class="lvl-3"><a href="#5.-结尾：写字符串结束符并返回">5. 结尾：写字符串结束符并返回</a></li><li class="lvl-3"><a href="#6.最终-buf-内容变化过程">6.最终 buf 内容变化过程</a></li><li class="lvl-2"><a href="#考点">考点</a></li><li class="lvl-3"><a href="#1.-x86-64-汇编基础">1. x86 64 汇编基础</a></li><li class="lvl-3"><a href="#2.-循环与内存复制">2. 循环与内存复制</a></li><li class="lvl-3"><a href="#3.-条件跳转与标志位">3. 条件跳转与标志位</a></li><li class="lvl-3"><a href="#4.-异或加密解密">4. 异或加密/解密</a></li><li class="lvl-3"><a href="#5.-数据段字节转字符串">5. 数据段字节转字符串</a></li><li class="lvl-3"><a href="#6.-控制流混淆与假分支">6. 控制流混淆与假分支</a></li><li class="lvl-3"><a href="#7.-字符串终止">7. 字符串终止</a></li><li class="lvl-3"><a href="#8.-静态分析与动态调试">8. 静态分析与动态调试</a></li><li class="lvl-3"><a href="#关联知识">关联知识</a></li></ul></nav>
+  </div>
+</article>
+<section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="../notes/asm-basics.html">汇编语言</a></h3><p class="muted small">寄存器、Intel 与 AT&amp;T 语法、操作数与寻址、常用指令、栈与标志位。</p></li><li><h3><a href="../notes/endianness-bitmask.html">字节序与位掩码</a></h3><p class="muted small">小端与大端的字节排列，掩码选位，以及 Python 为什么需要掩码。</p></li></ul></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

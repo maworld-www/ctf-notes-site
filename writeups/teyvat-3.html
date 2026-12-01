@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>提瓦特委托局·三：构造与混沌 · 逆向笔记站</title>
+<meta name="description" content="静态分析为主，结合混沌映射式的构造还原输入。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html">按内容预览</a>
+      <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../events/index.html">按赛事浏览</a><span>/</span><a href="../events/spark-2026.html">spark 2026</a><span>/</span><span class="cur">提瓦特委托局·三：构造与混沌</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>提瓦特委托局·三：构造与混沌</h1>
+    <p class="lede">静态分析为主，结合混沌映射式的构造还原输入。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  <span class="chip chip-alt">赛事 · spark 2026</span>
+  <span class="chip chip-ghost">难度 · 进阶</span>
+  <span class="chip chip-ghost">已解出</span>
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=%E9%80%86%E5%90%91">#逆向</a></li><li><a href="../search.html?tag=%E9%9D%99%E6%80%81%E5%88%86%E6%9E%90">#静态分析</a></li><li><a href="../search.html?tag=%E7%AE%97%E6%B3%95%E8%BF%98%E5%8E%9F">#算法还原</a></li></ul>
+    <p class="muted small">来源：spark 2026 题解</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<h3 id="一，分析信息">一，分析信息<a class="anchor" href="#一，分析信息" aria-label="本节链接">#</a></h3>
+<p>运行程序，得到</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>Akasha dispatch terminal:
+flag{aaaaaaaaaaaaaaaaaaaaaaaa}
+Complete workflow, incorrect state order.</code></pre></div>
+<p>拖入die</p>
+<p><figure class="fig"><img src="../assets/img/teyvat-3/1.png" alt="image-20261014141059730" loading="lazy"><figcaption>image-20261014141059730</figcaption></figure></p>
+<blockquote><p>说明是PE64位程序，没有壳子</p></blockquote>
+<h3 id="二。静态分析">二。静态分析<a class="anchor" href="#二。静态分析" aria-label="本节链接">#</a></h3>
+<p>打开ida，按<code>shift+F12</code>调出字符串界面，按<code>ctrl+f</code>搜索输出结果，我们找到主函数。</p>
+<p><figure class="fig"><img src="../assets/img/teyvat-3/2.png" alt="image-20261014141427032" loading="lazy"><figcaption>image-20261014141427032</figcaption></figure></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>_int64 sub_140001CD8()
+{
+  _BYTE v1[32]; // [rsp+20h] [rbp-20h] BYREF
+
+  sub_140001DF7();
+  printf(&quot;Akasha dispatch terminal:&quot;);
+  if ( (unsigned int)sub_1400017A1(v1) &amp;&amp; (unsigned int)sub_14000196F(v1) )
+    printf(&quot;Commission cleared. No more smart overtime.&quot;);
+  else
+    printf(&quot;Complete workflow, incorrect state order.&quot;);
+  return 0;
+}</code></pre></div>
+<p>我们看<code>sub_1400017A1</code>的代码，</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>__int64 __fastcall sub_1400017A1(void *a1)
+{
+  char Str[32]; // [rsp+20h] [rbp-60h] BYREF
+  __int64 v3; // [rsp+40h] [rbp-40h]
+  __int64 v4; // [rsp+48h] [rbp-38h]
+  __int64 v5; // [rsp+50h] [rbp-30h]
+  __int64 v6; // [rsp+58h] [rbp-28h]
+  __int64 v7; // [rsp+60h] [rbp-20h]
+  __int64 v8; // [rsp+68h] [rbp-18h]
+  __int64 v9; // [rsp+70h] [rbp-10h]
+  __int64 v10; // [rsp+78h] [rbp-8h]
+
+  memset(Str, 0, sizeof(Str));
+  v3 = 0;
+  v4 = 0;
+  v5 = 0;
+  v6 = 0;
+  v7 = 0;
+  v8 = 0;
+  v9 = 0;
+  v10 = 0;
+  if ( (unsigned int)sub_1400016D0(&quot;%95s&quot;, Str) != 1 )
+    return 0;
+  if ( strlen(Str) != 30 || memcmp(Str, &quot;flag{&quot;, 5u) || Str[29] != 125 )
+    return 0;
+  memcpy(a1, &amp;Str[5], 0x18u);
+  return 1;
+}</code></pre></div>
+<blockquote><p>我们发现，这串代码将<code>Str</code>的第5位到第29位的内容复制到了<code>a1</code>里，而<code>a1</code>很明显是我输入字符串的一部分，那么<code>sub_1400016D0</code>大概就是输入函数。</p><p>这串代码实际上说明，我的输入必须不为空白，必须以<code>flag{}</code>开头。</p></blockquote>
+<p>我们看另一个函数<code>sub_14000196F</code>，那个一定是核心函数</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>__int64 __fastcall sub_14000196F(__int64 a1)
+{
+  int v1; // ebx
+  unsigned int v2; // eax
+  __int64 result; // rax
+  unsigned int v4; // [rsp+2Ch] [rbp-74h]
+  _WORD v5[38]; // [rsp+30h] [rbp-70h]
+  int m; // [rsp+7Ch] [rbp-24h]
+  unsigned int v7; // [rsp+80h] [rbp-20h]
+  int k; // [rsp+84h] [rbp-1Ch]
+  int j; // [rsp+88h] [rbp-18h]
+  unsigned int i; // [rsp+8Ch] [rbp-14h]
+  int v11; // [rsp+90h] [rbp-10h]
+  unsigned int v12; // [rsp+94h] [rbp-Ch]
+  int v13; // [rsp+98h] [rbp-8h]
+  unsigned int v14; // [rsp+9Ch] [rbp-4h]
+
+  v14 = 0;
+  v13 = 0;
+  v12 = 0;
+  v11 = 0;
+  for ( i = 0; i &lt;= 0xB; ++i )
+  {
+    v1 = rand() &lt;&lt; 16;
+    dword_1400190A0[i] = (-1640531527 * i) ^ rand() ^ v1;
+  }
+  v4 = dword_1400190A0[0];
+  while ( 2 )
+  {
+    switch ( (unsigned int)sub_1400018AB(v4) )
+    {
+      case 0u:
+        for ( j = 0; j &lt;= 23; ++j )
+          *((_BYTE *)&amp;v5[24] + j) = *(_BYTE *)(byte_140014070[j] + a1);
+        v14 = 0;
+        v4 = sub_1400018F3(0, 0);
+        continue;
+      case 1u:
+        v4 = sub_1400018F3(1, v14 &lt;= 5);
+        continue;
+      case 2u:
+        for ( k = 0; k &lt;= 3; ++k )
+        {
+          v7 = word_1400140C0[4 * v14 + k];
+          for ( m = 0; m &lt;= 3; ++m )
+            v7 += word_1400140A0[4 * k + m] * *((unsigned __int8 *)&amp;v5[2 * v14 + 24] + m);
+          v5[4 * v14 + k] = v7 % 0x101;
+        }
+        v4 = sub_1400018F3(2, 0);
+        continue;
+      case 3u:
+        v11 ^= (unsigned __int16)v5[4 * v14] ^ (157 * v14);
+        v4 = sub_1400018F3(3, v11 &amp; 1);
+        continue;
+      case 4u:
+        ++v14;
+        v4 = sub_1400018F3(4, 0);
+        continue;
+      case 5u:
+        v13 = 0;
+        v4 = sub_1400018F3(5, 0);
+        continue;
+      case 6u:
+        if ( v5[v13] == aYmGec1[v13] )
+          v2 = sub_1400018F3(6, 1);
+        else
+          v2 = sub_1400018F3(6, 0);
+        v4 = v2;
+        continue;
+      case 7u:
+        if ( (unsigned int)++v13 &gt; 0x17 )
+          v4 = sub_1400018F3(7, 1);
+        else
+          v4 = sub_1400018F3(7, 0);
+        continue;
+      case 8u:
+        v12 = 1;
+        v4 = sub_1400018F3(8, 0);
+        continue;
+      case 9u:
+        v12 = 0;
+        v4 = sub_1400018F3(9, 0);
+        continue;
+      case 0xAu:
+        result = v12;
+        break;
+      case 0xBu:
+        v11 ^= 0x13579BDFu;
+        v4 = sub_1400018F3(11, v11 &amp; 1);
+        continue;
+      default:
+        result = 0;
+        break;
+    }
+    return result;
+  }
+}</code></pre></div>
+<hr>
+<p>我们按顺序看这串代码：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>for ( i = 0; i &lt;= 0xB; ++i )
+  {
+    v1 = rand() &lt;&lt; 16;
+    dword_1400190A0[i] = (0x9E3779B9 * i) ^ rand() ^ v1;
+  }
+  v4 = dword_1400190A0[0];</code></pre></div>
+<blockquote><p><code>rand</code>是标准c语言库的函数，功能是产生<strong>伪随机数</strong>（他的内部有固定算法，它的每一格都由上一格完全决定）<code>srand(种子)</code> 就是设他的第一格，不写这个函数时默认是由1开始。</p><p>这串代码就是为了产生一个伪随机数组<code>dword_1400190A0[</code>。</p></blockquote>
+<p>接下来我们先看<code>sub_1400018AB</code>确定这是干什么的函数</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>__int64 __fastcall sub_1400018AB(int a1)
+{
+  unsigned int i; // [rsp+Ch] [rbp-4h]
+
+  for ( i = 0; i &lt;= 0xB; ++i )
+  {
+    if ( a1 == dword_1400190A0[i] )
+      return i;
+  }
+  return 11;
+}</code></pre></div>
+<p>这串代码用于查<code>v4</code>的数据在<code>dword_1400190A0</code>数组中的索引是什么</p>
+<hr>
+<p>看<code>sub_1400018F3</code>函数的代码：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>__int64 __fastcall sub_1400018F3(int a1, unsigned int a2)
+{
+  dword_1400190D0 ^= rand();
+  return (unsigned int)dword_1400190A0[byte_140014140[3 * a1 + a2 % 3]];
+}</code></pre></div>
+<blockquote><p>其中<code>dword_1400190D0 ^= rand();</code>只写不读，代码里没有任何地方读取了里面的数据，我们不管他</p><p><code>return (unsigned int)dword_1400190A0[byte_140014140[3 * a1 + a2 % 3]];</code>这串代码，实际上是按<code>3 * a1 + a2 % 3</code>的值为索引，在<code>byte_140014140</code>里取对应的值，再以这个值为索引，取<code>dword_1400190A0</code>的值进行跳转</p></blockquote>
+<p><strong>注意：</strong><code>byte_140014140</code>里的值就是前面的伪随机数。</p>
+<p>据此我们简化流程为：每次<code>byte_140014140</code>函数的<code>byte_140014140</code>取到什么值，下一步代码就跳转对应的<code>case</code></p>
+<p><code>byte_140014140</code>的值是</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>1，1，1，5，2，2，3，3，3，4，4，4，1，1，1，6，6，6，9，7，7，6，8，8，12 dup（10)</code></pre></div>
+<hr>
+<p>我们整理出跳转表格</p>
+<div class="table-wrap"><table><thead><tr><th>当前 case</th><th>条件为<strong>假</strong>时去</th><th>条件为<strong>真</strong>时去</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td><strong>5</strong></td><td><strong>2</strong></td></tr><tr><td>2</td><td>3</td><td>3</td></tr><tr><td>3</td><td>4</td><td>4</td></tr><tr><td>4</td><td><strong>1</strong></td><td><strong>1</strong></td></tr><tr><td>5</td><td>6</td><td>6</td></tr><tr><td>6</td><td><strong>9</strong></td><td><strong>7</strong></td></tr><tr><td>7</td><td><strong>6</strong></td><td><strong>8</strong></td></tr><tr><td>8</td><td>10</td><td>10</td></tr><tr><td>9</td><td>10</td><td>10</td></tr><tr><td>10</td><td>10</td><td>10</td></tr><tr><td>11</td><td>10</td><td>10</td></tr></tbody></table></div>
+<p>经过分析</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>      case 0u:
+        for ( j = 0; j &lt;= 23; ++j )
+          *((_BYTE *)&amp;v5[24] + j) = *(_BYTE *)(byte_140014070[j] + a1);
+        v14 = 0;
+        v4 = sub_1400018F3(0, 0);
+        continue;
+      case 1u:
+        v4 = sub_1400018F3(1, v14 &lt;= 5);
+        continue;
+      case 2u:
+        for ( k = 0; k &lt;= 3; ++k )
+        {
+          v7 = word_1400140C0[4 * v14 + k];
+          for ( m = 0; m &lt;= 3; ++m )
+            v7 += word_1400140A0[4 * k + m] * *((unsigned __int8 *)&amp;v5[2 * v14 + 24] + m);
+          v5[4 * v14 + k] = v7 % 0x101;
+        }
+        v4 = sub_1400018F3(2, 0);
+        continue;
+      case 3u:
+        v11 ^= (unsigned __int16)v5[4 * v14] ^ (157 * v14);
+        v4 = sub_1400018F3(3, v11 &amp; 1);
+        continue;
+      case 4u:
+        ++v14;
+        v4 = sub_1400018F3(4, 0);
+        continue;</code></pre></div>
+<blockquote><p>程序会在这里循环6次（<code>v14</code>从0到5）<code>v14</code>=6时跳到<code>case 5</code></p></blockquote>
+<p>我们挨个看这里的代码：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>case 0u:
+        for ( j = 0; j &lt;= 23; ++j )
+          *((_BYTE *)&amp;v5[24] + j) = *(_BYTE *)(byte_140014070[j] + a1);
+        v14 = 0;
+        v4 = sub_1400018F3(0, 0);
+        continue;</code></pre></div>
+<blockquote><p>程序按照<code>byte_140014070</code>的每一个数据为指针偏移（或说索引）打乱了我的输入，将打乱后结果放到了<code>v5</code>里</p><p> <strong><code>v5[24]</code></strong> ：<code>v5</code>是一个由39个元素的数组，每个元素占两个字节（前面定义的），<code>v5[24]</code>就表示<strong><code>v5</code> 这块内存中，"字节偏移 48"处的那个地址。</strong>（<code>&amp;v5[24]</code>是将这个地方当作地址，后面元素的存放是每字节一个元素，可以存30个）</p></blockquote>
+<p><strong><code>byte_140014070</code></strong> 的内容</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code> 7, 12, 17, 22,  3,  8, 13, 18, 23,  4,  9, 14, 19,  0,  5, 10, 15, 20,  1,  6, 11, 16, 21,  2 </code></pre></div>
+<hr>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>case 2u:
+        for ( k = 0; k &lt;= 3; ++k )
+        {
+          v7 = word_1400140C0[4 * v14 + k];
+          for ( m = 0; m &lt;= 3; ++m )
+            v7 += word_1400140A0[4 * k + m] * *((unsigned __int8 *)&amp;v5[2 * v14 + 24] + m);
+          v5[4 * v14 + k] = v7 % 0x101;
+        }
+        v4 = sub_1400018F3(2, 0);
+        continue;</code></pre></div>
+<blockquote><p>外层程序循环4次，从<code>word_1400140C0</code>的第 <code>4*v14+k</code> 个字节开始，依次取1个元素（word表示每个元素占2个字节）</p><p>内层程序用<code>word_1400140A0</code>的第<code>4k+m</code>个数据与<code>v5[2 * v14 + 24] + m</code>为地址的字节（我的打乱后的输入）相乘后把值加入了<code>v7</code></p><p>最后将<code>v7</code>的数据对257取余数结果存进 <code>v5[4 * v14 + k]</code></p></blockquote>
+<p>总结就是一次<code>case 2</code>将我输入（被打乱）的每个数据都乘一个值加进了<code>v7</code>里，然后用它除以257取余数放到了<code>v5</code>的<strong>前24个元素</strong>（0--23）（这24个每个占2字节）中</p>
+<hr>
+<p>我们不看<code>case 3</code>，直接看<code>case 4</code>因为<code>case 3</code>出现过的<code>v11</code>全程没有改变其他任何变量的值，只改变了他自己，对检验程序和代码的跳转没影响</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>case 4u:
+        ++v14;
+        v4 = sub_1400018F3(4, 0);</code></pre></div>
+<blockquote><p>他负责给<code>v14</code>每次加1，控制了6次循环，6次后代码跳转到<code>case5</code></p></blockquote>
+<hr>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>      case 5u:
+        v13 = 0;
+        v4 = sub_1400018F3(5, 0);
+        continue;
+      case 6u:
+        if ( v5[v13] == aYmGec1[v13] )
+          v2 = sub_1400018F3(6, 1);
+        else
+          v2 = sub_1400018F3(6, 0);
+        v4 = v2;
+        continue;
+      case 7u:
+        if ( (unsigned int)++v13 &gt; 0x17 )
+          v4 = sub_1400018F3(7, 1);
+        else
+          v4 = sub_1400018F3(7, 0);
+        continue;</code></pre></div>
+<blockquote><p>程序会在这里循环24次，<code>v13=24</code>时跳转到<code>case 8</code></p></blockquote>
+<hr>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code> case 5u:
+        v13 = 0;
+        v4 = sub_1400018F3(5, 0);
+        continue;</code></pre></div>
+<blockquote><p>这里只是对<code>v13</code>进行了初始赋值</p></blockquote>
+<hr>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>case 6u:
+        if ( v5[v13] == aYmGec1[v13] )
+          v2 = sub_1400018F3(6, 1);
+        else
+          v2 = sub_1400018F3(6, 0);
+        v4 = v2;
+        continue;</code></pre></div>
+<blockquote><p>这里将<code>v5</code>的<strong>前24个元素</strong>（每个占2字节）与<code>aYmGec1</code>的前24个元素进行了比较，结果影响跳转的分支，也就是说，这里是最终校验函数。</p></blockquote>
+<p>下面是<code>aYmGec1</code>的数据</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>.rdata:0000000140014100 byte_140014100  db 59h                  ; DATA XREF: sub_14000196F+290↑o
+.rdata:0000000140014101                 db    0
+.rdata:0000000140014102                 db  4Dh ; M
+.rdata:0000000140014103                 db    0
+.rdata:0000000140014104                 db  3Eh ; &gt;
+.rdata:0000000140014105                 db    0
+.rdata:0000000140014106                 db  2Fh ; /
+.rdata:0000000140014107                 db    0
+.rdata:0000000140014108                 db  47h ; G
+.rdata:0000000140014109                 db    0
+.rdata:000000014001410A                 db  45h ; E
+.rdata:000000014001410B                 db    0
+.rdata:000000014001410C                 db  43h ; C
+.rdata:000000014001410D                 db    0
+.rdata:000000014001410E                 db  31h ; 1
+.rdata:000000014001410F                 db    0
+.rdata:0000000140014110                 db  26h ; &amp;
+.rdata:0000000140014111                 db    0
+.rdata:0000000140014112                 db  1Ah
+.rdata:0000000140014113                 db    0
+.rdata:0000000140014114                 db  1Bh
+.rdata:0000000140014115                 db    0
+.rdata:0000000140014116                 db  5Ch ; \
+.rdata:0000000140014117                 db    0
+.rdata:0000000140014118                 db  55h ; U
+.rdata:0000000140014119                 db    0
+.rdata:000000014001411A                 db  64h ; d
+.rdata:000000014001411B                 db    0
+.rdata:000000014001411C                 db  7Ah ; z
+.rdata:000000014001411D                 db    0
+.rdata:000000014001411E                 db  7Fh ; 
+.rdata:000000014001411F                 db    0
+.rdata:0000000140014120                 db  55h ; U
+.rdata:0000000140014121                 db    0
+.rdata:0000000140014122                 db  27h ; '
+.rdata:0000000140014123                 db    0
+.rdata:0000000140014124                 db  24h ; $
+.rdata:0000000140014125                 db    0
+.rdata:0000000140014126                 db  27h ; '
+.rdata:0000000140014127                 db    0
+.rdata:0000000140014128                 db  66h ; f
+.rdata:0000000140014129                 db    0
+.rdata:000000014001412A                 db  71h ; q
+.rdata:000000014001412B                 db    0
+.rdata:000000014001412C                 db  7Dh ; }
+.rdata:000000014001412D                 db    0
+.rdata:000000014001412E                 db  89h</code></pre></div>
+<p>得到数据是</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x59 0x4D 0x3E 0x2F 0x47 0x45 0x43 0x31 0x26 0x1A 0x1B 0x5C 
+0x55 0x64 0x7A 0x7F 0x55 0x27 0x24 0x27 0x66 0x71 0x7D 0x89</code></pre></div>
+<hr>
+<p><strong>整理一下：</strong>整个加密逻辑是</p>
+<blockquote><p>先将我的输入打乱，然后将我的输入做一些算法放在<code>v5</code>的前48字节（24个元素），然后将其与已知数据比较</p></blockquote>
+<p>已知数据</p>
+<p>word_1400140C0 （m）{两字节一个数据}</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x01, 0x04, 0x07, 0x0A, 0x0C, 0x0F, 0x12, 0x15, 0x17, 0x1A, 0x1D, 0x20,
+0x22, 0x25, 0x28, 0x2B, 0x2D, 0x30, 0x33, 0x36, 0x38, 0x3B, 0x3E, 0x41</code></pre></div>
+<p>word_1400140A0（n）{两字节一个数据}</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x02, 0x01, 0x00. 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01,
+0x00, 0x00, 0x01, 0x02</code></pre></div>
+<p>密文{两字节一个数据}</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x59, 0x4D, 0x3E, 0x2F, 0x47, 0x45, 0x43, 0x31, 0x26, 0x1A, 0x1B, 0x5C, 
+0x55, 0x64, 0x7A, 0x7F, 0x55, 0x27, 0x24, 0x27, 0x66, 0x71, 0x7D, 0x89</code></pre></div>
+<p>打乱表</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>7, 12, 17, 22,  3,  8, 13, 18, 23,  4,  9, 14, 19,  0,  5, 10, 15, 20,  1,  6, 11, 16, 21,  2 </code></pre></div>
+<p><figure class="fig"><img src="../assets/img/teyvat-3/3.jpg" alt="b9738f4074779a0d4484c905c0997f25" loading="lazy"><figcaption>b9738f4074779a0d4484c905c0997f25</figcaption></figure></p>
+<p>额啊，要疯了。</p>
+<p>经过复杂运算，我们得到打乱后的原文</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x73, 0x73, 0x64, 0x61, 0x64, 0x74, 0x5F, 0x5F,
+0x70, 0x30, 0x61, 0x6E, 0x61, 0x72, 0x6D, 0x74,
+0x65, 0x5F, 0x34, 0x5F, 0x65, 0x65, 0x6D, 0x6E</code></pre></div>
+<p>解密脚本</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">python</span></div><pre class="code"><code>code=[
+    0x73, 0x73, 0x64, 0x61, 0x64, 0x74, 0x5F, 0x5F,
+    0x70, 0x30, 0x61, 0x6E, 0x61, 0x72, 0x6D, 0x74,
+    0x65, 0x5F, 0x34, 0x5F, 0x65, 0x65, 0x6D, 0x6E
+]
+excel=[7, 12, 17, 22,  3,  8, 13, 18, 23,  4,  9, 14, 19,  0,  5, 10, 15, 20,  1,  6, 11, 16, 21,  2 ]
+flag=[0]*24
+true_flag=&quot;&quot;
+for i in range (24):
+    flag[excel[i]]=code[i]
+for i in range (24):
+    true_flag+=chr (flag[i])
+print(&quot;flag{&quot;+true_flag+&quot;}&quot;)</code></pre></div>
+<p>得到</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>flag{r4nd0m_states_need_a_map}</code></pre></div>
+<h3 id="关联知识">关联知识<a class="anchor" href="#关联知识" aria-label="本节链接">#</a></h3>
+<ul><li><a class="xlink" href="../notes/crypto-stream.html#种子和伪随机序列">种子和伪随机序列</a>。复习固定种子为何能在同一实现中重现序列。</li></ul>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#一，分析信息">一，分析信息</a></li><li class="lvl-3"><a href="#二。静态分析">二。静态分析</a></li><li class="lvl-3"><a href="#关联知识">关联知识</a></li></ul></nav>
+  </div>
+</article>
+<section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="../notes/crypto-stream.html">加密与流密码</a></h3><p class="muted small">RC4 属于哪一类，种子与伪随机序列怎么理解。</p></li></ul></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>提瓦特委托局·四：向着星辰与1&amp;￥……%！ · 逆向笔记站</title>
+<meta name="description" content="黑盒到 DIE 再到 IDA，还原一长串常量运算。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../categories/index.html">按内容预览</a>
+      <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../events/index.html">按赛事浏览</a><span>/</span><a href="../events/spark-2026.html">spark 2026</a><span>/</span><span class="cur">提瓦特委托局·四：向着星辰与1&amp;￥……%！</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>提瓦特委托局·四：向着星辰与1&amp;￥……%！</h1>
+    <p class="lede">黑盒到 DIE 再到 IDA，还原一长串常量运算。</p>
+    
+<div class="meta-row">
+  <span class="chip">逆向工程</span>
+  <span class="chip chip-alt">赛事 · spark 2026</span>
+  <span class="chip chip-ghost">难度 · 进阶</span>
+  <span class="chip chip-ghost">已解出</span>
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=DIE">#DIE</a></li><li><a href="../search.html?tag=IDA">#IDA</a></li><li><a href="../search.html?tag=%E5%B8%B8%E9%87%8F%E8%BF%98%E5%8E%9F">#常量还原</a></li><li><a href="../search.html?tag=%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86">#异常处理</a></li></ul>
+    <p class="muted small">来源：spark 2026 题解</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<blockquote><p>“向着星辰与——发生异常。”</p><p>你正想重启委托终端，凯瑟琳已经十分熟练地把工单递给了下一个窗口。系统每报错一次，回执就多盖一组章，流程居然还在继续。</p><p>派蒙小声问：“我们到底是在修它，还是在帮它正常工作？”先别拔电源。把这份一路报错、一路办理的回执还原出来。</p></blockquote>
+<h3 id="一，黑盒分析">一，黑盒分析<a class="anchor" href="#一，黑盒分析" aria-label="本节链接">#</a></h3>
+<p>运行程序，我们得到</p>
+<p><figure class="fig"><img src="../assets/img/teyvat-4/1.png" alt="image-20261021210228719" loading="lazy"><figcaption>image-20261021210228719</figcaption></figure></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>Commission receipt:
+flag{aaaaaaaaaaaaaaaaaaaaaaaa}
+Exception report: unexpected exception outcome.</code></pre></div>
+<blockquote><p>（翻译）任务凭据，异常报告：非预期的一异常输出。</p></blockquote>
+<h3 id="二，die扫描">二，die扫描<a class="anchor" href="#二，die扫描" aria-label="本节链接">#</a></h3>
+<p><figure class="fig"><img src="../assets/img/teyvat-4/2.png" alt="image-20261021212226378" loading="lazy"><figcaption>image-20261021212226378</figcaption></figure></p>
+<p>结论是，这是一个没有壳子的简单PE文件（至少文件看起来是简单的不是吗（bushi））</p>
+<h3 id="三，ida分析">三，ida分析<a class="anchor" href="#三，ida分析" aria-label="本节链接">#</a></h3>
+<p><code>shift+F12</code>打开字符串窗口。查找<code>Commission receipt</code>字符，我们得到对应的伪代码<figure class="fig"><img src="../assets/img/teyvat-4/3.png" alt="image-20261024131918332" loading="lazy"><figcaption>image-20261024131918332</figcaption></figure></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>__int64 __fastcall sub_1400019D8(int a1, int a2)
+{
+  int v2; // edx
+  int v3; // r8d
+  int v4; // r9d
+  int v5; // edx
+  int v6; // r8d
+  int v7; // r9d
+  int v8; // edx
+  int v9; // r8d
+  int v10; // r9d
+  _BYTE v13[32]; // [rsp+20h] [rbp-20h] BYREF
+
+  sub_140001B47();
+  sub_1400016D0(a1, a2, v2, (unsigned int)&quot;Commission receipt:&quot;, v3, v4);
+  if ( (unsigned int)sub_1400016F9(a1, a2, v5, (unsigned int)v13, v6, v7)
+    &amp;&amp; (unsigned int)sub_14000197E(a1, a2, v8, (unsigned int)v13, v9, v10) )
+  {
+    sub_1400016D0(a1, a2, v8, (unsigned int)&quot;Commission complete. Exception handled normally.&quot;, v9, v10);
+  }
+  else
+  {
+    sub_1400016D0(a1, a2, v8, (unsigned int)&quot;Exception report: unexpected exception outcome.&quot;, v9, v10);
+  }
+  return 0;
+}</code></pre></div>
+<blockquote><p><code>sub_1400016D0</code>大概是打印字符串，无论内部多么复杂，我们不管他。flag的校验是if那块。我们看那里。</p></blockquote>
+<p><code>sub_1400016F9</code>的代码是</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>_int64 __fastcall sub_1400016F9(char *a1, const void *a2, _DWORD a3, _DWORD a4, int a5, int a6)
+{
+  _QWORD v7[3]; // [rsp+20h] [rbp-60h] BYREF
+  __int64 v8; // [rsp+38h] [rbp-48h]
+  __int64 v9; // [rsp+40h] [rbp-40h]
+  __int64 v10; // [rsp+48h] [rbp-38h]
+  __int64 v11; // [rsp+50h] [rbp-30h]
+  __int64 v12; // [rsp+58h] [rbp-28h]
+  __int64 v13; // [rsp+60h] [rbp-20h]
+  __int64 v14; // [rsp+68h] [rbp-18h]
+  __int64 v15; // [rsp+70h] [rbp-10h]
+  __int64 v16; // [rsp+78h] [rbp-8h]
+
+  memset(v7, 0, sizeof(v7));
+  v8 = 0;
+  v9 = 0;
+  v10 = 0;
+  v11 = 0;
+  v12 = 0;
+  v13 = 0;
+  v14 = 0;
+  v15 = 0;
+  v16 = 0;
+  if ( (unsigned int)sub_140012190((_DWORD)a1, (_DWORD)a2, (unsigned int)v7, (unsigned int)&quot;%95s&quot;, a5, a6) != 1 )
+    return 0;
+  if ( strlen(a1) != 30 || memcmp(a1, a2, (size_t)&quot;flag{&quot;) || BYTE5(v8) != 125 )
+    return 0;
+  memcpy(a1, a2, (size_t)v7 + 5);
+  return 1;
+}</code></pre></div>
+<p>这串代码规定了flag的格式（这里ida的伪代码有错误，我们还是看汇编吧，<del>被汇编草饲了</del>）</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>; Attributes: bp-based frame
+
+; __int64 __fastcall sub_1400016F9(char *, const void *, _DWORD, _DWORD, int, int)
+sub_1400016F9 proc near
+
+var_60= qword ptr -60h
+var_58= qword ptr -58h
+var_50= qword ptr -50h
+var_48= qword ptr -48h
+var_40= qword ptr -40h
+var_38= qword ptr -38h
+var_30= qword ptr -30h
+var_28= qword ptr -28h
+var_20= qword ptr -20h
+var_18= qword ptr -18h
+var_10= qword ptr -10h
+var_8= qword ptr -8
+arg_0= qword ptr  10h
+
+push    rbp
+mov     rbp, rsp
+add     rsp, 0FFFFFFFFFFFFFF80h
+mov     [rbp+arg_0], rcx
+mov     [rbp+var_60], 0
+mov     [rbp+var_58], 0
+mov     [rbp+var_50], 0
+mov     [rbp+var_48], 0
+mov     [rbp+var_40], 0
+mov     [rbp+var_38], 0
+mov     [rbp+var_30], 0
+mov     [rbp+var_28], 0
+mov     [rbp+var_20], 0
+mov     [rbp+var_18], 0
+mov     [rbp+var_10], 0
+mov     [rbp+var_8], 0
+lea     rax, [rbp+var_60]
+mov     rdx, rax
+lea     rax, a95s       ; &quot;%95s&quot;
+mov     rcx, rax
+call    sub_140012190
+cmp     eax, 1
+setnz   al
+test    al, al
+jz      short loc_14000178C
+
+
+
+loc_14000178C:
+lea     rax, [rbp+var_60]
+mov     rcx, rax
+call    strlen
+cmp     rax, 1Eh
+jnz     short loc_1400017C3
+
+
+
+lea     rax, [rbp+var_60]
+mov     r8d, 5
+lea     rdx, Size       ; &quot;flag{&quot;
+mov     rcx, rax
+call    memcmp
+test    eax, eax
+jnz     short loc_1400017C3
+
+
+
+movzx   eax, byte ptr [rbp+var_48+5]
+cmp     al, 7Dh ; '}'
+jz      short loc_1400017CA
+
+
+
+mov     eax, 0
+jmp     short loc_1400017E9
+
+
+
+loc_1400017C3:
+mov     eax, 0
+jmp     short loc_1400017E9
+
+
+
+loc_1400017CA:
+lea     rax, [rbp+var_60]
+add     rax, 5
+mov     rcx, [rbp+arg_0]
+mov     r8d, 18h
+mov     rdx, rax        ; Size
+call    memcpy
+mov     eax, 1
+
+
+
+loc_1400017E9:
+sub     rsp, 0FFFFFFFFFFFFFF80h
+pop     rbp
+retn
+sub_1400016F9 endp</code></pre></div>
+<hr>
+<p>我们来分析这串汇编吧，一直，Windows文件参数传递，<mark>按顺序是rcx，rdx，r8，r9；</mark>前面的一大段是变量表，我们直接看有效部分；哦对，看之前，我们先找一下我的输入被传到了哪里。我们看见：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>lea     rax, [rbp+var_60]
+mov     r8d, 5
+lea     rdx, Size       ; &quot;flag{&quot;
+mov     rcx, rax
+call    memcmp
+test    eax, eax
+jnz     short loc_1400017C3</code></pre></div>
+<p>根据参数传递原则，和<code>memcmp</code>函数的参数位置，我们知道，rcx所指的是我的输入，也就是栈中的<code>rbp+var_60</code>位置。</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>loc_1400017CA:
+lea     rax, [rbp+var_60]
+add     rax, 5
+mov     rcx, [rbp+arg_0]
+mov     r8d, 18h
+mov     rdx, rax        ; Size
+call    memcpy
+mov     eax, 1</code></pre></div>
+<p>这里是将我的输入的中间24字节复制到了rcx里，也就是此时栈中<code>rbp+arg_0</code>的位置。</p>
+<hr>
+<p><code>sub_14000197E</code></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>_BOOL8 __fastcall sub_14000197E(const void *a1, const void *a2, _DWORD a3, _QWORD *a4, int a5, int a6)
+{
+  __int64 v6; // rdx
+  _QWORD v8[4]; // [rsp+20h] [rbp-20h] BYREF
+
+  v6 = a4[1];
+  v8[0] = *a4;
+  v8[1] = v6;
+  v8[2] = a4[2];
+  sub_1400018AF((_DWORD)a1, (_DWORD)a2, v6, (unsigned int)v8, a5, a6);
+  return memcmp(a1, a2, (size_t)&amp;qword_140014080) == 0;
+}</code></pre></div>
+<blockquote><p>_QWORD var_20; _QWORD var_18; _QWORD var_10;</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>; Attributes: bp-based frame
+
+; _BOOL8 __fastcall sub_14000197E(const void *, const void *, _DWORD, _QWORD *, int, int)
+sub_14000197E proc near
+
+var_20= qword ptr -20h
+var_18= qword ptr -18h
+var_10= qword ptr -10h
+arg_0= qword ptr  10h
+
+push    rbp
+mov     rbp, rsp
+sub     rsp, 40h
+mov     [rbp+arg_0], rcx
+mov     rcx, [rbp+arg_0]
+mov     rax, [rcx]
+mov     rdx, [rcx+8]
+mov     [rbp+var_20], rax
+mov     [rbp+var_18], rdx
+mov     rax, [rcx+10h]
+mov     [rbp+var_10], rax
+lea     rax, [rbp+var_20]
+mov     rcx, rax
+call    sub_1400018AF
+lea     rax, [rbp+var_20]
+mov     r8d, 18h
+lea     rdx, qword_140014080 ; Size
+mov     rcx, rax
+call    memcmp
+test    eax, eax
+setz    al
+movzx   eax, al
+add     rsp, 40h
+pop     rbp
+retn
+sub_14000197E endp</code></pre></div>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>push    rbp
+mov     rbp, rsp
+sub     rsp, 40h
+mov     [rbp+arg_0], rcx
+mov     rcx, [rbp+arg_0]
+mov     rax, [rcx]
+mov     rdx, [rcx+8]
+mov     [rbp+var_20], rax
+mov     [rbp+var_18], rdx
+mov     rax, [rcx+10h]
+mov     [rbp+var_10], rax</code></pre></div>
+<blockquote><p>新的<code>[rbp+arg_0]</code>的内存地址和<code>rcx</code>在这一段都存的那24个字节、</p><p><code>[rcx+8]</code> 是<strong>偏移寻址</strong>，将<code>rcx</code>前八个字节读到<code>rax</code>再写入<code>[rbp+var_20]</code>；中间八个字节读到<code>rdx</code>再写入<code>[rbp+var_18]</code>；后面八个字节写入<code>[rbp+var_10]</code></p><blockquote><p><mark>其实这里那些被写入的地址就是伪代码中v8的一部分</mark></p></blockquote></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>lea     rax, [rbp+var_20]
+mov     rcx, rax
+call    sub_1400018AF</code></pre></div>
+<p>这串对应伪代码的<code>sub_1400018AF((_DWORD)a1, (_DWORD)a2, v6, (unsigned int)v8, a5, a6);</code>,是将 <code>[rbp+var_20]</code>的地址引入函数<code>rcx</code>进行函数<code>sub_1400018AF</code>调用，也就是说是，那串为代码里除了<code>v8</code>，剩下的参数都是假的，ida虚构的。</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>lea     rax, [rbp+var_20]
+mov     r8d, 18h
+lea     rdx, qword_140014080 ; Size
+mov     rcx, rax
+call    memcmp</code></pre></div>
+<blockquote><p>这里就是<code>return memcmp(a1, a2, (size_t)&amp;qword_140014080) == 0;</code>的一部分，将[rbp+var_20]的数据和qword_140014080的24个数据比较。也就是说<code>qword_140014080</code>是<strong>靶子</strong>，而<code>sub_1400018AF</code>就是加密算法。</p></blockquote>
+<p><strong>注意：</strong>传入的<mark>rcx</mark>指向<code>[rbp+var_20]</code>，后面的比较也是<code>[rbp+var_20]</code>，加密直接改变了这里（[rbp+var_20]是复制了一份的输入）</p>
+<hr>
+<p><code>sub_1400018AF</code></p>
+<p><figure class="fig"><img src="../assets/img/teyvat-4/4.png" alt="image-20261024174450626" loading="lazy"><figcaption>image-20261024174450626</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/teyvat-4/5.png" alt="image-20261024174526249" loading="lazy"><figcaption>image-20261024174526249</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/teyvat-4/6.png" alt="image-20261024174552429" loading="lazy"><figcaption>image-20261024174552429</figcaption></figure></p>
+<p><del>汇编...嘿嘿嘿...最喜欢看汇编了...1&￥……%</del></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>var_30= qword ptr -30h
+var_28= dword ptr -28h
+var_24= dword ptr -24h
+arg_0= qword ptr  10h</code></pre></div>
+<blockquote><p>这是变量表，var是局部变量，arg是传进来的变量</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>push    rbp
+push    rdi
+push    rsi
+push    rbx
+sub     rsp, 38h
+lea     rbp, [rsp+30h]
+mov     [rbp+20h+arg_0], rcx</code></pre></div>
+<blockquote><p>正常的压栈，扩展内存空间，==<font color = "blue"><strong>然后把<code>rcx</code>所指的内存地址的我的输入保存在了<code>rbp+30h</code>的位置。</strong></font>==</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>mov     [rbp+20h+var_24], 0
+jmp     short loc_140001901</code></pre></div>
+<blockquote><p>将地址[rbp+20h+var_24]（ [rbp-4]）存入数字0（作为循环计数器，计为<code>i</code>），然后跳转到<code>loc_140001901</code>位置</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>loc_140001901:
+cmp     [rbp+20h+var_24], 2
+jle     short loc_1400018C9
+jmp     short loc_140001975</code></pre></div>
+<p>将<code>[rbp-4]</code>的内容和数字2比较，如果小于等于就跳转到<code>loc_1400018C9</code>否则无条件跳转到<code>loc_140001975</code>（结束指令）</p>
+<blockquote><p><code>jle</code>：<strong>有符号条件跳转指令</strong>，当上一次比较/运算结果为“小于或等于”时跳转，判断的是<strong>有符号数</strong>的 <code>≤</code></p><p><code>jmp</code>：<strong>无条件控制流转移指令</strong>，直接跳转</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>loc_1400018C9:
+mov     ecx, 10h
+call    __cxa_allocate_exception
+mov     rbx, rax
+lea     rax, aNextWindow ; &quot;next window&quot;
+mov     rdx, rax
+mov     rcx, rbx
+;   try {
+call    _ZNSt13runtime_errorC1EPKc ; std::runtime_error::runtime_error(char const*)
+;   } // starts at 1400018E3
+mov     r8, cs:off_140014C60
+lea     rax, _ZTISt13runtime_error ; `typeinfo for'std::runtime_error
+mov     rdx, rax        ; void (*)(void *)
+mov     rcx, rbx
+;   try {
+call    __cxa_throw
+;   } // starts at 1400018FC</code></pre></div>
+<blockquote><p>给ecx存值10h，然后调用函数<code>__cxa_allocate_exception </code></p><blockquote><p>这个函数原型是<code>void* __cxa_allocate_exception(size_t size)</code>，<strong>分配一块“异常对象存储空间”</strong>，返回<strong>（异常）对象指针</strong>。函数调用前把大小放 <code>ecx</code>；返回指针在 <code>rax</code></p></blockquote><p>然后把异常对象指针存到 rbx。</p><p>接着，程序把<code>aNextWindow</code>这串字符所在的地址（原本这里应该是内存地址，ida把他替换成了地址的字符）存到rax里（<strong>注：</strong>返回的对象指针前面又被存在了rbx</p><p>然后，rax的值（<strong>消息</strong>）被交给rdx（第二参数），rbx的值（异常对象指针）交给rcx（第一参数）。</p><p>接着<code>call    _ZNSt13runtime_errorC1EPKc</code>调用了<code>std::runtime_error</code> 的<strong>构造函数</strong></p><blockquote><p>这个函数原型是<code>runtime_error::runtime_error(const char* msg)</code>，构造函数在堆上分配内存，把<strong>消息</strong>复制进去，进而<strong>构造异常对象</strong></p></blockquote><p>接着，把<strong>析构函数指针</strong><mark>（这个指针指向 <code>std::runtime_error::~runtime_error()</code>，当异常被抛出后，抛出点被销毁。C++ 运行库由于是c语言或者汇编写的，必须由编译器提前把“清理说明书（析构函数）”交给它。才能在 <code>catch</code> 结束后释放这个异常对象）</mark>给与r8（第三参数）</p></blockquote>
+<p>这里我们暂停一下，辨析一下<font color="red"><strong>C++ 标准库</strong>和<strong>C++ 运行时库</strong></font></p>
+<p><strong>C++ 标准库</strong>：比如 <code>std::string</code>、<code>std::vector</code>、<code>std::runtime_error</code>。这些<strong>绝对是用 C++ 写的</strong>。它们大量使用了 C++ 的类、模板、虚函数等特性。</p>
+<p><strong>C++ 运行时库</strong>：这是紧贴着操作系统和硬件的一层。它负责处理内存分配（<code>new/delete</code>）、异常抛出与捕获（<code>throw/catch</code>）、动态类型转换（<code>dynamic_cast</code>）等<strong>底层机制</strong>。这一层里最关键的部分——<strong>C++ ABI（应用二进制接口）</strong>，比如我们前面看到的 <code>__cxa_throw</code> 和 <code>__cxa_allocate_exception</code>，<strong>绝大多数是用 C 语言和汇编语言写的</strong>。</p>
+<p>我们继续分析</p>
+<blockquote><p>然后，让rax指向<code>_ZTISt13runtime_error </code>所在的地址<mark>（类型信息（<code>type_info*</code>，决定 <code>catch(T)</code> 能否匹配）)</mark>，并将其交给rdx（第二参数，把rbx的异常对象指针交给rcx（第一参数），调用函数<code> __cxa_throw</code></p><blockquote><p>这个函数原型是<code>void __cxa_throw(void*, std::type_info*, void (*)(void*)) __attribute__((noreturn));</code>，把异常抛出后进行栈展开（沿着函数调用栈由内向外逐层问“谁处理” ，找到后跳进对应的 catch----<strong>异常处理代码块</strong>里，找不到就调用<code>std::terminate()</code>直接终止。<mark><strong>注意：</strong>这个函数被编译器标记为“永不返回”。所以它后面的代码如果是普通顺序执行的话，是永远不可达的。</mark></p></blockquote></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>loc_14000191F:
+;   catch(std::runtime_error) // owned by 1400018FC
+cmp     rdx, 1
+jz      short loc_14000192D</code></pre></div>
+<blockquote><p>在这个代码中<code>catch(std::runtime_error) // owned by 1400018FC</code>是ida的自动注释，表示由1400018FC发起的异常被这里所catch。比较不看了，看不明白<code>rdx</code>为什么是1，反正根据<code>ida</code>看这里的<code>jz</code>跳转一定执行</p><p><strong>jz：</strong>等于就跳转（0标志位ZF是1时跳转）</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>loc_14000192D:
+mov     rcx, rax
+call    __cxa_begin_catch
+mov     [rbp+20h+var_30], rax
+mov     [rbp+20h+var_28], 0
+jmp     short loc_140001964</code></pre></div>
+<p><mark><strong>注意：</strong>当异常控制流跳转到异常处理入口时，<code>rax</code>强制存放指向异常对象的指针。<code>rdx</code>：存放类型选择器，用于区分跳到了哪个 <code>catch</code> 分支</mark></p>
+<blockquote><p>这里讲异常对象指针复制到rcx，并且作为参数调用<code> __cxa_begin_catch</code></p><blockquote><p>他的原型是<code>void* __cxa_begin_catch(void*)</code> 用于返回“被捕获的异常对象指针”，<strong>在 catch 代码开头</strong>调用，告知运行时“本帧捕获了它”；必须和 <code>__cxa_end_catch</code> 成对</p></blockquote><p>然后再将rax的异常对象指针保存到<code>[rbp+20h+var_30]=[rbp-0x10]</code>的区域，给<code>[rbp+20h+var_28]=[rbp-8]</code>存入值0（作为内部循环计数器，计为<code>j</code>），无条件跳转到<code>loc_140001964</code></p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>loc_140001964:
+cmp     [rbp+20h+var_28], 2
+jle     short loc_140001942</code></pre></div>
+<blockquote><p>比较<code>j</code>和2，小于等于就跳转到<code>loc_140001942</code>否则继续执行后面代码。</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>loc_140001942:
+mov     eax, [rbp+20h+var_24]（i）
+lea     edx, [rax+rax]（i+i）
+mov     eax, [rbp+20h+var_28]（j）
+shl     eax, 3
+movsxd  rcx, eax（偏移量）
+mov     rax, [rbp+20h+arg_0]
+add     rax, rcx
+mov     rcx, rax   #（此时rcx里是存放我输入数据起始内存地址加上偏移量）
+call    sub_140001807
+add     [rbp+20h+var_28], 1</code></pre></div>
+<p><mark><strong>注意：</strong>当向 32 位寄存器（如 <code>eax</code>）写入数据时，会自动将对应 64 位寄存器（如 <code>rax</code>）的高 32 位清零。</mark></p>
+<blockquote><p>把<code>i</code>值存入<code>eax</code>然后把<code>i+i</code>的值存入<code>edx</code>。再把<code>j</code>的值存入<code>eax</code>，对其左移位3位（shl）后，扩展到64位放入<code>rcx</code>。</p><p><mark>然后把<strong><code>[rbp+20h+arg_0]=[rbp+30h]</code></strong>的值(我的输入的中间24位)的地址放到<code>rax</code>里，并且加上前面<code>rcx</code>的值后，<strong>再放到rcx里，调用 <code>sub_140001807</code></strong></mark><mark>（此时rcx里是存放我输入数据<strong>起始内存地址加上偏移量</strong>）</mark>（逐字节偏移）</p><p>然后给<code>j</code>加一，循环三次后退出内层，进入</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>add     [rbp+20h+var_24], 1  #i
+call    __cxa_end_catch
+jmp     short loc_140001901</code></pre></div>
+<blockquote><p>给<code>i</code>加一，进行<code>call  __cxa_end_catch</code>以结束捕获，在跳转到<code>loc_140001901</code>进行外层循环。</p></blockquote>
+<p>哎呀，似乎，这个异常处理代码什么用都没有呢，删了照样可以运行。你以为这里就结束了吗，其实还有第三关，<code>sub_140001807</code>还没看呢。</p>
+<p><del>汇编...嘿嘿嘿...汇编...<figure class="fig"><img src="../assets/img/teyvat-4/7.jpg" alt="5d00d0cac53803866be95d22734c200c" loading="lazy"><figcaption>5d00d0cac53803866be95d22734c200c</figcaption></figure></del></p>
+<hr>
+<p><code>sub_140001807</code></p>
+<p><figure class="fig"><img src="../assets/img/teyvat-4/8.png" alt="image-20261024224256857" loading="lazy"><figcaption>image-20261024224256857</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/teyvat-4/9.png" alt="image-20261024224315827" loading="lazy"><figcaption>image-20261024224315827</figcaption></figure></p>
+<p><figure class="fig"><img src="../assets/img/teyvat-4/10.png" alt="image-20261024224342245" loading="lazy"><figcaption>image-20261024224342245</figcaption></figure></p>
+<p><del>发现了吗，里面还有call。还有第四关</del></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>var_24= qword ptr -24h  （8）
+var_1C= dword ptr -1Ch  （4）
+var_18= qword ptr -18h  （8）
+var_C= dword ptr -0Ch   （4）
+var_8= qword ptr -8     （8）
+arg_0= qword ptr  10h   （8）
+arg_8= dword ptr  18h   （4字节的空间）
+
+push    rbp
+mov     rbp, rsp
+sub     rsp, 50h
+mov     [rbp+arg_0], rcx
+mov     [rbp+arg_8], edx
+mov     rax, [rbp+arg_0]
+mov     [rbp+var_18], rax
+mov     rax, [rbp+var_18]
+mov     eax, [rax]
+mov     dword ptr [rbp+var_8+4], eax
+mov     rax, [rbp+var_18]  #这里rax指向的又没变，咋还这么写
+mov     eax, [rax+4]
+mov     dword ptr [rbp+var_8], eax
+mov     [rbp+var_C], 0
+jmp     short loc_14000188C</code></pre></div>
+<blockquote><p>有效代码的前部分就是正常的压栈什么的。</p></blockquote>
+<blockquote><p><mark>将<code>rcx</code>指向的值存入<code>[rbp+arg_0]=[rbp+10h]</code>的位置，将<code>edx</code>指向的值 保存在<code>[rbp+arg_8]=[rbp+18h]</code>的位置，然后再存一份<code>rcx</code>的值到<code>[rbp+var_18]=[rbp-18h]</code>，<strong>用rax指针访问</strong>，（rax指向起始内存）</mark></p><p>然后再将<code>rax</code>指向内存的前4个字节复制到<code>eax</code>里，再将这4个字节放到<code>[rbp+var_8+4]=[rbp-4h]</code>为起始的内存处。(rax指向的低4字节放到了高地址)</p><p>然后再将<code>rax+4</code>指向内存的第5-8字节，复制到<code>eax</code>里，转录到<code>[rbp+var_8]=[rbp-8h]</code>为起始的内存处（同上，高4字节地址的值放到了低地址）</p><p>然后给<code>[rbp+var_C]=[rbp-12]</code>的位置存放一个0（循环计数，记作k）最后<strong>无条件跳转到<code>loc_14000188C</code></strong></p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>loc_14000188C:
+cmp     [rbp+var_C], 1
+jle     short loc_14000183A</code></pre></div>
+<blockquote><p>比较n和1，小于等于就跳转到<code>loc_14000183A</code>，否则继续执行</p></blockquote>
+<p><strong>先看继续跳转</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>loc_14000183A:
+mov     edx, [rbp+arg_8]
+mov     eax, [rbp+var_C]
+add     eax, edx
+cdqe
+lea     rdx, ds:0[rax*4]
+lea     rax, dword_140014060
+mov     eax, [rdx+rax]
+mov     [rbp+var_1C], eax</code></pre></div>
+<blockquote><p>让<code>edx</code>赋予<code>[rbp+arg_8]=[rbp+18h]</code>处的值，<code>eax</code>赋予<code>[rbp+var_C]=[rbp-12]</code>（k）的值，然后让<code>eax</code>赋值为两者之和，接着<code>cdqe</code>将 32 位 <code>eax</code> 符号扩展为 64 位<code> rax</code></p><p><code>lea     rdx, ds:0[rax*4]</code>是把数据下标换算为字节偏移，<code>dword_140014060</code>所在的地址的每个数据占4个字节，所以这里<strong>乘4</strong></p><p>然后<code>rax</code>中保存<code>dword_140014060</code>所在的地址，计算这个（地址指针<code>rax</code>加上<code>rdx</code>后）作为指针取值的<code>eax</code>，将这个值存到<code>[rbp+var_1C]=[rbp-1ch]</code>的位置。</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>mov     eax, dword ptr [rbp+var_8]
+mov     dword ptr [rbp+var_24+4], eax
+mov     edx, dword ptr [rbp+var_8]
+mov     eax, [rbp+var_1C]
+add     eax, edx
+mov     edx, 5
+mov     ecx, eax
+call    sub_1400017EF</code></pre></div>
+<blockquote><p>前两行将<code>[rbp+var_8]=[rbp-8h]</code>的占四字节的值通过<code>eax</code>放到<code>[rbp+var_24+4]=[rbp-20h]</code>中</p><p>然后第三行再将<code>[rbp+var_8]=[rbp-8h]</code>的占四字节的值放到<code>edx</code>里面，第四行将<code>[rbp+var_1C]=[rbp-1ch]</code>的占四字节的值放到<code>eax</code>,第五行让<code>eax</code>的值变成两者之和后，在第七行将其交给<code>ecx</code>（第一参数）。第六行给<code>edx</code>存值5（第二参数）。调用<code>sub_1400017EF</code></p><div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>__int64 __fastcall sub_1400017EF(__int64 a1, __int64 a2, char a3, int a4)
+{
+  return (unsigned int)__ROL4__(a4, a3);
+}</code></pre></div><p>这个伪代码肯定是正确的，算了，就算不对也肯定是<code>ROL</code>了，把<code>ecx</code>的值循环左移5位就是了。结果会存到<code>eax</code>里</p></blockquote>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>xor     eax, [rbp+var_1C]
+xor     eax, dword ptr [rbp+var_8+4]
+mov     dword ptr [rbp+var_24], eax
+mov     eax, dword ptr [rbp+var_24+4]
+mov     dword ptr [rbp+var_8+4], eax
+mov     eax, dword ptr [rbp+var_24]
+mov     dword ptr [rbp+var_8], eax
+add     [rbp+var_C], 1</code></pre></div>
+<blockquote><p>存到<code>eax</code>的值先和<code>[rbp+var_1C]=[rbp-1ch]</code>的占四字节的值异或，再和<code>[rbp+var_8+4]=[rbp-4h]</code>的占4字节的值异或，结果通过<code>eax</code>以四字节存入<code>[rbp+var_24]=[rbp-24h]</code></p><p>然后读取<code>[rbp+var_24+4]=[rbp-20h]</code>的值，四字节存入<code> [rbp+var_8+4]= [rbp-4h]</code>中</p><p>读取<code>[rbp+var_24]=[rbp-24h]</code>的值再四字节存入<code> [rbp+var_8]= [rbp-8h]</code>中，给k加一。</p></blockquote>
+<p><strong>循环完成后进入</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>mov     rax, [rbp+var_18]
+mov     edx, dword ptr [rbp+var_8+4]
+mov     [rax], edx
+mov     rax, [rbp+var_18]
+lea     rdx, [rax+4]
+mov     eax, dword ptr [rbp+var_8]
+mov     [rdx], eax
+nop
+add     rsp, 50h
+pop     rbp
+retn
+sub_140001807 endp</code></pre></div>
+<blockquote><p>让rax指向<code>[rbp+var_18]=[rbp-18]</code>的第一个值，也就是<strong>我输入数据起始内存地址加上偏移量</strong>的位置。将<code> [rbp+var_8+4]= [rbp-4h]</code>的值按四字节存到<code>rax</code>此时的内存地址。把<code>[rbp+var_8]=[rbp-8h]</code>的值按四字节存入<code>rax+4</code>的位置，消除栈空间，返回主调函数</p></blockquote>
+<p>。好了，我们拿一下密文数据，复现一下加密逻辑吧。</p>
+<p>key</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x13572468, 0xA1B2C3D4, 0x0BADF00D,0x55AA33CC, 0x31415926, 0x27182818</code></pre></div>
+<p>靶子</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x7D,0xE5,0x74,0xDB,0x26,0x51,0xBA,0xAE,
+0x8B,0x8F,0x88,0x99,0xF2,0xFC,0xED,0x5C,
+0xDA,0x21,0xE1,0xB4,0x0F,0xA3,0xFF,0xF1</code></pre></div>
+<p>还原的加密逻辑：（先说明一下x86 的 mov 是"小端读"，高位字节放高地址数据）<strong>这只是为便于理解程序</strong></p>
+<div class="code-wrap"><div class="code-head"><span class="lang">py</span></div><pre class="code"><code>KEY = [0x13572468, 0xA1B2C3D4, 0x0BADF00D,
+       0x55AA33CC, 0x31415926, 0x27182818]     
+CIPHER=[0x7D,0xE5,0x74,0xDB,0x26,0x51,0xBA,0xAE,
+        0x8B,0x8F,0x88,0x99,0xF2,0xFC,0xED,0x5C,
+        0xDA,0x21,0xE1,0xB4,0x0F,0xA3,0xFF,0xF1]
+
+def ROL(x, n):
+    x &amp;= 0xFFFFFFFF          # 只保留低 32 位防止溢出
+    return ((x &lt;&lt; n) | (x &gt;&gt; (32 - n))) &amp; 0xFFFFFFFF
+
+def round (block,base):
+    v0 = int.from_bytes(block[0:4], &quot;little&quot;)   #（这是block的前4个字节，转换为整数）
+    v1 = int.from_bytes(block[4:8], &quot;little&quot;)   #（这是block的后4个字节，转换为整数）
+
+    for k in (0,1):
+        key=KEY[base+k]
+        t=ROL((v1+key), 5)  #汇编中把前四个字节由低地址放到了高地址，后四个放到了低地址。后面的循环移位使用的是低地址数据
+        v0=v1
+        v1=t^key^v0 &amp; 0xFFFFFFFF
+    return v0.to_bytes(4, &quot;little&quot;) + v1.to_bytes(4, &quot;little&quot;)
+
+def main():
+    my = bytearray(24)             #这里假设我放的是24个字节的明文
+    for i in range(3):
+        for j in range(3):
+            my[(j&lt;&lt;3):(j&lt;&lt;3)+8] = round(my[(j&lt;&lt;3):(j&lt;&lt;3)+8], i*2)  #每次循环处理8个字节</code></pre></div>
+<p>额啊，终于把加密逻辑还原出来了</p>
+<p>然后是解密逻辑：</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">py</span></div><pre class="code"><code>KEY = [0x13572468, 0xA1B2C3D4, 0x0BADF00D,
+       0x55AA33CC, 0x31415926, 0x27182818]     
+CIPHER=[0x7D,0xE5,0x74,0xDB,0x26,0x51,0xBA,0xAE,
+        0x8B,0x8F,0x88,0x99,0xF2,0xFC,0xED,0x5C,
+        0xDA,0x21,0xE1,0xB4,0x0F,0xA3,0xFF,0xF1]
+
+def ROL(x, n):
+     x &amp;= 0xFFFFFFFF          # 只保留低 32 位防止溢出
+     return ((x &lt;&lt; n) | (x &gt;&gt; (32 - n))) &amp; 0xFFFFFFFF
+
+def re_round (block,base):
+    v0 = int.from_bytes(block[0:4], &quot;little&quot;)   #这是加密后的值
+    v1 = int.from_bytes(block[4:8], &quot;little&quot;)   #这是加密后的值
+   
+    for k in (1,0):
+         key = KEY[base + k]
+         t=ROL((v0+key), 5)
+         v0,v1=v1^key^t,v0
+    return v0.to_bytes(4, &quot;little&quot;) + v1.to_bytes(4, &quot;little&quot;)
+
+def decrypt():
+    buf = bytearray(CIPHER)                    # 输入换成密文
+    for i in reversed(range(3)):               # 外层倒序：i = 2, 1, 0
+        for j in range(3):                    
+            off = 8 * j
+            buf[off:off+8] = re_round(bytes(buf[off:off+8]), 2 * i)
+    return bytes(buf)
+flag = decrypt()
+print(&quot;flag{&quot; + flag.decode() + &quot;}&quot;)</code></pre></div>
+<p>只要把最外层循环和round逆向过来就好了</p>
+<p>得到</p>
+<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>flag{except10ns_are_the_path!}</code></pre></div>
+<hr>
+<p>ps：<del>最喜欢汇编了.....嘿嘿嘿....（晕厥）...</del></p>
+<h3 id="关联知识">关联知识<a class="anchor" href="#关联知识" aria-label="本节链接">#</a></h3>
+<ul><li><a class="xlink" href="../notes/asm-basics.html">汇编语言</a>。复习 C++ 抛出异常后，控制流怎样沿调用栈寻找处理代码。</li></ul>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#一，黑盒分析">一，黑盒分析</a></li><li class="lvl-3"><a href="#二，die扫描">二，die扫描</a></li><li class="lvl-3"><a href="#三，ida分析">三，ida分析</a></li><li class="lvl-3"><a href="#关联知识">关联知识</a></li></ul></nav>
+  </div>
+</article>
+<section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="../notes/asm-basics.html">汇编语言</a></h3><p class="muted small">寄存器、Intel 与 AT&amp;T 语法、操作数与寻址、常用指令、栈与标志位。</p></li></ul></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
