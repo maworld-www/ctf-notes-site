@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html">按内容预览</a>
       <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -53,16 +55,16 @@
 <h3 id="2.在Linux中运行">2.在Linux中运行<a class="anchor" href="#2.在Linux中运行" aria-label="本节链接">#</a></h3>
 <h4 id="1.再次进行静态信息收集">1.再次进行静态信息收集<a class="anchor" href="#1.再次进行静态信息收集" aria-label="本节链接">#</a></h4>
 <p>执行</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>file challenge</code></pre></div>
+<div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>file challenge</code></pre></div>
 <p>得到结果是</p>
 <p><figure class="fig"><img src="../assets/img/manbo-1/2.png" alt="曼波2" loading="lazy"><figcaption>曼波2</figcaption></figure></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>challenge: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=4c8ea994d4c0fd99e54c605fbe7418597bde9112, for GNU/Linux 3.2.0, stripped</code></pre></div>
+<div class="code-wrap" id="code-2" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>challenge: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=4c8ea994d4c0fd99e54c605fbe7418597bde9112, for GNU/Linux 3.2.0, stripped</code></pre></div>
 <p><strong>说明：</strong><code>stripped</code>说明符号/调试信息/函数名已经被删除，<code>pie executable</code>说明程序每次运行加载地址是随机的，没有固定地址对GDB下断点有影响（不能写固定地址）<code>dynamically linked</code>说明程序在运行时会动态调用系统的c标准库。</p>
 <hr>
 <p>执行</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>strings ./challenge</code></pre></div>
+<div class="code-wrap" id="code-3" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>strings ./challenge</code></pre></div>
 <p>结果为</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>/lib64/ld-linux-x86-64.so.2
+<div class="code-wrap code-long" id="code-4" data-lines="53" data-collapsed="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">53 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-4" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>/lib64/ld-linux-x86-64.so.2
 __cxa_finalize
 __libc_start_main
 puts
@@ -121,7 +123,7 @@ GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
 <p><strong>猜测</strong>如果我在这里下断点，是否可以得到flag？</p>
 <h4 id="2.动态调试">2.动态调试<a class="anchor" href="#2.动态调试" aria-label="本节链接">#</a></h4>
 <p>启动gdb后输入</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>break memcmp
+<div class="code-wrap" id="code-5" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>break memcmp
 run</code></pre></div>
 <p>发现gdb被系统拦截了？？？</p>
 <p>输入c继续执行（ds教的）</p>
@@ -135,7 +137,7 @@ run</code></pre></div>
 <h4 id="3.再次尝试，试图试错找到正确大小">3.再次尝试，试图试错找到正确大小<a class="anchor" href="#3.再次尝试，试图试错找到正确大小" aria-label="本节链接">#</a></h4>
 <p>不断试错，最终确定当输入30个字节时可以正常进入断点。</p>
 <p>我输入30个a，以下输出结果只保留了寄存器部分</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>
+<div class="code-wrap" id="code-6" data-lines="19"><div class="code-head"><span class="lang">text</span><span class="code-lines">19 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>
 ─────────────────────────────────[ REGISTERS / show-flags off / show-compact-regs off ]──────────────────────────────────
 *RAX  0x7fffffffdc50 ◂— 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
 *RBX  0
@@ -158,10 +160,10 @@ run</code></pre></div>
 <p>我们发现我的输入结果被放到了<code>RDI</code>中，同时程序从内存中取出字符串<code>falg{</code>放到<code>RSI</code>中，并且将<code>5</code>放到了<code>RDX</code>中<strong>（确信，在<code>memcmp</code>过程中有完整flag的产生）</strong></p>
 <blockquote><p><mark>在x86-64中汇编中，当Linux中的程序调用一个函数时，<strong>前 6 个参数依次存放在 RDI、RSI、RDX、RCX、R8、R9 寄存器中</strong>。</mark></p><ul><li><code>memcmp</code> 函数在 C 语言中的原型是：<code>int memcmp(const void *s1, const void *s2, size_t n);</code></li><li>它刚好有 3 个参数，所以：</li></ul><p>  - 第 1 个参数 <code>s1</code> 放在 <strong>RDI</strong>（你的输入）   - 第 2 个参数 <code>s2</code> 放在 <strong>RSI</strong>（程序固定的字符串）   - 第 3 个参数 <code>n</code> 放在 <strong>RDX</strong>（比较长度）</p></blockquote>
 <p>所以这个过程就是把我输入部分的前5个字节与内存中原本的字符串进行比较，等价于</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>memcmp(你的输入, &quot;flag{&quot;, 5);</code></pre></div>
+<div class="code-wrap" id="code-7" data-lines="1"><div class="code-head"><span class="lang">c</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>memcmp(你的输入, &quot;flag{&quot;, 5);</code></pre></div>
 <p>现在我再次运行，并且输入<code>flag{aaaaaaaaaaaaaaaaaaaaaaaa}</code>绕过第一个检查，观察第二个检查的状态</p>
 <p><strong>寄存器部分</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>
+<div class="code-wrap" id="code-8" data-lines="19"><div class="code-head"><span class="lang">text</span><span class="code-lines">19 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>
 ───────────────────────────────────────────────[ REGISTERS / show-flags off / show-compact-regs off ]────────────────────────────────────────────────
 *RAX  0x7fffffffdca0 ◂— 0x19141aa093a702dd
  RBX  0
@@ -185,14 +187,14 @@ run</code></pre></div>
 <p>现在尝试打印出<code>RSI</code>中加密后的密文</p>
 <h4 id="4.打印出密文">4.打印出密文<a class="anchor" href="#4.打印出密文" aria-label="本节链接">#</a></h4>
 <p>输入</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>x/24x $rdi
+<div class="code-wrap" id="code-9" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>x/24x $rdi
 x/24x $rsi</code></pre></div>
 <p>得到</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x7fffffffdca0:	0xdd	0x02	0xa7	0x93	0xa0	0x1a	0x14	0x19
+<div class="code-wrap" id="code-10" data-lines="3"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>0x7fffffffdca0:	0xdd	0x02	0xa7	0x93	0xa0	0x1a	0x14	0x19
 0x7fffffffdca8:	0x2e	0xa0	0xb1	0xd8	0xd7	0xaf	0x44	0x01
 0x7fffffffdcb0:	0xb4	0x9e	0x25	0x4e	0x73	0x68	0xec	0xf3</code></pre></div>
 <p>和</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x555555556080:	0xc1	0x1e	0x8d	0x13	0x20	0x02	0xbe	0x07
+<div class="code-wrap" id="code-11" data-lines="3"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>0x555555556080:	0xc1	0x1e	0x8d	0x13	0x20	0x02	0xbe	0x07
 0x555555556088:	0x28	0x02	0xcd	0xdc	0xd7	0x85	0x38	0x27
 0x555555556090:	0x9c	0x80	0x01	0x32	0x73	0x42	0x90	0xf5</code></pre></div>
 <blockquote><p>我输入了24个a，它加密后存在<code>rdi</code>中的不是同一个，说明不是异或加密</p></blockquote>
@@ -207,10 +209,10 @@ x/24x $rsi</code></pre></div>
 <p>在这两个图片中，程序再跳入<code>memcmp</code>后，<code>RDI</code>中的数据立马发生了加密。对比两者的汇编代码，发现 第二张图片是第一张图片中指令跳转到<code>0x555555555526</code>后的结果。<strong>由于</strong>输入了 <code>ni</code></p>
 <blockquote><p>GDB 会把 <code>call 0x555555555526</code> 当作一条完整的指令执行掉，所以程序瞬间跳进了 <code>0x555555555526</code> 这个函数，而这个函数内部一定调用了 <code>memcmp</code>（因为之前 <code>strings</code> 找到了它）</p><p>因为在 <code>memcmp</code> 处下过断点，程序一跑到这里就暂停了。此时，我的的 <code>RIP</code>（命令指针） 变成了 <code>0x7ffff7da73c0</code>，这是 <strong>libc 动态链接库</strong>里 <code>memcmp</code> 函数的地址，完全跳出了 <code>challenge</code> 程序本身的范围。反汇编窗口自然就变成了展示 <code>__memcmp_evex_movbe</code> 的代码，而不是 <code>0x555555555526</code> 的代码。</p></blockquote>
 <p>所以，为了看到具体的加密逻辑，我们输入</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>x/40i 0x555555555526</code></pre></div>
+<div class="code-wrap" id="code-12" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>x/40i 0x555555555526</code></pre></div>
 <blockquote><p>因为函数名字被stripped了，所以不能通过反汇编函数，所以采用从目标地址开始反汇编40条指令，观察他的加密逻辑</p></blockquote>
 <p><strong>结果是</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x555555555526:	endbr64
+<div class="code-wrap code-long" id="code-13" data-lines="40" data-collapsed="1"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">40 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-13" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>0x555555555526:	endbr64
    0x55555555552a:	push   rbp
    0x55555555552b:	mov    rbp,rsp
    0x55555555552e:	sub    rsp,0x30
@@ -251,13 +253,13 @@ x/24x $rsi</code></pre></div>
    0x5555555555bb:	call   0x555555555325
    0x5555555555c0:	lea    rax,[rbp-0x20]</code></pre></div>
 <p>其中加密逻辑是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code> 0x555555555545:	lea    rdx,[rbp-0x20]
+<div class="code-wrap" id="code-14" data-lines="5"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code> 0x555555555545:	lea    rdx,[rbp-0x20]
    0x555555555549:	mov    rax,QWORD PTR [rbp-0x28]
    0x55555555554d:	mov    rsi,rdx
    0x555555555550:	mov    rdi,rax
    0x555555555553:	call   0x555555555441</code></pre></div>
 <p>比较逻辑是（由下面判断上面是加密逻辑）</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code> 0x555555555558:	lea    rax,[rbp-0x20]
+<div class="code-wrap" id="code-15" data-lines="6"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-15">复制</button></span></div><pre class="code"><code> 0x555555555558:	lea    rax,[rbp-0x20]
    0x55555555555c:	mov    edx,0x18
    0x555555555561:	lea    rcx,[rip+0xb18]        # 0x555555556080
    0x555555555568:	mov    rsi,rcx
@@ -267,7 +269,7 @@ x/24x $rsi</code></pre></div>
 <hr>
 <p><strong>真正的加密逻辑</strong></p>
 <p>跳转反汇编后得到核心加密逻辑</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code> 0x555555555445:	push   rbp
+<div class="code-wrap code-long" id="code-16" data-lines="36" data-collapsed="1"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">36 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-16">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-16" aria-expanded="false">展开全部</button></span></div><pre class="code"><code> 0x555555555445:	push   rbp
    0x555555555446:	mov    rbp,rsp
    0x555555555449:	sub    rsp,0x40
    0x55555555544d:	mov    QWORD PTR [rbp-0x38],rdi
@@ -304,7 +306,7 @@ x/24x $rsi</code></pre></div>
    0x5555555554b8:	mov    DWORD PTR [rbp-0x24],0x0
    0x5555555554bf:	jmp    0x555555555509</code></pre></div>
 <p>其中<strong>初步准备是</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x555555555441: endbr64
+<div class="code-wrap" id="code-17" data-lines="9"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">9 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-17">复制</button></span></div><pre class="code"><code>0x555555555441: endbr64
 0x555555555445: push   rbp
 0x555555555446: mov    rbp,rsp
 0x555555555449: sub    rsp,0x40
@@ -314,22 +316,22 @@ x/24x $rsi</code></pre></div>
 0x55555555545e: mov    QWORD PTR [rbp-0x8],rax
 0x555555555462: xor    eax,eax</code></pre></div>
 <p>开辟内存空间，并且进行栈保护</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x555555555464: mov    DWORD PTR [rbp-0x28],0x0  # 初始化循环变量 i = 0。存放在栈的 [rbp-0x28]
+<div class="code-wrap" id="code-18" data-lines="2"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-18">复制</button></span></div><pre class="code"><code>0x555555555464: mov    DWORD PTR [rbp-0x28],0x0  # 初始化循环变量 i = 0。存放在栈的 [rbp-0x28]
 0x55555555546b: jmp    0x5555555554b2           </code></pre></div>
 <p>接着是<strong>核心部分</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x55555555546d: mov    eax,DWORD PTR [rbp-0x28]  # 把 i 放入 eax
+<div class="code-wrap" id="code-19" data-lines="5"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-19">复制</button></span></div><pre class="code"><code>0x55555555546d: mov    eax,DWORD PTR [rbp-0x28]  # 把 i 放入 eax
 0x555555555470: movsxd rdx,eax                   # 将 32位的 i 扩展为 64位，存入 rdx
 0x555555555473: mov    rax,QWORD PTR [rbp-0x38]  # 取出输入字符串的起始地址
 0x555555555477: add    rax,rdx                   # 起始地址 + i，找到第 i 个字符的地址
 0x55555555547a: movzx  ecx,BYTE PTR [rax]        # 取出你输入的第 i 个字符（单字节），存入 ecx。</code></pre></div>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x55555555547d: mov    eax,DWORD PTR [rbp-0x28]  # 把 i 放入 eax
+<div class="code-wrap" id="code-20" data-lines="4"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-20">复制</button></span></div><pre class="code"><code>0x55555555547d: mov    eax,DWORD PTR [rbp-0x28]  # 把 i 放入 eax
 0x555555555480: cdqe                             # 再次扩展为 64位
 0x555555555482: lea    rdx,[rip+0x2b97]          # 获取地址 0x555555558020，这就是密钥字符串的起始地址
 0x555555555489: movzx  eax,BYTE PTR [rax+rdx*1]  # 取出密钥的第 i 个字符，存入 eax。记为 key[i]</code></pre></div>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x55555555548d: xor    eax,ecx                   # eax = key[i] ^ input[i]
+<div class="code-wrap" id="code-21" data-lines="2"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-21">复制</button></span></div><pre class="code"><code>0x55555555548d: xor    eax,ecx                   # eax = key[i] ^ input[i]
 0x55555555548f: mov    BYTE PTR [rbp-0x29],al    # 把这个异或结果x存到栈上的临时变量 [rbp-0x29]</code></pre></div>
 <p>最后是<strong>第二次加密：移位</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x555555555492: movzx  eax,BYTE PTR [rbp-0x29]   # 取出刚才算出的 x
+<div class="code-wrap" id="code-22" data-lines="7"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-22">复制</button></span></div><pre class="code"><code>0x555555555492: movzx  eax,BYTE PTR [rbp-0x29]   # 取出刚才算出的 x
 0x555555555496: add    eax,eax                   # x = x + x，相当于左移1位 (x &lt;&lt; 1)
 0x555555555498: mov    edx,eax                   # 把左移后的值备份到 edx
 0x55555555549a: movzx  eax,BYTE PTR [rbp-0x29]   # 再次取出 x
@@ -338,11 +340,11 @@ x/24x $rsi</code></pre></div>
 0x5555555554a3: mov    edx,eax                   # 结果放入 edx</code></pre></div>
 <p>这里就是 <strong>8位循环左移</strong></p>
 <blockquote><p>举个例子：假设 <code>x = 10110010</code>。</p><p><code>x &lt;&lt; 1</code> 变成 <code>01100100</code>。</p><p><code>x &gt;&gt; 7</code> 提取出原本的最高位 <code>1</code>。</p><p>两者 OR 一下，变成 <code>01100101</code>。原本的最高位跑到了最低位。 记最终结果为 <code>enc = ROL1(x)</code>。</p></blockquote>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x5555555554a5: mov    eax,DWORD PTR [rbp-0x28]  # 取出 i
+<div class="code-wrap" id="code-23" data-lines="4"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-23">复制</button></span></div><pre class="code"><code>0x5555555554a5: mov    eax,DWORD PTR [rbp-0x28]  # 取出 i
 0x5555555554a8: cdqe
 0x5555555554aa: mov    BYTE PTR [rbp+rax*1-0x20],dl  # 把加密后的结果 enc 写入输出缓冲区
 0x5555555554ae: add    DWORD PTR [rbp-0x28],0x1      # i++</code></pre></div>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x5555555554b2: cmp    DWORD PTR [rbp-0x28],0x17     # 比较 i 和 0x17 (十进制 23)
+<div class="code-wrap" id="code-24" data-lines="2"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-24">复制</button></span></div><pre class="code"><code>0x5555555554b2: cmp    DWORD PTR [rbp-0x28],0x17     # 比较 i 和 0x17 (十进制 23)
 0x5555555554b6: jle    0x55555555546d                # 如果 i &lt;= 23，跳回循环开头</code></pre></div>
 <p><del>我快死了（bushi）为什么要给我看这么多汇编语言</del></p>
 <hr>
@@ -358,20 +360,20 @@ x/24x $rsi</code></pre></div>
 <h4 id="6.正式解密">6.正式解密<a class="anchor" href="#6.正式解密" aria-label="本节链接">#</a></h4>
 <p><strong>提取24个字节的密钥</strong></p>
 <p>输入</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>x/24xb 0x555555558020</code></pre></div>
+<div class="code-wrap" id="code-25" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-25">复制</button></span></div><pre class="code"><code>x/24xb 0x555555558020</code></pre></div>
 <p>得到</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x555555558020:	0x6c	0x6b	0xed	0x76	0x31	0xb9	0x0d	0x8a
+<div class="code-wrap" id="code-26" data-lines="4"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-26">复制</button></span></div><pre class="code"><code>0x555555558020:	0x6c	0x6b	0xed	0x76	0x31	0xb9	0x0d	0x8a
 0x555555558028:	0xb6	0x43	0xe1	0x3b	0x2e	0xf3	0x46	0xd8
 0x555555558030:	0x55	0x17	0x98	0x8f	0x60	0xb2	0xa8	0x31
 </code></pre></div>
 <p><strong>提取目标密文</strong>(其实就是上面的rsi指向的内容)</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x555555556080:	0xc1	0x1e	0x8d	0x13	0x20	0x02	0xbe	0x07
+<div class="code-wrap" id="code-27" data-lines="3"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-27">复制</button></span></div><pre class="code"><code>0x555555556080:	0xc1	0x1e	0x8d	0x13	0x20	0x02	0xbe	0x07
 0x555555556088:	0x28	0x02	0xcd	0xdc	0xd7	0x85	0x38	0x27
 0x555555556090:	0x9c	0x80	0x01	0x32	0x73	0x42	0x90	0xf5</code></pre></div>
 <p>脚本解密后<strong>发现乱码</strong>，回顾整个过程，key和密文没有问题，可能汇编中还藏着信息？</p>
 <hr>
 <p>7.再次看加密汇编中后面的部分，以下是60个命令行</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x555555555441:	endbr64
+<div class="code-wrap code-long" id="code-28" data-lines="60" data-collapsed="1"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">60 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-28">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-28" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>0x555555555441:	endbr64
    0x555555555445:	push   rbp
    0x555555555446:	mov    rbp,rsp
    0x555555555449:	sub    rsp,0x40
@@ -432,14 +434,14 @@ x/24x $rsi</code></pre></div>
    0x5555555554fe:	movzx  eax,BYTE PTR [rbp+rax*1-0x20]
    0x555555555503:	mov    BYTE PTR [rcx],al</code></pre></div>
 <p>我们从上一次分析之后开始。<strong>（0x5555555554b8 开始）</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x5555555554b8: mov    DWORD PTR [rbp-0x24],0x0  # 初始化循环变量 j = 0
+<div class="code-wrap" id="code-29" data-lines="2"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-29">复制</button></span></div><pre class="code"><code>0x5555555554b8: mov    DWORD PTR [rbp-0x24],0x0  # 初始化循环变量 j = 0
 0x5555555554bf: jmp    0x555555555509            # 跳去检查循环条件 </code></pre></div>
 <p><strong>进入循环体：</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x5555555554c1: mov    eax,DWORD PTR [rbp-0x24]  # eax = j
+<div class="code-wrap" id="code-30" data-lines="2"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-30">复制</button></span></div><pre class="code"><code>0x5555555554c1: mov    eax,DWORD PTR [rbp-0x24]  # eax = j
 0x5555555554c4: lea    ecx,[rax+0x13]            # ecx = j + 0x13 (也就是 j + 19)</code></pre></div>
 <p><strong>也就是说它计算了<code>j + 19</code>。</strong></p>
 <p>接下来是一段<strong>极其经典的编译器魔数除法优化</strong>，目的是计算 <code>(j + 19) % 24</code>（模运算）。编译器不用 <code>div</code> 指令，而是用乘法、移位和减法来加速：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x5555555554c7: movsxd rax,ecx
+<div class="code-wrap" id="code-31" data-lines="14"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">14 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-31">复制</button></span></div><pre class="code"><code>0x5555555554c7: movsxd rax,ecx
 0x5555555554ca: imul   rax,rax,0x2aaaaaab        # 魔法乘法，相当于除以 24 的前置操作
 0x5555555554d1: shr    rax,0x20
 0x5555555554d5: sar    eax,0x2
@@ -455,7 +457,7 @@ x/24x $rsi</code></pre></div>
 0x5555555554ea: sub    ecx,eax                   # ecx = (j + 19) - 商 * 24 = (j + 19) % 24</code></pre></div>
 <p>经过这一系列操作，<code>ecx</code> 里的值变成了 <code>(j + 19) % 24</code>，也就是<strong>源索引</strong>。</p>
 <p>然后进行<strong>数据搬运：</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>0x5555555554ec: mov    edx,ecx                   # edx = 源索引 (j + 19) % 24
+<div class="code-wrap" id="code-32" data-lines="8"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">8 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-32">复制</button></span></div><pre class="code"><code>0x5555555554ec: mov    edx,ecx                   # edx = 源索引 (j + 19) % 24
 0x5555555554ee: mov    eax,DWORD PTR [rbp-0x24]  # eax = j (目标索引)
 0x5555555554f1: movsxd rcx,eax
 0x5555555554f4: mov    rax,QWORD PTR [rbp-0x40]  # 取出目标数组（装最终结果的盒子）的地址
@@ -464,12 +466,12 @@ x/24x $rsi</code></pre></div>
 0x5555555554fe: movzx  eax,BYTE PTR [rbp+rax*1-0x20] # 从临时数组里取出第 (j+19)%24 个元素
 0x555555555503: mov    BYTE PTR [rcx],al         # 放入目标数组的第 j 个位置</code></pre></div>
 <p>这段汇编的 C 语言等价逻辑是：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>for (int j = 0; j &lt; 24; j++) {
+<div class="code-wrap" id="code-33" data-lines="3"><div class="code-head"><span class="lang">c</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-33">复制</button></span></div><pre class="code"><code>for (int j = 0; j &lt; 24; j++) {
     dest[j] = tmp[(j + 19) % 24];
 }</code></pre></div>
 <p>也就是说，<strong>它把加密后的结果数组向左循环位移了 19 个位置</strong>。 （原来在索引 19 的元素，现在跑到了索引 0；索引 0 的元素跑到了 5，以此类推）。</p>
 <p>现在手动把密文移动会第二次加密后的位置重新导入</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">python</span></div><pre class="code"><code>cipher = [                         #密文数据
+<div class="code-wrap" id="code-34" data-lines="19"><div class="code-head"><span class="lang">python</span><span class="code-lines">19 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-34">复制</button></span></div><pre class="code"><code>cipher = [                         #密文数据
     0x02, 0xbe, 0x07, 0x28, 0x02, 0xcd, 
     0xdc, 0xd7, 0x85, 0x38, 0x27, 0x9c, 
     0x80, 0x01, 0x32, 0x73, 0x42, 0x90, 
@@ -489,7 +491,7 @@ for i in range(24):
     flag_inner += chr(plain_char)
 print(&quot;flag{&quot; + flag_inner + &quot;}&quot;)</code></pre></div>
 <p>得到flag</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>flag{m4nb0_cat_runs_at_boot!!}</code></pre></div>
+<div class="code-wrap" id="code-35" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-35">复制</button></span></div><pre class="code"><code>flag{m4nb0_cat_runs_at_boot!!}</code></pre></div>
 <h3 id="关联知识">关联知识<a class="anchor" href="#关联知识" aria-label="本节链接">#</a></h3>
 <ul><li><a class="xlink" href="../notes/gdb-basics.html">GDB 基础调试</a>。对照断点、单步和寄存器查看，理解题解是怎样记录程序运行状态的。</li></ul>
     </div>
@@ -497,6 +499,7 @@ print(&quot;flag{&quot; + flag_inner + &quot;}&quot;)</code></pre></div>
   </div>
 </article>
 <section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="../notes/gdb-basics.html">GDB 基础调试</a></h3><p class="muted small">启动运行、断点管理、单步与流程控制、寄存器/内存/栈查看。</p></li></ul></section>
+
 </main>
 <footer class="footer">
   <div class="wrap">

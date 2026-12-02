@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html">按内容预览</a>
       <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -52,12 +54,12 @@
 <p>文件是Windows的PE文件，没有壳。</p>
 <h3 id="二，尝试运行和输出字符串">二，尝试运行和输出字符串<a class="anchor" href="#二，尝试运行和输出字符串" aria-label="本节链接">#</a></h3>
 <p><strong>尝试运行，得到</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">powershell</span></div><pre class="code"><code>Commission receipt:
+<div class="code-wrap" id="code-1" data-lines="3"><div class="code-head"><span class="lang">powershell</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>Commission receipt:
 1
 The marked route is not the real route.</code></pre></div>
 <blockquote><p>1是我的输入,说明内部进行了比较</p></blockquote>
 <p><strong>尝试在cmd里输出字符串</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>!This program cannot be run in DOS mode.
+<div class="code-wrap code-long" id="code-2" data-lines="311" data-collapsed="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">311 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-2" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>!This program cannot be run in DOS mode.
 .text
 `.data
 .rdata
@@ -374,7 +376,7 @@ msvcrt.dll</code></pre></div>
 <p>这是对引用<code>memcmp</code>函数的伪代码，我们可以看到，这串伪代码里执行了输入字符前5个字节的对比判断，</p>
 <blockquote><p><code>if ( sub_1400016D0(&quot;%95s&quot;, Str) != 1 ) return 0;</code>：读取输入，最大95字符。</p><p><code>if ( strlen(Str) != 30 || memcmp(Str, &quot;flag{&quot;, 5u) || Str[29] != 125 ) return 0;</code>：</p><ul><li>强制要求输入<strong>总长度必须是30</strong>。</li><li>前5个字符必须是 <code>flag{</code>。</li><li>第30个字符（下标29）必须是 <code>}</code> (ASCII 125)。</li></ul><p><code>memcpy(a1, &amp;Str[5], 0x18u);</code>：把 <code>flag{</code> 后面、<code>}</code> 前面的 <strong>24个字符</strong>（<code>0x18</code> = 24）提取到参数 <code>a1</code> 中。</p></blockquote>
 <p>由于这段过程没有再调用其他函数对flag内容进行对比，我们猜测真正的对比发生在这段函数前，于是我们查看引用了这个函数的位置。我们得到</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>__int64 sub_140001BF3()
+<div class="code-wrap" id="code-3" data-lines="13"><div class="code-head"><span class="lang">c</span><span class="code-lines">13 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>__int64 sub_140001BF3()
 {
   _BYTE v1[32]; // [rsp+20h] [rbp-20h] BYREF
 
@@ -388,7 +390,7 @@ msvcrt.dll</code></pre></div>
   return 0;
 }</code></pre></div>
 <p>我们发现，在这段代码里出现了成功和从错误的返回结果，也就是说这是最终正确与错误的分支判断。<code>sub_1400017A1</code>是对<code>flag{}</code>的检验，那<code>sub_140001B46</code>就是对flag内容的检验。我们打开这个函数</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>void sub_140001B46()
+<div class="code-wrap" id="code-4" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>void sub_140001B46()
 {
   JUMPOUT(0x140001B5BLL);
 }</code></pre></div>
@@ -396,11 +398,11 @@ msvcrt.dll</code></pre></div>
 <p><figure class="fig"><img src="../assets/img/teyvat-2/3.png" alt="提瓦特3" loading="lazy"><figcaption>提瓦特3</figcaption></figure></p>
 <p>我们发现，失败的原因是<strong>花指令让同一段字节存在「两套都合法的断句方式」，而反汇编器只允许保留一套。IDA 保留了 CPU 实际不走的那一套，于是真正的指令起点落在了已被占用的位置上，建不起来。</strong></p>
 <p><font color="red">什么是花指令？</font></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>jnp  X        ; PF=0 时跳
+<div class="code-wrap" id="code-5" data-lines="2"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>jnp  X        ; PF=0 时跳
 jp   X        ; PF=1 时跳</code></pre></div>
 <blockquote><p>这串指令是互补的，也就是说，无论如何在这里都会发生跳转x，那么夹在这中间的代码就变成<strong>死代码</strong>。这种“跳入指令中间”的做法，导致 IDA 无法正确追踪指令的对齐和栈指针（<code>rsp</code>）的变化。它把后续的字节误判成了无效指令，最终导致反编译崩溃。</p><p>这套东西<strong>对 CPU 完全透明</strong>，CPU 执行得好好的，程序行为 100% 正确。它只骗反汇编器。</p><p><strong>为什么反汇编器会上当？</strong>：IDA 用的是<mark>"递归下降 + 线性扫描"</mark>。它会<strong>两条分支都探索</strong>。当它从"假的那一侧"开始线性解码（比如解出一个 10 字节的 <code>movabs</code>），这个假指令就<strong>覆盖</strong>了真实的指令边界。而 IDA 有一条铁律：<strong>不允许两条指令重叠</strong>。于是它到真入口时就拒绝解码 → 真代码变成一坨看不懂的东西。</p></blockquote>
 <p><strong>花指令的结构可以概括成一句话：</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>真跳转  +  死字节  +  真代码
+<div class="code-wrap" id="code-6" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>真跳转  +  死字节  +  真代码
 （引开）   （迷惑你）  （真正干活）</code></pre></div>
 <p>那么，为了解决这个问题，我们要手动修这串花指令。</p>
 <p><font color="red">怎么修？</font></p>
@@ -408,7 +410,7 @@ jp   X        ; PF=1 时跳</code></pre></div>
 <blockquote><p><strong>IDA 不允许指令重叠。所以要做的是：先把"假的身份"抹掉，再让 IDA 在"真的偏移"上重新建立身份。</strong></p></blockquote>
 <div class="table-wrap"><table><thead><tr><th>操作</th><th>键</th><th>白话意思</th></tr></thead><tbody><tr><td><strong>Undefine</strong></td><td><strong>U</strong></td><td>把 IDA 断错的那个词删掉（"我不承认这儿是个词"）</td></tr><tr><td><strong>Code</strong></td><td><strong>C</strong></td><td>在正确的位置让它重新断一次（"从这儿开始断"）</td></tr></tbody></table></div>
 <p><strong>现在修理</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>1. 鼠标点 0x140001B5A 那一行
+<div class="code-wrap" id="code-7" data-lines="7"><div class="code-head"><span class="lang">text</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>1. 鼠标点 0x140001B5A 那一行
 2. 按 U
 3. 按 G，输入 140001B5B，回车（如果还没有解决再将正确分支这么做）
 4. 按 C
@@ -419,7 +421,7 @@ jp   X        ; PF=1 时跳</code></pre></div>
 <p><figure class="fig"><img src="../assets/img/teyvat-2/4.png" alt="提瓦特4" loading="lazy"><figcaption>提瓦特4</figcaption></figure></p>
 <p><figure class="fig"><img src="../assets/img/teyvat-2/5.png" alt="提瓦特5" loading="lazy"><figcaption>提瓦特5</figcaption></figure></p>
 <p><figure class="fig"><img src="../assets/img/teyvat-2/6.png" alt="提瓦特6" loading="lazy"><figcaption>提瓦特6</figcaption></figure></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>void __fastcall sub_140001B46(__int64 a1)
+<div class="code-wrap" id="code-8" data-lines="12"><div class="code-head"><span class="lang">c</span><span class="code-lines">12 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>void __fastcall sub_140001B46(__int64 a1)
 {
   _BYTE v1[16]; // [rsp+20h] [rbp-30h] BYREF
   _BYTE Buf1[28]; // [rsp+30h] [rbp-20h] BYREF
@@ -433,39 +435,39 @@ jp   X        ; PF=1 时跳</code></pre></div>
   JUMPOUT(0x140001BEDLL);</code></pre></div>
 <p>解释这串代码</p>
 <p><strong>1. 变量声明</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>_BYTE v1[16];   // 一个16字节的数组，用来存放“密钥”
+<div class="code-wrap" id="code-9" data-lines="3"><div class="code-head"><span class="lang">c</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>_BYTE v1[16];   // 一个16字节的数组，用来存放“密钥”
 _BYTE Buf1[28]; // 一个28字节的数组，用来存放经过打乱后的输入数据
 int i;          // 循环计数器</code></pre></div>
 <p><strong>2. 第一层变换：打乱输入顺序</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>for ( i = 0; i &lt;= 23; ++i )
+<div class="code-wrap" id="code-10" data-lines="2"><div class="code-head"><span class="lang">c</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>for ( i = 0; i &lt;= 23; ++i )
     Buf1[i] = *(_BYTE *)(byte_140014070[i] + a1);</code></pre></div>
 <blockquote><p>这是一个循环 24 次的赋值语句。</p><p><code>a1</code> 是你输入的 24 个字符的起始地址（<code>byte_140014070[i]</code> 是一个预先定义好的<strong>打乱表</strong>。假设这个表里的第一个数字是 <code>5</code>，那么它就会去 <code>a1 + 5</code> 的位置，把你输入的<strong>第 6 个字符</strong>（下标从 0 开始）取出来，放到 <code>Buf1</code> 的第一个位置。</p><p>这一步按照 <code>byte_140014070</code> 这个表格的顺序，把你的输入完全打乱了。</p></blockquote>
 <p><strong>3. 第二层变换：生成密钥</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>sub_140001892(v1);</code></pre></div>
+<div class="code-wrap" id="code-11" data-lines="1"><div class="code-head"><span class="lang">c</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>sub_140001892(v1);</code></pre></div>
 <blockquote><p>调用 <code>sub_140001892</code> 函数，并把 <code>v1</code> 作为参数传进去。</p></blockquote>
 <p><strong>4. 第三层变换：加密数据</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>sub_14000191B(Buf1, 24, v1, 16);</code></pre></div>
+<div class="code-wrap" id="code-12" data-lines="1"><div class="code-head"><span class="lang">c</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>sub_14000191B(Buf1, 24, v1, 16);</code></pre></div>
 <blockquote><p>这是一个加密函数，有四个参数：<code>Buf1</code>：要加密的数据（你刚才被洗牌的输入）   <code>24</code>：数据的长度  <code>v1</code>：密钥      <code>16</code>：密钥的长度</p><p>它用刚才生成的 <code>v1</code> 密钥，对 <code>Buf1</code> 进行变换。根据开始的题目分析，这里大概率就是RC4流密码对称加密。</p><p><strong>执行完这一步后，<code>Buf1</code> 里的内容就不再是输入的数据了，而是经过洗牌和加密后的密文。</strong></p></blockquote>
 <p><strong>5. 最终验证：比对暗号</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>memcmp(Buf1, &amp;unk_140014090, 0x18u);</code></pre></div>
+<div class="code-wrap" id="code-13" data-lines="1"><div class="code-head"><span class="lang">c</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button></span></div><pre class="code"><code>memcmp(Buf1, &amp;unk_140014090, 0x18u);</code></pre></div>
 <blockquote><p><code>memcmp</code> 是内存比较函数。</p><p>它把 <code>Buf1</code>（经过所有处理后的结果）和全局变量 <code>unk_140014090</code> 进行比较。</p><p><code>0x18u</code> 是 24，意思是比较 24 个字节</p></blockquote>
 <h3 id="四，拿到密钥和密文">四，拿到密钥和密文<a class="anchor" href="#四，拿到密钥和密文" aria-label="本节链接">#</a></h3>
 <p><strong>看打乱表的数值</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>.rdata:0000000140014070 byte_140014070  db 5, 0Ch, 13h, 2, 9, 10h, 17h, 6, 0Dh, 14h, 3, 0Ah, 11h
+<div class="code-wrap" id="code-14" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code>.rdata:0000000140014070 byte_140014070  db 5, 0Ch, 13h, 2, 9, 10h, 17h, 6, 0Dh, 14h, 3, 0Ah, 11h
 .rdata:0000000140014070                                         ; DATA XREF: sub_140001B46+23↑o
 .rdata:000000014001407D                 db 0, 7, 0Eh, 15h, 4, 0Bh, 12h, 1, 8, 0Fh, 16h, 8 dup(0)</code></pre></div>
 <p>也就是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>vv</code></pre></div>
+<div class="code-wrap" id="code-15" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-15">复制</button></span></div><pre class="code"><code>vv</code></pre></div>
 <hr>
 <p><strong>看目标密文</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x140014090  E4 59 F5 39 61 D6 5C CB D4 95 FA AB 23 B5 3E 31 7D 18 66 A7 DE B8 26 D6</code></pre></div>
+<div class="code-wrap" id="code-16" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-16">复制</button></span></div><pre class="code"><code>0x140014090  E4 59 F5 39 61 D6 5C CB D4 95 FA AB 23 B5 3E 31 7D 18 66 A7 DE B8 26 D6</code></pre></div>
 <hr>
 <p><strong>寻找密钥</strong>（反编译密钥生成部分，发现又有花指令，解决后得到）</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>1. 选中 0x1400018A2 到 0x1400018B1   →  按 U
+<div class="code-wrap" id="code-17" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-17">复制</button></span></div><pre class="code"><code>1. 选中 0x1400018A2 到 0x1400018B1   →  按 U
 2. G → 0x1400018A4   →  按 C     （还有错误，所以重建了这里）
 5. 按 F5</code></pre></div>
 <blockquote><p>解决过程</p></blockquote>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>void __fastcall sub_140001892(__int64 a1)
+<div class="code-wrap" id="code-18" data-lines="10"><div class="code-head"><span class="lang">c</span><span class="code-lines">10 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-18">复制</button></span></div><pre class="code"><code>void __fastcall sub_140001892(__int64 a1)
 {
   int i; // [rsp+Ch] [rbp-4h]
 
@@ -479,14 +481,14 @@ int i;          // 循环计数器</code></pre></div>
 <p>这串代码循环8次，<strong>把 <code>0x140014060</code> 处第 <code>i</code> 个字节取出来，异或 <code>0x36</code>，写到 <code>a1 + i\*2</code> 这个位置，</strong>同时<strong>把 <code>0x140014068</code> 处第 <code>i</code> 个字节取出来，异或 <code>0x36</code>，写到 <code>a1 + i\*2 + 1</code> 这个位置。</strong>。</p>
 <blockquote><p>其中，a1是地址，最前面的<code>*</code>是解引用，就是告诉程序向这个地址写东西，</p></blockquote>
 <p>这串代码就是把<code>	0x140014060</code>按顺序放偶数位，把 <code>0x140014068</code> 按顺序放奇数位。然后进行异或得到密钥</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>byte_140014060  db 70h, 34h, 69h, 6Dh, 30h, 6Eh, 2 dup(21h)
+<div class="code-wrap" id="code-19" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-19">复制</button></span></div><pre class="code"><code>byte_140014060  db 70h, 34h, 69h, 6Dh, 30h, 6Eh, 2 dup(21h)
 byte_140014068  db 72h, 30h, 61h, 64h, 62h, 6Ch, 30h, 6Bh</code></pre></div>
 <p>得到<strong>换位后密钥顺序</strong>（还没有异或）</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x70, 0x72, 0x34, 0x30, 0x69, 0x61, 0x6D, 0x64,
+<div class="code-wrap" id="code-20" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-20">复制</button></span></div><pre class="code"><code>0x70, 0x72, 0x34, 0x30, 0x69, 0x61, 0x6D, 0x64,
 0x30, 0x62, 0x6E, 0x6C, 0x21, 0x30, 0x21, 0x6B</code></pre></div>
 <hr>
 <p><strong>对加密过程进行反编译</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>__int64 __fastcall sub_14000191B(__int64 a1, int a2, __int64 a3, int a4)
+<div class="code-wrap code-long" id="code-21" data-lines="36" data-collapsed="1"><div class="code-head"><span class="lang">c</span><span class="code-lines">36 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-21">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-21" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>__int64 __fastcall sub_14000191B(__int64 a1, int a2, __int64 a3, int a4)
 {
   __int64 result; // rax
   _BYTE v5[258]; // [rsp+0h] [rbp-80h]
@@ -524,14 +526,14 @@ byte_140014068  db 72h, 30h, 61h, 64h, 62h, 6Ch, 30h, 6Bh</code></pre></div>
 }</code></pre></div>
 <p>解释</p>
 <p><strong>首先</strong>，传进这个函数的参数是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>sub_14000191B(Buf1, 24, v1, 16);</code></pre></div>
+<div class="code-wrap" id="code-22" data-lines="1"><div class="code-head"><span class="lang">c</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-22">复制</button></span></div><pre class="code"><code>sub_14000191B(Buf1, 24, v1, 16);</code></pre></div>
 <div class="table-wrap"><table><thead><tr><th>参数</th><th>实际含义</th><th>传进来的值</th></tr></thead><tbody><tr><td><code>a1</code></td><td><strong>要变换的数据的地址</strong></td><td><code>Buf1</code></td></tr><tr><td><code>a2</code></td><td><strong>数据长度</strong></td><td><code>24</code></td></tr><tr><td><code>a3</code></td><td><strong>密钥的地址</strong></td><td><code>v1</code></td></tr><tr><td><code>a4</code></td><td><strong>密钥长度</strong></td><td><code>16</code></td></tr></tbody></table></div>
 <p>前半部分代码是变量声明，我们直接看主要内容</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>  v9 = 0;
+<div class="code-wrap" id="code-23" data-lines="3"><div class="code-head"><span class="lang">c</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-23">复制</button></span></div><pre class="code"><code>  v9 = 0;
   for ( i = 0; i &lt;= 255; ++i )
     v5[i] = i;</code></pre></div>
 <blockquote><p>将前面创建的<code>v5</code> 的数组（即RC4算法的 S 盒），循环把 <code>v5[0]</code> 到 <code>v5[255]</code> 依次赋值为 <code>0</code> 到 <code>255</code>。</p></blockquote>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>  for ( i = 0; i &lt;= 255; ++i )
+<div class="code-wrap" id="code-24" data-lines="7"><div class="code-head"><span class="lang">c</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-24">复制</button></span></div><pre class="code"><code>  for ( i = 0; i &lt;= 255; ++i )
   {
     v9 = (unsigned __int8)(v5[i] + v9 + *(_BYTE *)(i % a4 + a3));
     v6 = v5[i];
@@ -541,7 +543,7 @@ byte_140014068  db 72h, 30h, 61h, 64h, 62h, 6Ch, 30h, 6Bh</code></pre></div>
 <p>这条指令循环 256 次。<code>unsigned __int8</code>表示是8位无符号整型</p>
 <blockquote><p><code>v9 = (unsigned __int8)(v5[i] + v9 +*(_BYTE *)(i % a4 + a3)</code>：从密钥缓冲区 <code>a3</code> 中循环读取一个字节（<code>i % a4</code> 保证不会越界，本题中密钥长度 <code>a4</code> 为 16，所以会循环读取 16 个密钥字节）并且计算出新的<code>v9</code></p><p>然后借助<code>v6</code>来交换 <code>v5[i]</code> 和 <code>v5[v9]</code>的值</p></blockquote>
 <p><strong>作用</strong>：用你提供的密钥（<code>a3</code>）来彻底打乱 S 盒（<code>v5</code>）。经过这个循环，S 盒就变成了一个基于密钥的伪随机序列。</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code> v9 = 0;
+<div class="code-wrap" id="code-25" data-lines="14"><div class="code-head"><span class="lang">c</span><span class="code-lines">14 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-25">复制</button></span></div><pre class="code"><code> v9 = 0;
   i = 0;
   for ( j = 0; ; ++j )
   {
@@ -559,7 +561,7 @@ byte_140014068  db 72h, 30h, 61h, 64h, 62h, 6Ch, 30h, 6Bh</code></pre></div>
 <blockquote><p><code>if ( (int)j &gt;= a2 ) break;</code>：如果 <code>j</code> 达到了数据长度（本题是 24），就结束循环。</p><p><code> i = (unsigned __int8)(i + 1);</code>和<code> v9 = (unsigned __int8)(v5[i] + v9);</code>更新这两个值，并且借助<code>v7</code>进行 <code>v5[i]</code> 和 <code>v5[v9]</code><strong>互换</strong></p><p>最后把生成的密钥流字节与数据缓冲区 <code>a1</code> 中对应的字节进行<strong>异或（XOR）运算</strong>，结果覆盖原数据。</p></blockquote>
 <p><strong>作用</strong>：加密（或解密）数据。由于异或的对称性，如果 <code>a1</code> 是明文，这一步就是加密；如果 <code>a1</code> 是密文，这一步就是解密。</p>
 <h3 id="五，编写解码脚本">五，编写解码脚本<a class="anchor" href="#五，编写解码脚本" aria-label="本节链接">#</a></h3>
-<div class="code-wrap"><div class="code-head"><span class="lang">python</span></div><pre class="code"><code>old_key=[
+<div class="code-wrap code-long" id="code-26" data-lines="40" data-collapsed="1"><div class="code-head"><span class="lang">python</span><span class="code-lines">40 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-26">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-26" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>old_key=[
     0x70, 0x72, 0x34, 0x30, 0x69, 0x61, 0x6D, 0x64,
     0x30, 0x62, 0x6E, 0x6C, 0x21, 0x30, 0x21, 0x6B
         ]
@@ -600,7 +602,7 @@ for i in range(24):
     true_flag +=chr (flag[i])
 print (&quot;flag{&quot;+ true_flag +&quot;}&quot;)</code></pre></div>
 <p>得到</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>flag{tr4v3l_beyond_the_wall!!}</code></pre></div>
+<div class="code-wrap" id="code-27" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-27">复制</button></span></div><pre class="code"><code>flag{tr4v3l_beyond_the_wall!!}</code></pre></div>
 <p>我成了</p>
 <h2 id="考点">考点<a class="anchor" href="#考点" aria-label="本节链接">#</a></h2>
 <p>1，RC4加密与解密</p>
@@ -612,6 +614,7 @@ print (&quot;flag{&quot;+ true_flag +&quot;}&quot;)</code></pre></div>
   </div>
 </article>
 <section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="../notes/asm-basics.html">汇编语言</a></h3><p class="muted small">寄存器、Intel 与 AT&amp;T 语法、操作数与寻址、常用指令、栈与标志位。</p></li></ul></section>
+
 </main>
 <footer class="footer">
   <div class="wrap">

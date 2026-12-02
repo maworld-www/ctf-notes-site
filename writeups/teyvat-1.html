@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html">按内容预览</a>
       <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -46,10 +48,10 @@
 <p>首先这是一个exe文件，题目告诉我说要先运行一下，并且flag为一串有意义的字符串。</p>
 <h3 id="1.试运行">1.试运行<a class="anchor" href="#1.试运行" aria-label="本节链接">#</a></h3>
 <p>在尝试点击文件后发现文件运行后立马关闭，看不到运行结果。于是打开cmd。输入</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">powershell</span></div><pre class="code"><code>cd desktop
+<div class="code-wrap" id="code-1" data-lines="2"><div class="code-head"><span class="lang">powershell</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>cd desktop
 ./teyvat_commission_1.exe</code></pre></div>
 <p>得到结果为</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>Part1: search strings
+<div class="code-wrap" id="code-2" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>Part1: search strings
 Part2: two section names
 Part3: export table hides tail</code></pre></div>
 <p>意思是</p>
@@ -62,7 +64,7 @@ Part3: export table hides tail</code></pre></div>
 <h3 id="3.尝试输出字符串">3.尝试输出字符串<a class="anchor" href="#3.尝试输出字符串" aria-label="本节链接">#</a></h3>
 <p>首先直接在powershell中进行操作，</p>
 <p>打开我的<code>strings.exe</code>存在的目录，输入</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>&quot;&lt;工具目录&gt;\strings.exe&quot; &quot;&lt;样本目录&gt;\teyvat_commission_1.exe&quot;</code></pre></div>
+<div class="code-wrap" id="code-3" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>&quot;&lt;工具目录&gt;\strings.exe&quot; &quot;&lt;样本目录&gt;\teyvat_commission_1.exe&quot;</code></pre></div>
 <p>让strings去输出文件中的字符串。发现存在一个<code>flag{welcome</code>的字符串。<strong>猜测</strong>这是flag的一部分，另一部分根据提示在<strong>导出表中</strong></p>
 <h3 id="4.寻找两个特殊的节区">4.寻找两个特殊的节区<a class="anchor" href="#4.寻找两个特殊的节区" aria-label="本节链接">#</a></h3>
 <p>在文件程序中有很多节区，为了找到这两个特殊的节区，我们应该比较它们的属性，特别是导出表。</p>
@@ -80,7 +82,7 @@ Part3: export table hides tail</code></pre></div>
 <p><figure class="fig"><img src="../assets/img/teyvat-1/4.png" alt="image-20260928110527782" loading="lazy"><figcaption>image-20260928110527782</figcaption></figure></p>
 <p>发现有<code>_wor1d!}</code></p>
 <h3 id="6.结果是">6.结果是<a class="anchor" href="#6.结果是" aria-label="本节链接">#</a></h3>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>flag{welcome_t0_reverse_wor1d!}</code></pre></div>
+<div class="code-wrap" id="code-4" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>flag{welcome_t0_reverse_wor1d!}</code></pre></div>
 <h2 id="考点">考点<a class="anchor" href="#考点" aria-label="本节链接">#</a></h2>
 <p>1.PE文件中区段表（Section Table）的识别和导出表（Export Table）的解析</p>
 <p>2.数据分析和查找能力，对数据的敏感度</p>
@@ -92,6 +94,7 @@ Part3: export table hides tail</code></pre></div>
   </div>
 </article>
 <section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="../notes/windows-pe-basics.html">Windows 逆向基础：从 PE 文件到函数调用</a></h3><p class="muted small">拿到一个 EXE，先看导入、再看导出，最后回到调用点跟参数。</p></li></ul></section>
+
 </main>
 <footer class="footer">
   <div class="wrap">

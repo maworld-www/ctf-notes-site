@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
       <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -47,63 +49,63 @@
 <h3 id="1.文件系统管理：ls-cd-mkdir-rm-mv-cp-pwd">1.文件系统管理：ls cd mkdir rm mv cp pwd<a class="anchor" href="#1.文件系统管理：ls-cd-mkdir-rm-mv-cp-pwd" aria-label="本节链接">#</a></h3>
 <h4 id="ls">ls:<a class="anchor" href="#ls" aria-label="本节链接">#</a></h4>
 <p>查看当前路径下的文件和文件夹  :查看文的详细信息</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>ls -l</code></pre></div>
+<div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>ls -l</code></pre></div>
 <p>查看隐藏文件</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>ls -a</code></pre></div>
+<div class="code-wrap" id="code-2" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>ls -a</code></pre></div>
 <h4 id="cd">cd:<a class="anchor" href="#cd" aria-label="本节链接">#</a></h4>
 <p>跳转路径，绝对路径可跳转到<strong>任意</strong>文件夹下，相对路径只能跳转到<strong>当前文件夹的子文件夹</strong>下,</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>以wsl举例，wsl一般会将windows系统整体挂载在/mnt目录下，如果想从C盘切到D盘应输入绝对路径cd /mnt/d，在桌面文件夹下想访问桌面上的game文件夹可直接用相对路径cd game。
+<div class="code-wrap" id="code-3" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>以wsl举例，wsl一般会将windows系统整体挂载在/mnt目录下，如果想从C盘切到D盘应输入绝对路径cd /mnt/d，在桌面文件夹下想访问桌面上的game文件夹可直接用相对路径cd game。
 cd或cd ~都会让你回到当前用户的家目录,详细位置为/home/user（user是你自己设置的用户名），另外，cd ..会让你退到上一级目录，例如在/mnt/c/user/Desktop执行cd ..会到/mnt/c/user。</code></pre></div>
 <h4 id="mkdir">mkdir:<a class="anchor" href="#mkdir" aria-label="本节链接">#</a></h4>
 <p>新建一个文件夹，<strong>mkdir project</strong>会在当前目录下创建一个名为project的文件夹，如果需要创建套娃式的文件夹则需加上<strong>-p</strong>参数，比如执行mkdir -p project/20260724/data后，在当前目录下会出现project文件夹，project文件夹内有一个20260716文件夹，20260716文件夹内又有一个data文件夹。</p>
 <h4 id="rm">rm:<a class="anchor" href="#rm" aria-label="本节链接">#</a></h4>
 <p>删除指令，与windows不同的是rm没有对应的回收站，删了的东西无法反悔找回，请谨慎使用，常见用法有</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>rm file，删除名为file的单个文件，或是删除mkdir创建的文件夹rm -r project，-r参数是递归的意思，通俗来说就是只要在文件夹里的一律删了，还有-f参数，意思是强制执行，不会向你确认删不删，此命令下有名梗sudo rm -rf /*，意为删除根目录下的所有文件。 人话是你的电脑被删干净了，和蓝屏说我不知道去吧</code></pre></div>
+<div class="code-wrap" id="code-4" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>rm file，删除名为file的单个文件，或是删除mkdir创建的文件夹rm -r project，-r参数是递归的意思，通俗来说就是只要在文件夹里的一律删了，还有-f参数，意思是强制执行，不会向你确认删不删，此命令下有名梗sudo rm -rf /*，意为删除根目录下的所有文件。 人话是你的电脑被删干净了，和蓝屏说我不知道去吧</code></pre></div>
 <h4 id="mv">mv:<a class="anchor" href="#mv" aria-label="本节链接">#</a></h4>
 <p>移动文件，改名卡。可以将文件或文件夹移动到其他文件夹下，也可以将单个文件重命名，</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>移动命令为mv file /path，/path可以是绝对路径，也可以是相对路径，和cd判定一样，但不能空路径，改名用法为mv file1 file2,会将名为file1的文件改名为file2。</code></pre></div>
+<div class="code-wrap" id="code-5" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>移动命令为mv file /path，/path可以是绝对路径，也可以是相对路径，和cd判定一样，但不能空路径，改名用法为mv file1 file2,会将名为file1的文件改名为file2。</code></pre></div>
 <h4 id="cp">cp:<a class="anchor" href="#cp" aria-label="本节链接">#</a></h4>
 <p>复制备份，和mv一样，但cp复制过去的文件<strong>还会在原位置存在</strong>，参数参照rm，<strong><mark>-r</mark>是递归复制，<mark>-f</mark>是强制覆盖</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>用法为cp file /path，备份文件夹cp -rf project /path。</code></pre></div>
+<div class="code-wrap" id="code-6" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>用法为cp file /path，备份文件夹cp -rf project /path。</code></pre></div>
 <h4 id="pwd">pwd:<a class="anchor" href="#pwd" aria-label="本节链接">#</a></h4>
 <p>路痴第一条：进门先看点。pwd可以让你知道你现在在哪个目录下 bash用户一直能看见，zsh用户的Linux的路径中会将家目录显示为~，经常会不知道自己在哪。远程环境入口为/root，输入pwd即可看见/root。</p>
 <h4 id="file：">file：<a class="anchor" href="#file：" aria-label="本节链接">#</a></h4>
-<div class="code-wrap"><div class="code-head"><span class="lang">linux</span></div><pre class="code"><code>file 文件名</code></pre></div>
+<div class="code-wrap" id="code-7" data-lines="1"><div class="code-head"><span class="lang">linux</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>file 文件名</code></pre></div>
 <p>用于<strong>识别文件的类型</strong>。它通过检查文件的<strong>内容</strong>（而不是扩展名）来判断文件到底是什么格式。</p>
 <div class="table-wrap"><table><thead><tr><th>选项</th><th>说明</th></tr></thead><tbody><tr><td><code>-b</code></td><td>只显示类型，不显示文件名</td></tr><tr><td><code>-i</code></td><td>显示 MIME 类型（如 <code>text/plain</code>）</td></tr><tr><td><code>-L</code></td><td>跟随符号链接，显示目标文件的类型</td></tr><tr><td><code>-z</code></td><td>尝试查看压缩文件内部的内容类型</td></tr><tr><td><code>-f 列表文件</code></td><td>批量检查文件中列出的多个文件</td></tr><tr><td><code>--mime-encoding</code></td><td>显示 MIME 编码</td></tr></tbody></table></div>
 <h3 id="2.文件查看与修改：cat-nano-vim-tail-less">2.文件查看与修改：cat nano vim tail less<a class="anchor" href="#2.文件查看与修改：cat-nano-vim-tail-less" aria-label="本节链接">#</a></h3>
 <h4 id="cat">cat:<a class="anchor" href="#cat" aria-label="本节链接">#</a></h4>
 <p>查看，拼接。<strong><mark>cat file1</mark></strong>可查看file1的内容，但如果是大文件会一口气全部输出，体验感极差，建议看到文件大小不对劲就别cat了；<mark><strong>cat file1 file2 > file3</strong></mark>可以将file1和file2全部拼到file3中</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>比如file1中是hello，file2中是world，那么执行命令后你会在file3中看见helloworld</code></pre></div>
+<div class="code-wrap" id="code-8" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>比如file1中是hello，file2中是world，那么执行命令后你会在file3中看见helloworld</code></pre></div>
 <h4 id="nano,vim">nano,vim:<a class="anchor" href="#nano,vim" aria-label="本节链接">#</a></h4>
 <p>都是终端文本编辑器，Windows中在cmd或powershell里输入edit就和在Linux终端输入nano或vim一样，nano更接近edit的操作方式，vim则是独立的操作方式，使用熟练后差别不大。演示视频以vim举例，因为vim操作相对陌生，两者的命令行用法一致，打开文件为</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>vim file</code></pre></div>
+<div class="code-wrap" id="code-9" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>vim file</code></pre></div>
 <p>如果file不存在则会创建一个名为file的新文件,</p>
 <p>nano为<code>ctrl+x然后输入Y确认然后回车</code>,不保存修改则是<code>ctrl+x后输入N</code> vim则是在<strong>英文模式下</strong>先按<code>esc</code>,然后输入<code>:wq</code>保存退出，<code>:q!</code>不保存退出，一定在英文模式下</p>
 <p><strong>另外，vim输入文本需先按一下英文模式的i，在左下角出现-- INSERT --后才能输入。</strong></p>
 <h4 id="tail">tail:<a class="anchor" href="#tail" aria-label="本节链接">#</a></h4>
 <p>可以查看文件尾，对运维感兴趣的可以关注-f,-F参数，两个参数可以<strong>动态追踪</strong>文件尾变化</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>tail file</code></pre></div>
+<div class="code-wrap" id="code-10" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>tail file</code></pre></div>
 <p>可以查看file文件尾部10行的内容，</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>tail -n 20 file或tail -20 file</code></pre></div>
+<div class="code-wrap" id="code-11" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>tail -n 20 file或tail -20 file</code></pre></div>
 <p>均可查看文件尾部20行的内容</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>tail -c n file</code></pre></div>
+<div class="code-wrap" id="code-12" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>tail -c n file</code></pre></div>
 <p>可以查看file文件后n个字节的内容。</p>
 <h4 id="less">less:<a class="anchor" href="#less" aria-label="本节链接">#</a></h4>
 <p>less和cat类似，可以查看文件内容，但<strong>less更适用于打开大文件</strong>,less file会以分页的形式打开file文件，输入q即可退出，如果想知道更多快捷键可输入h查看所有快捷键。cat和less适用于只想浏览文件不需要对文件进行更改的场景。</p>
 <h3 id="3.系统管理：kill-top-ps-uname-su-sudo">3.系统管理：kill top ps uname su sudo<a class="anchor" href="#3.系统管理：kill-top-ps-uname-su-sudo" aria-label="本节链接">#</a></h3>
 <h4 id="kill">kill:<a class="anchor" href="#kill" aria-label="本节链接">#</a></h4>
 <p>应用进程管理，常用是结束某个进程，用法为</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>kill PID</code></pre></div>
+<div class="code-wrap" id="code-13" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button></span></div><pre class="code"><code>kill PID</code></pre></div>
 <p><strong>需搭配ps使用，ps查询进程PID，然后用kill结束。</strong></p>
 <h4 id="top">top:<a class="anchor" href="#top" aria-label="本节链接">#</a></h4>
 <p>交互式的实时进程监控工具，可以<strong>动态显示</strong> CPU、内存、负载和所有运行进程的状态，是 Linux 运维和性能排查的必备命令，直接输入top即可查看运行中的进程占用资源，其他强大的参数用法不再入门讲解涉及，请自行了解。</p>
 <h4 id="ps">ps:<a class="anchor" href="#ps" aria-label="本节链接">#</a></h4>
 <p>查看某一时刻的所有进程的信息</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>常用参数ps aux和ps -ef，前者可查看cpu和内存占用，后者有助于了解当前进程的父进程。</code></pre></div>
+<div class="code-wrap" id="code-14" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code>常用参数ps aux和ps -ef，前者可查看cpu和内存占用，后者有助于了解当前进程的父进程。</code></pre></div>
 <h4 id="uname">uname:<a class="anchor" href="#uname" aria-label="本节链接">#</a></h4>
 <p>获取系统信息。可以用uname快速确认自己正在操作什么操作系统、内核版本、硬件架构。常用参数</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>uname -a</code></pre></div>
+<div class="code-wrap" id="code-15" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-15">复制</button></span></div><pre class="code"><code>uname -a</code></pre></div>
 <p>展示所有系统信息</p>
 <aside class="callout c-tip"><p class="callout-title">架构和内核版本分开看</p><div class="callout-body"><p>只想看机器架构时，用 <code>uname -m</code>。只想看内核发行版本时，用 <code>uname -r</code>。例如 x86_64 表示机器架构，不是 Linux 发行版的名字。</p></div></aside>
 <h4 id="su">su:<a class="anchor" href="#su" aria-label="本节链接">#</a></h4>
@@ -113,79 +115,79 @@ cd或cd ~都会让你回到当前用户的家目录,详细位置为/home/user（
 <h3 id="4.网络相关：ping-dig-nc-ip-curl-wget">4.网络相关：ping dig nc ip curl wget<a class="anchor" href="#4.网络相关：ping-dig-nc-ip-curl-wget" aria-label="本节链接">#</a></h3>
 <h4 id="ping">ping:<a class="anchor" href="#ping" aria-label="本节链接">#</a></h4>
 <p>不知道网能不能用？ping一下看看。如果你怀疑网络不通、服务器宕机或 DNS 解析有问题，ping一下看看往往能给你一点怎么折腾的思路。常用用法有</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>ping 网址   </code></pre></div>
+<div class="code-wrap" id="code-16" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-16">复制</button></span></div><pre class="code"><code>ping 网址   </code></pre></div>
 <p>这里推荐<code>ping baidu.com</code>，好记不错这一块，按<code>ctrl+c</code>结束，或者是用<code>ping -c 4 </code>网址，发四次包后自动停止，-c参数可设置自动发包数量。</p>
 <h4 id="dig">dig:<a class="anchor" href="#dig" aria-label="本节链接">#</a></h4>
 <p>它是 Linux/Unix 系统下最强大的 DNS（Domain Name System，域名系统）查询工具，用于<mark>向 DNS 服务器查询域名的解析记录</mark>。如果用ping排查发现不是网络问题，第二步就可以用dig 网址分析一下DNS解析是不是出问题了。</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>dig +short 网址</code></pre></div>
+<div class="code-wrap" id="code-17" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-17">复制</button></span></div><pre class="code"><code>dig +short 网址</code></pre></div>
 <p>可以直接显示DNS解析后的网站ip地址，或用</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>dig -x ip</code></pre></div>
+<div class="code-wrap" id="code-18" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-18">复制</button></span></div><pre class="code"><code>dig -x ip</code></pre></div>
 <p>反向解析一下你手里的ip地址指向哪个网址。</p>
 <h4 id="nc">nc:<a class="anchor" href="#nc" aria-label="本节链接">#</a></h4>
 <p>后续做题的常用帮手，</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>nc ip 端口号</code></pre></div>
+<div class="code-wrap" id="code-19" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-19">复制</button></span></div><pre class="code"><code>nc ip 端口号</code></pre></div>
 <p>可以快速连接，也是后续做题必用，其他用法自行了解，新手指导不进行讲解。</p>
 <h4 id="ip">ip:<a class="anchor" href="#ip" aria-label="本节链接">#</a></h4>
 <p>ip是 Linux 下一个功能强大的网络配置和显示工具，通过 ip 命令，你可以查看网络接口、IP 地址、路由表、ARP 缓存等信息，并进行配置。例如</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>ip addr show</code></pre></div>
+<div class="code-wrap" id="code-20" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-20">复制</button></span></div><pre class="code"><code>ip addr show</code></pre></div>
 <p>可以查看所有网络接口及其ip地址，新手暂时了解，后期自行折腾的时候会有大用。</p>
 <h4 id="curl">curl:<a class="anchor" href="#curl" aria-label="本节链接">#</a></h4>
 <p>基于 URL 语法在命令行下工作的文件传输工具，支持 HTTP、HTTPS、FTP、SFTP、SMTP 等几十种协议。它被称为命令行下的"浏览器"，是开发、运维、调试中最常用的网络工具之一。常用用法为</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>curl 网址</code></pre></div>
+<div class="code-wrap" id="code-21" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-21">复制</button></span></div><pre class="code"><code>curl 网址</code></pre></div>
 <p> 例如<code>curl baidu.com</code>会返回百度首页的HTML内容。</p>
 <h4 id="wget">wget:<a class="anchor" href="#wget" aria-label="本节链接">#</a></h4>
 <p>想下载但被安全模式制裁？来试试命令行wget,<mark><strong>wget 下载链接</strong></mark>即可下载<mark><strong>，-O参数</strong></mark>可设置下载路径和文件名，<mark><strong>wget -O /path/file </strong></mark>下载链接会将文件以file的文件名存在/path下。</p>
 <h3 id="5.备份压缩：zip-unzip-7z-gzip-gunzip-tar-unrar">5.备份压缩：zip unzip 7z gzip gunzip tar unrar<a class="anchor" href="#5.备份压缩：zip-unzip-7z-gzip-gunzip-tar-unrar" aria-label="本节链接">#</a></h3>
 <h4 id="zip">zip:<a class="anchor" href="#zip" aria-label="本节链接">#</a></h4>
 <p>基础用法zip 压缩包名称 要压缩的文件/目录，可压缩多个文件，例如</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>zip file.zip file1 file2 file3</code></pre></div>
+<div class="code-wrap" id="code-22" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-22">复制</button></span></div><pre class="code"><code>zip file.zip file1 file2 file3</code></pre></div>
 <p>会将file1,file2,file3全部压缩在file.zip里，要压缩整个文件夹则需要添加<mark><strong>-r参数</strong></mark>，</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>zip -r data.zip /path/project/20260716/data/，</code></pre></div>
+<div class="code-wrap" id="code-23" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-23">复制</button></span></div><pre class="code"><code>zip -r data.zip /path/project/20260716/data/，</code></pre></div>
 <p>加密压缩需要添加<mark><strong>-e参数</strong></mark>，</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>zip -e file.zip file</code></pre></div>
+<div class="code-wrap" id="code-24" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-24">复制</button></span></div><pre class="code"><code>zip -e file.zip file</code></pre></div>
 <p>输入密码后就能得到加密压缩包了。</p>
 <h4 id="unzip">unzip:<a class="anchor" href="#unzip" aria-label="本节链接">#</a></h4>
 <p>解压工具，基础用法</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>unzip file.zip</code></pre></div>
+<div class="code-wrap" id="code-25" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-25">复制</button></span></div><pre class="code"><code>unzip file.zip</code></pre></div>
 <p>指定文件夹加<mark><strong>-d,unzip file.zip -d /path</strong></mark>，解压加密文件夹需加<mark><strong>参数-P</strong></mark></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>unzip -P password file.zip</code></pre></div>
+<div class="code-wrap" id="code-26" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-26">复制</button></span></div><pre class="code"><code>unzip -P password file.zip</code></pre></div>
 <p>适用于不显示输入密码的加密zip文件。</p>
 <h4 id="7z">7z:<a class="anchor" href="#7z" aria-label="本节链接">#</a></h4>
 <p>强大轻量的压缩、解压工具，<code>7z a file.7z file</code>压缩文件，<code>7z a file.7z -r /path</code>压缩path文件夹，<code>7z a -ppassword file.7z file</code>可实现加密压缩，也可解压绝大多数压缩格式压缩的文件，<strong>7z x 压缩文件，不知道怎么解压就试试这个吧。</strong></p>
 <h4 id="gzip：">gzip：<a class="anchor" href="#gzip：" aria-label="本节链接">#</a></h4>
 <p>基础用法</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>gzip file.txt</code></pre></div>
+<div class="code-wrap" id="code-27" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-27">复制</button></span></div><pre class="code"><code>gzip file.txt</code></pre></div>
 <p>删除file.txt并生成file.txt.gz，只能压缩单个文件。</p>
 <h4 id="gunzip">gunzip:<a class="anchor" href="#gunzip" aria-label="本节链接">#</a></h4>
 <p>解压gz压缩格式的</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>gunzip file.txt.gz</code></pre></div>
+<div class="code-wrap" id="code-28" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-28">复制</button></span></div><pre class="code"><code>gunzip file.txt.gz</code></pre></div>
 <p>解压出file.txt并删除file.txt.gz，可用7z解压。</p>
 <h4 id="tar">tar:<a class="anchor" href="#tar" aria-label="本节链接">#</a></h4>
 <p>只打包，不压缩。</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>tar -cf file1.tar /path</code></pre></div>
+<div class="code-wrap" id="code-29" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-29">复制</button></span></div><pre class="code"><code>tar -cf file1.tar /path</code></pre></div>
 <p>打包path下的所有文件为file1.tar，多个文件打包为一个，大小和path一样，可添加<mark><strong>-z参数</strong></mark>用gzip压缩算法实现压缩，</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>tar -czf file1.tar.gz /path</code></pre></div>
+<div class="code-wrap" id="code-30" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-30">复制</button></span></div><pre class="code"><code>tar -czf file1.tar.gz /path</code></pre></div>
 <p>对file1.tar进行gzip压缩。</p>
 <h4 id="unrar">unrar:<a class="anchor" href="#unrar" aria-label="本节链接">#</a></h4>
 <p>解压rar压缩格式的文件<code>unrar x file.rar</code>解压文件。</p>
 <h3 id="6.密码学：gpg-openssl">6.密码学：gpg openssl<a class="anchor" href="#6.密码学：gpg-openssl" aria-label="本节链接">#</a></h3>
 <h4 id="gpg">gpg:<a class="anchor" href="#gpg" aria-label="本节链接">#</a></h4>
 <p>简单用法</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>gpg -c file</code></pre></div>
+<div class="code-wrap" id="code-31" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-31">复制</button></span></div><pre class="code"><code>gpg -c file</code></pre></div>
 <p>在弹窗输入密码即可生成加密后的<strong>file.gpg</strong>文件，但原来的file还存在，解压也很简单</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>gpg file.gpg</code></pre></div>
+<div class="code-wrap" id="code-32" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-32">复制</button></span></div><pre class="code"><code>gpg file.gpg</code></pre></div>
 <p>输入密码后就能得到解密后的file，更多用法不在这里演示。</p>
 <h4 id="openssl：">openssl：<a class="anchor" href="#openssl：" aria-label="本节链接">#</a></h4>
 <p>简单用法，加密</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>openssl enc -aes-256-cbc -salt -in file -out file.enc</code></pre></div>
+<div class="code-wrap" id="code-33" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-33">复制</button></span></div><pre class="code"><code>openssl enc -aes-256-cbc -salt -in file -out file.enc</code></pre></div>
 <p><mark><strong>enc参数</strong></mark>是加密/解密操作</p>
 <p><code>-aes-256-cbc</code>是加密算法，<code>-salt</code>是加盐（更安全）</p>
 <p>解密为</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>openssl enc -d -aes-256-cbc -in file.enc -out file</code></pre></div>
+<div class="code-wrap" id="code-34" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-34">复制</button></span></div><pre class="code"><code>openssl enc -d -aes-256-cbc -in file.enc -out file</code></pre></div>
 <h3 id="7.软件包管理">7.软件包管理<a class="anchor" href="#7.软件包管理" aria-label="本节链接">#</a></h3>
 <h4 id="apt：">apt：<a class="anchor" href="#apt：" aria-label="本节链接">#</a></h4>
 <p>本次提供的远程环境是Debian，Debian,Ubuntu,Kali等操作系统是apt包管理器，用 apt update 刷新软件包索引，一般推荐以超级管理员身份运行，即<code>sudo apt update</code>，下载应用则是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>sudo apt install &lt;app-name&gt;</code></pre></div>
+<div class="code-wrap" id="code-35" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-35">复制</button></span></div><pre class="code"><code>sudo apt install &lt;app-name&gt;</code></pre></div>
 <p>远程环境不能联网，无法进行演示操作，各位可以自行配置虚拟机体验orz。其他Linux操作系统有其对应的包管理器，使用时需将apt替换为对应的包管理器。</p>
 <h3 id="8.其他：ssh-env-source-chmod">8.其他：ssh env source chmod<a class="anchor" href="#8.其他：ssh-env-source-chmod" aria-label="本节链接">#</a></h3>
 <h4 id="sshSSHSecure-Shell，安全外壳协议">ssh:SSH（Secure Shell，安全外壳协议）<a class="anchor" href="#sshSSHSecure-Shell，安全外壳协议" aria-label="本节链接">#</a></h4>
@@ -196,7 +198,7 @@ cd或cd ~都会让你回到当前用户的家目录,详细位置为/home/user（
 <p>不需要添加权限，可直接运行脚本，当修改了某个配置文件后可通过<code>source file</code>来激活配置，或<code>source file</code>来直接运行文件。</p>
 <h4 id="chmod">chmod:<a class="anchor" href="#chmod" aria-label="本节链接">#</a></h4>
 <p>修改文件权限，sudo仍发现文件无权运行就可以尝试用chmod修改一下文件权限了，常用</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>chmod +x 可执行文件</code></pre></div>
+<div class="code-wrap" id="code-36" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-36">复制</button></span></div><pre class="code"><code>chmod +x 可执行文件</code></pre></div>
 <p>然后就可以运行文件了。</p>
 <h4 id="strings">strings<a class="anchor" href="#strings" aria-label="本节链接">#</a></h4>
 <p>是 Linux 下常用的二进制分析工具，属于 <code>binutils</code> 工具集。它的主要功能是<strong>从二进制文件或其他非文本文件中提取连续的可打印字符串。</strong>默认情况下，它会输出长度至少为 <strong>4 个字符</strong> 的连续可打印字符序列，每行一个字符串。</p>
@@ -204,6 +206,7 @@ cd或cd ~都会让你回到当前用户的家目录,详细位置为/home/user（
     <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#1.文件系统管理：ls-cd-mkdir-rm-mv-cp-pwd">1.文件系统管理：ls cd mkdir rm mv cp pwd</a></li><li class="lvl-3"><a href="#2.文件查看与修改：cat-nano-vim-tail-less">2.文件查看与修改：cat nano vim tail less</a></li><li class="lvl-3"><a href="#3.系统管理：kill-top-ps-uname-su-sudo">3.系统管理：kill top ps uname su sudo</a></li><li class="lvl-3"><a href="#4.网络相关：ping-dig-nc-ip-curl-wget">4.网络相关：ping dig nc ip curl wget</a></li><li class="lvl-3"><a href="#5.备份压缩：zip-unzip-7z-gzip-gunzip-tar-unrar">5.备份压缩：zip unzip 7z gzip gunzip tar unrar</a></li><li class="lvl-3"><a href="#6.密码学：gpg-openssl">6.密码学：gpg openssl</a></li><li class="lvl-3"><a href="#7.软件包管理">7.软件包管理</a></li><li class="lvl-3"><a href="#8.其他：ssh-env-source-chmod">8.其他：ssh env source chmod</a></li></ul></nav>
   </div>
 </article>
+
 
 </main>
 <footer class="footer">

@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>速查 · 逆向笔记站</title>
+<meta name="description" content="中文 CTF 知识库：按方向与赛事浏览笔记和题解，支持标题、标签与正文搜索，公式与提示框完整渲染。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="catalog.html">知识索引</a>
+      <a href="categories/index.html">按内容预览</a>
+      <a href="events/index.html">按赛事浏览</a>
+      <a href="cheatsheet.html" class="on" aria-current="page">速查</a>
+      <a href="search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<h1>快捷键与命令速查</h1>
+<p class="lede">从现有 Typora / IDA / GDB / Linux 笔记里整理，措辞尽量保留原话；命令可一键复制。环境或来源不明确的条目已标「待确认」。</p>
+
+<section class="panel filters">
+  <div class="filter-row"><span class="filter-label">工具</span>
+    <button class="chip-btn on" type="button" data-cheat-tool="" aria-pressed="true">全部</button>
+    <button class="chip-btn" type="button" data-cheat-tool="Typora" aria-pressed="false">Typora</button><button class="chip-btn" type="button" data-cheat-tool="IDA" aria-pressed="false">IDA</button><button class="chip-btn" type="button" data-cheat-tool="GDB" aria-pressed="false">GDB</button><button class="chip-btn" type="button" data-cheat-tool="Linux" aria-pressed="false">Linux</button>
+  </div>
+  <div class="filter-row"><span class="filter-label">环境</span>
+    <button class="chip-btn on" type="button" data-cheat-env="" aria-pressed="true">全部</button>
+    <button class="chip-btn" type="button" data-cheat-env="通用" aria-pressed="false">通用</button><button class="chip-btn" type="button" data-cheat-env="Linux" aria-pressed="false">Linux</button><button class="chip-btn" type="button" data-cheat-env="Linux（WSL）" aria-pressed="false">Linux（WSL）</button><button class="chip-btn" type="button" data-cheat-env="Windows" aria-pressed="false">Windows</button><button class="chip-btn" type="button" data-cheat-env="待确认" aria-pressed="false">待确认</button>
+  </div>
+  <div class="filter-row"><span class="filter-label">用途</span>
+    <input id="cheat-q" type="search" placeholder="按用途 / 按键 / 命令筛选，例如：断点、F5、upx" autocomplete="off">
+    <span class="muted small" id="cheat-count">共 119 条</span>
+  </div>
+</section>
+
+<div class="table-wrap">
+  <table class="cheat-table">
+    <thead><tr><th>工具</th><th>按键 / 命令</th><th>用途</th><th>环境</th><th>来源章节</th></tr></thead>
+    <tbody id="cheat-body"><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + b 加粗 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + B</kbd></td>
+      <td>加粗</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + i 字体倾斜 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + I</kbd></td>
+      <td>字体倾斜</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + u 下划线 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + U</kbd></td>
+      <td>下划线</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + z 撤销 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + Z</kbd></td>
+      <td>撤销</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + 1~6 多级标题 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + 1~6</kbd></td>
+      <td>多级标题</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + t 创建表格 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + T</kbd></td>
+      <td>创建表格</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + f 搜索 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + F</kbd></td>
+      <td>搜索</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + h 搜索并替换 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + H</kbd></td>
+      <td>搜索并替换</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + k 插入链接 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + K</kbd></td>
+      <td>插入链接<span class="muted small">（本站的 Ctrl+K 也用于全局搜索，冲突时以站点为准）</span></td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + shift + m 插入公式 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + Shift + M</kbd></td>
+      <td>插入公式</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + shift + k 行内代码 / 直接创建代码块 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + Shift + K</kbd></td>
+      <td>行内代码 / 直接创建代码块</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + shift + i 插入图片 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + Shift + I</kbd></td>
+      <td>插入图片</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + shift + q 引用 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + Shift + Q</kbd></td>
+      <td>引用</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + shift + [ 有序列表 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + Shift + [</kbd></td>
+      <td>有序列表</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + shift + ] 无序列表 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + Shift + ]</kbd></td>
+      <td>无序列表</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + shift + l 打开/隐藏侧边目录 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + Shift + L</kbd></td>
+      <td>打开/隐藏侧边目录</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + home / ctrl + end 返回 typora 顶部 / 底部 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + Home / Ctrl + End</kbd></td>
+      <td>返回 Typora 顶部 / 底部</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + l 选中某句话 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + L</kbd></td>
+      <td>选中某句话</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + d 选中某个单词 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + D</kbd></td>
+      <td>选中某个单词</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ctrl + e 选中相同格式的文字 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Ctrl + E</kbd></td>
+      <td>选中相同格式的文字</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora alt + shift + 5 删除线 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Alt + Shift + 5</kbd></td>
+      <td>删除线</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora tab / shift + tab 降级 / 升级快捷键 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Tab / Shift + Tab</kbd></td>
+      <td>降级 / 升级快捷键</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 常用快捷键</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora shift + enter 行间距较小的新行 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>Shift + Enter</kbd></td>
+      <td>行间距较小的新行</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 段落</span></td>
+    </tr><tr data-tool="Typora" data-env="通用" data-kind="key" data-text="typora ``` + 语言名 直接开启代码块（enter 换行，光标下键跳出） 通用">
+      <td class="cheat-tool">Typora</td>
+      <td class="cheat-key"><kbd>``` + 语言名</kbd></td>
+      <td>直接开启代码块（Enter 换行，光标下键跳出）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a> <span class="muted">· 代码块</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida f5 把当前反汇编窗口的内容以函数为单位转换成 c 语言（只能参考，不可全信） 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>F5</kbd></td>
+      <td>把当前反汇编窗口的内容以函数为单位转换成 C 语言（只能参考，不可全信）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 2.伪代码视图</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida shift + f1 打开本地类型窗口，查找程序里声明的数据类型 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Shift + F1</kbd></td>
+      <td>打开本地类型窗口，查找程序里声明的数据类型</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 8.本地类型窗口(Local Type)</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida shift + f12 打开字符串窗口 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Shift + F12</kbd></td>
+      <td>打开字符串窗口</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 9.字符串窗口</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida shift + ; 对光标所在行添加常规注释 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Shift + ;</kbd></td>
+      <td>对光标所在行添加常规注释</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 1.常规注释</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida alt + p 修改函数的具体范围、局部变量区域 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Alt + P</kbd></td>
+      <td>修改函数的具体范围、局部变量区域</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 3.数组操作</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida ctrl + e 在函数窗口选中后修改函数范围 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Ctrl + E</kbd></td>
+      <td>在函数窗口选中后修改函数范围</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 3.数组操作</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida alt + q 把局部变量识别为寄存器变量（或右键选 struct var） 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Alt + Q</kbd></td>
+      <td>把局部变量识别为寄存器变量（或右键选 Struct var）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 1，将局部变量识别为寄存器变量</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida ctrl + f 快速过滤当前列表（strings、functions、imports、exports、names 等列表窗口） 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Ctrl + F</kbd></td>
+      <td>快速过滤当前列表（Strings、Functions、Imports、Exports、Names 等列表窗口）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 搜索类</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida alt + t 文本搜索（反汇编窗口、伪代码窗口等代码视图；从当前位置向后查找） 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Alt + T</kbd></td>
+      <td>文本搜索（反汇编窗口、伪代码窗口等代码视图；从当前位置向后查找）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 搜索类</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida ctrl + t 搜索下一个文本（配合 alt+t 使用） 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Ctrl + T</kbd></td>
+      <td>搜索下一个文本（配合 Alt+T 使用）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 搜索类</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida alt + b 搜索字节序列（反汇编 / hex view） 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Alt + B</kbd></td>
+      <td>搜索字节序列（反汇编 / Hex View）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 搜索类</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida alt + i / ctrl + i 搜索立即数 / 下一个立即数 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Alt + I / Ctrl + I</kbd></td>
+      <td>搜索立即数 / 下一个立即数</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 搜索类</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida alt + c 搜索下一个代码 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Alt + C</kbd></td>
+      <td>搜索下一个代码</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 搜索类</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida ctrl + d 搜索下一个数据 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Ctrl + D</kbd></td>
+      <td>搜索下一个数据</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 搜索类</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida alt + enter 在新窗口中打开跳转目标 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Alt + Enter</kbd></td>
+      <td>在新窗口中打开跳转目标</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 导航与视图</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida ctrl + enter 前进到下一个位置 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Ctrl + Enter</kbd></td>
+      <td>前进到下一个位置</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 导航与视图</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida ctrl + l 按名称跳转 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Ctrl + L</kbd></td>
+      <td>按名称跳转</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 导航与视图</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida ctrl + p 按名称跳转到函数 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Ctrl + P</kbd></td>
+      <td>按名称跳转到函数</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 导航与视图</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida shift + 双击线条 在双击位置处新添加一个顶点（调整块的位置） 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Shift + 双击线条</kbd></td>
+      <td>在双击位置处新添加一个顶点（调整块的位置）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 1，调整块的位置</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida ctrl + 选择多块 把多个块一起分组，分组后可折叠 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Ctrl + 选择多块</kbd></td>
+      <td>把多个块一起分组，分组后可折叠</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 2，分组和折叠</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb gdb ./你的程序 启动 gdb linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">gdb ./你的程序</code><button class="btn-mini copy-btn" type="button" data-copytext="gdb ./你的程序">复制</button></td>
+      <td>启动 GDB</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 1. 1启动 GDB</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb run 从头开始运行（简写 r） linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">run</code><button class="btn-mini copy-btn" type="button" data-copytext="run">复制</button></td>
+      <td>从头开始运行（简写 r）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 1.2运行程序</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb run arg1 arg2 带参数运行 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">run arg1 arg2</code><button class="btn-mini copy-btn" type="button" data-copytext="run arg1 arg2">复制</button></td>
+      <td>带参数运行</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 1.2运行程序</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb run &lt; input.txt 从文件读取输入 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">run &lt; input.txt</code><button class="btn-mini copy-btn" type="button" data-copytext="run &lt; input.txt">复制</button></td>
+      <td>从文件读取输入</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 1.2运行程序</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb quit 退出 gdb（简写 q） linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">quit</code><button class="btn-mini copy-btn" type="button" data-copytext="quit">复制</button></td>
+      <td>退出 GDB（简写 q）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 1.3退出 GDB</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb gdb -p &lt;pid&gt; 附加到指定进程 id linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">gdb -p &lt;PID&gt;</code><button class="btn-mini copy-btn" type="button" data-copytext="gdb -p &lt;PID&gt;">复制</button></td>
+      <td>附加到指定进程 ID</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 1.4附加到运行中的进程</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb break main 在 main 函数入口下断 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">break main</code><button class="btn-mini copy-btn" type="button" data-copytext="break main">复制</button></td>
+      <td>在 main 函数入口下断</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 2.1 设置断点</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb break *main+0x100 相对 main 偏移下断（pie 程序常用） linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">break *main+0x100</code><button class="btn-mini copy-btn" type="button" data-copytext="break *main+0x100">复制</button></td>
+      <td>相对 main 偏移下断（PIE 程序常用）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 2.1 设置断点</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb break *0x401234 if $eax == 42 条件断点（ctf 常用） linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">break *0x401234 if $eax == 42</code><button class="btn-mini copy-btn" type="button" data-copytext="break *0x401234 if $eax == 42">复制</button></td>
+      <td>条件断点（CTF 常用）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 2.2 条件断点（CTF 常用）</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb info breakpoints 列出所有断点（简写 i b） linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">info breakpoints</code><button class="btn-mini copy-btn" type="button" data-copytext="info breakpoints">复制</button></td>
+      <td>列出所有断点（简写 i b）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 2.3 查看、启用、禁用、删除断点</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb disable 1 / enable 1 / delete 1 禁用 / 启用 / 删除 1 号断点 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">disable 1 / enable 1 / delete 1</code><button class="btn-mini copy-btn" type="button" data-copytext="disable 1 / enable 1 / delete 1">复制</button></td>
+      <td>禁用 / 启用 / 删除 1 号断点</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 2.3 查看、启用、禁用、删除断点</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb tbreak main 临时断点：触发一次后自动删除 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">tbreak main</code><button class="btn-mini copy-btn" type="button" data-copytext="tbreak main">复制</button></td>
+      <td>临时断点：触发一次后自动删除</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 2.4 临时断点</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb watch counter 观察点：变量被写入时暂停 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">watch counter</code><button class="btn-mini copy-btn" type="button" data-copytext="watch counter">复制</button></td>
+      <td>观察点：变量被写入时暂停</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 2.5 观察点（Watchpoint）</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb rwatch buffer / awatch array[0] 变量被读取时暂停 / 读或写都暂停 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">rwatch buffer / awatch array[0]</code><button class="btn-mini copy-btn" type="button" data-copytext="rwatch buffer / awatch array[0]">复制</button></td>
+      <td>变量被读取时暂停 / 读或写都暂停</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 2.5 观察点（Watchpoint）</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb info registers rax 查看所有寄存器 / 只看 rax linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">info registers rax</code><button class="btn-mini copy-btn" type="button" data-copytext="info registers rax">复制</button></td>
+      <td>查看所有寄存器 / 只看 rax</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 4.1 查看寄存器</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb x/s $rdi 把 rdi 当字符串打印 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">x/s $rdi</code><button class="btn-mini copy-btn" type="button" data-copytext="x/s $rdi">复制</button></td>
+      <td>把 rdi 当字符串打印</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 4.2 查看内存（x 命令）</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb x/20x $rsp 从栈顶打印 20 个十六进制字 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">x/20x $rsp</code><button class="btn-mini copy-btn" type="button" data-copytext="x/20x $rsp">复制</button></td>
+      <td>从栈顶打印 20 个十六进制字</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 4.2 查看内存（x 命令）</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb x/10i $rip 从当前指令反汇编 10 条 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">x/10i $rip</code><button class="btn-mini copy-btn" type="button" data-copytext="x/10i $rip">复制</button></td>
+      <td>从当前指令反汇编 10 条</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 4.2 查看内存（x 命令）</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb bt / bt full 查看调用栈 / 带局部变量 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">bt / bt full</code><button class="btn-mini copy-btn" type="button" data-copytext="bt / bt full">复制</button></td>
+      <td>查看调用栈 / 带局部变量</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 4.3 查看栈和调用栈</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb disassemble main 反汇编 main 函数 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">disassemble main</code><button class="btn-mini copy-btn" type="button" data-copytext="disassemble main">复制</button></td>
+      <td>反汇编 main 函数</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 4.4 反汇编</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb set disable-randomization on 关闭内存地址随机化（gdb 默认就在关） linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">set disable-randomization on</code><button class="btn-mini copy-btn" type="button" data-copytext="set disable-randomization on">复制</button></td>
+      <td>关闭内存地址随机化（gdb 默认就在关）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/spark-guide.html">Spark 知识总结 · 专题导航</a> <span class="muted">· 9. 如何关闭内存地址随机化</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux ls -l / ls -a 列出详细信息 / 含隐藏文件 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">ls -l / ls -a</code><button class="btn-mini copy-btn" type="button" data-copytext="ls -l / ls -a">复制</button></td>
+      <td>列出详细信息 / 含隐藏文件</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· ls</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux（WSL）" data-kind="cmd" data-text="linux cd /mnt/d wsl 下从 c 盘切到 d 盘（windows 盘符挂在 /mnt 下） linux（wsl）">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">cd /mnt/d</code><button class="btn-mini copy-btn" type="button" data-copytext="cd /mnt/d">复制</button></td>
+      <td>WSL 下从 C 盘切到 D 盘（Windows 盘符挂在 /mnt 下）</td>
+      <td>Linux（WSL）</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· cd</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux cd ~ / cd .. 回到当前用户家目录 / 退到上一级目录 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">cd ~ / cd ..</code><button class="btn-mini copy-btn" type="button" data-copytext="cd ~ / cd ..">复制</button></td>
+      <td>回到当前用户家目录 / 退到上一级目录</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· cd</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux rm -r project 递归删除文件夹 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">rm -r project</code><button class="btn-mini copy-btn" type="button" data-copytext="rm -r project">复制</button></td>
+      <td>递归删除文件夹</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· rm</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux cp -rf project /path 备份文件夹（递归 + 强制） linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">cp -rf project /path</code><button class="btn-mini copy-btn" type="button" data-copytext="cp -rf project /path">复制</button></td>
+      <td>备份文件夹（递归 + 强制）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· cp</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux file 文件名 判断文件类型 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">file 文件名</code><button class="btn-mini copy-btn" type="button" data-copytext="file 文件名">复制</button></td>
+      <td>判断文件类型</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· file</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux tail -n 20 file 查看文件末尾 20 行（可简写 tail -20 file） linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">tail -n 20 file</code><button class="btn-mini copy-btn" type="button" data-copytext="tail -n 20 file">复制</button></td>
+      <td>查看文件末尾 20 行（可简写 tail -20 file）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· tail</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux ps aux / ps -ef 前者可查看 cpu 和内存占用，后者有助于了解当前进程的父进程 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">ps aux / ps -ef</code><button class="btn-mini copy-btn" type="button" data-copytext="ps aux / ps -ef">复制</button></td>
+      <td>前者可查看 cpu 和内存占用，后者有助于了解当前进程的父进程</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· ps</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux kill pid 结束指定进程 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">kill PID</code><button class="btn-mini copy-btn" type="button" data-copytext="kill PID">复制</button></td>
+      <td>结束指定进程</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· kill</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux uname -a 查看系统信息 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">uname -a</code><button class="btn-mini copy-btn" type="button" data-copytext="uname -a">复制</button></td>
+      <td>查看系统信息</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· uname</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux dig +short 网址 只看解析结果 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">dig +short 网址</code><button class="btn-mini copy-btn" type="button" data-copytext="dig +short 网址">复制</button></td>
+      <td>只看解析结果</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· dig</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux dig -x ip 反向解析 ip linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">dig -x ip</code><button class="btn-mini copy-btn" type="button" data-copytext="dig -x ip">复制</button></td>
+      <td>反向解析 IP</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· dig</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux nc ip 端口号 用 nc 连接目标端口 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">nc ip 端口号</code><button class="btn-mini copy-btn" type="button" data-copytext="nc ip 端口号">复制</button></td>
+      <td>用 nc 连接目标端口</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· nc</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux ip addr show 查看网卡与地址 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">ip addr show</code><button class="btn-mini copy-btn" type="button" data-copytext="ip addr show">复制</button></td>
+      <td>查看网卡与地址</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· ip</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux curl 网址 / wget 网址 命令行抓取网页 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">curl 网址 / wget 网址</code><button class="btn-mini copy-btn" type="button" data-copytext="curl 网址 / wget 网址">复制</button></td>
+      <td>命令行抓取网页</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· curl</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux zip -r data.zip /path/project/ 递归压缩目录 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">zip -r data.zip /path/project/</code><button class="btn-mini copy-btn" type="button" data-copytext="zip -r data.zip /path/project/">复制</button></td>
+      <td>递归压缩目录</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· zip</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux zip -e file.zip file 创建带密码的压缩包 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">zip -e file.zip file</code><button class="btn-mini copy-btn" type="button" data-copytext="zip -e file.zip file">复制</button></td>
+      <td>创建带密码的压缩包</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· zip</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux unzip -p password file.zip 用密码解压 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">unzip -P password file.zip</code><button class="btn-mini copy-btn" type="button" data-copytext="unzip -P password file.zip">复制</button></td>
+      <td>用密码解压</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· unzip</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux gzip file.txt 压缩单个文件 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">gzip file.txt</code><button class="btn-mini copy-btn" type="button" data-copytext="gzip file.txt">复制</button></td>
+      <td>压缩单个文件</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· gzip</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux vim file 编辑文件 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">vim file</code><button class="btn-mini copy-btn" type="button" data-copytext="vim file">复制</button></td>
+      <td>编辑文件</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· nano,vim</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida ctrl + f 在反汇编/伪代码窗口按 ctrl+f 通常不会执行你期望的全文搜索，这是正常现象 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Ctrl + F</kbd></td>
+      <td>在反汇编/伪代码窗口按 Ctrl+F 通常不会执行你期望的全文搜索，这是正常现象<span class="muted small">（原文明确提示的易错点）</span></td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 搜索类</span></td>
+    </tr><tr data-tool="GDB" data-env="Windows" data-kind="cmd" data-text="gdb bph rsp, rw 把 [rsp] 当数据断点，监视读/写（x64dbg 语法，用于 esp 定律找 oep） windows">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">bph rsp, rw</code><button class="btn-mini copy-btn" type="button" data-copytext="bph rsp, rw">复制</button></td>
+      <td>把 [RSP] 当数据断点，监视读/写（x64dbg 语法，用于 ESP 定律找 OEP）<span class="muted small">（这是 x64dbg 的命令，不是 GDB 的）</span></td>
+      <td>Windows</td>
+      <td class="small"><a href="notes/spark-guide.html">Spark 知识总结 · 专题导航</a> <span class="muted">· 5. 手动脱壳的流程（upx）</span></td>
+    </tr><tr data-tool="IDA" data-env="待确认" data-kind="key" data-text="ida f2 / f7 / f8 调试器里的断点与单步（原文只写了 x64dbg 的 f2/f7/f8，ida 调试快捷键未单独记录） 待确认">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>F2 / F7 / F8</kbd></td>
+      <td>调试器里的断点与单步（原文只写了 x64dbg 的 F2/F7/F8，IDA 调试快捷键未单独记录）</td>
+      <td>待确认<span class="pending-tag">待确认</span></td>
+      <td class="small"><a href="notes/spark-guide.html">Spark 知识总结 · 专题导航</a> <span class="muted">· 5. 手动脱壳的流程（upx）</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb continue 继续执行到下一个断点（简写 c） linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">continue</code><button class="btn-mini copy-btn" type="button" data-copytext="continue">复制</button></td>
+      <td>继续执行到下一个断点（简写 c）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 三、单步执行与流程控制</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb next 单步执行（不进入函数调用，简写 n） linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">next</code><button class="btn-mini copy-btn" type="button" data-copytext="next">复制</button></td>
+      <td>单步执行（不进入函数调用，简写 n）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 三、单步执行与流程控制</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb step 单步执行（进入函数调用，简写 s） linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">step</code><button class="btn-mini copy-btn" type="button" data-copytext="step">复制</button></td>
+      <td>单步执行（进入函数调用，简写 s）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 三、单步执行与流程控制</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb finish 执行完当前函数并返回 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">finish</code><button class="btn-mini copy-btn" type="button" data-copytext="finish">复制</button></td>
+      <td>执行完当前函数并返回</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 三、单步执行与流程控制</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb set disassembly-flavor intel 切换 intel 语法（更易读） linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">set disassembly-flavor intel</code><button class="btn-mini copy-btn" type="button" data-copytext="set disassembly-flavor intel">复制</button></td>
+      <td>切换 Intel 语法（更易读）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 4.4 反汇编</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb info functions 列出所有函数 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">info functions</code><button class="btn-mini copy-btn" type="button" data-copytext="info functions">复制</button></td>
+      <td>列出所有函数</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 4.5查看程序符号</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb info functions check 正则过滤，只找名字带 check 的函数 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">info functions check</code><button class="btn-mini copy-btn" type="button" data-copytext="info functions check">复制</button></td>
+      <td>正则过滤，只找名字带 check 的函数</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 4.5查看程序符号</span></td>
+    </tr><tr data-tool="GDB" data-env="Linux" data-kind="cmd" data-text="gdb info variables 列出全局变量 linux">
+      <td class="cheat-tool">GDB</td>
+      <td class="cheat-key"><code class="cheat-cmd">info variables</code><button class="btn-mini copy-btn" type="button" data-copytext="info variables">复制</button></td>
+      <td>列出全局变量</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/gdb-basics.html">GDB 基础调试</a> <span class="muted">· 4.5查看程序符号</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida 空格键 在反汇编窗口的文本视图与图像视图之间切换 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>空格键</kbd></td>
+      <td>在反汇编窗口的文本视图与图像视图之间切换</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 1.反汇编窗口</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida n 重命名：函数（sub_xx）、局部变量（var_xx）、参数（arg_xx）、寄存器都可按 n 改名 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>N</kbd></td>
+      <td>重命名：函数（sub_xx）、局部变量（var_xx）、参数（arg_xx）、寄存器都可按 N 改名</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 3.函数重命名</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida shift + ; 给光标所在行添加常规注释 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Shift + ;</kbd></td>
+      <td>给光标所在行添加常规注释</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 1.常规注释</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida ;（分号键） 添加可重复注释：其他位置引用该位置时也会显示 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>;（分号键）</kbd></td>
+      <td>添加可重复注释：其他位置引用该位置时也会显示</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 2.可重复注释</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida view → open subviews 恢复无意中关闭的数据显示窗口，也是打开本篇所有窗口的入口 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>View → Open Subviews</kbd></td>
+      <td>恢复无意中关闭的数据显示窗口，也是打开本篇所有窗口的入口</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 4， IDA桌面提示和技巧</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida options → font 设置反汇编窗口的显示字体（只有反汇编窗口可改字体） 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>Options → Font</kbd></td>
+      <td>设置反汇编窗口的显示字体（只有反汇编窗口可改字体）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 4， IDA桌面提示和技巧</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida view → open subviews → hex dump 打开十六进制窗口（可作十六进制编辑器使用） 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>View → Open Subviews → Hex dump</kbd></td>
+      <td>打开十六进制窗口（可作十六进制编辑器使用）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 5.十六进制窗口</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida 右键 → edit（十六进制窗口） 进入编辑模式；注意修改的位置是光标右边第一个内容，完成编辑后必须提交或取消才能回到查看模式 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>右键 → Edit（十六进制窗口）</kbd></td>
+      <td>进入编辑模式；注意修改的位置是光标右边第一个内容，完成编辑后必须提交或取消才能回到查看模式</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 5.十六进制窗口</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida 右键 → synchronize with 把十六进制窗口与指定窗口同步（默认与第一个反汇编窗口同步） 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>右键 → Synchronize with</kbd></td>
+      <td>把十六进制窗口与指定窗口同步（默认与第一个反汇编窗口同步）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 5.十六进制窗口</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida view → open subviews → export 打开导出窗口 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>View → Open subviews → Export</kbd></td>
+      <td>打开导出窗口</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 6.导出窗口</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida view → open subviews → imports 打开导入窗口（只列二进制文件想交给动态加载器处理的符号，dlopen/dlsym 自行加载的不显示） 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>View → Open subviews → Imports</kbd></td>
+      <td>打开导入窗口（只列二进制文件想交给动态加载器处理的符号，dlopen/dlsym 自行加载的不显示）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 7.导入窗口（和导入表差不多）</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida 双击 functions 条目 反汇编窗口跳转到选定函数所在位置 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>双击 Functions 条目</kbd></td>
+      <td>反汇编窗口跳转到选定函数所在位置</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 3.函数窗口</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida 双击 strings 条目 反汇编窗口自动跳转到该字符串的地址；结合交叉引用可追踪所有引用位置 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>双击 Strings 条目</kbd></td>
+      <td>反汇编窗口自动跳转到该字符串的地址；结合交叉引用可追踪所有引用位置</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 9.字符串窗口</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida 交叉引用窗口 显示所选函数被谁调用、又调用了哪些函数；双击任意一行即可跳转 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>交叉引用窗口</kbd></td>
+      <td>显示所选函数被谁调用、又调用了哪些函数；双击任意一行即可跳转</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 14.交叉引用窗口</span></td>
+    </tr><tr data-tool="IDA" data-env="通用" data-kind="key" data-text="ida view → open subviews → problems 问题窗口：列出 ida 反汇编时遇到的困难（地址、类型、指令） 通用">
+      <td class="cheat-tool">IDA</td>
+      <td class="cheat-key"><kbd>View → Open subviews → Problems</kbd></td>
+      <td>问题窗口：列出 IDA 反汇编时遇到的困难（地址、类型、指令）</td>
+      <td>通用</td>
+      <td class="small"><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a> <span class="muted">· 15.问题窗口</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux tar -cf file1.tar /path 打包目录（不压缩） linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">tar -cf file1.tar /path</code><button class="btn-mini copy-btn" type="button" data-copytext="tar -cf file1.tar /path">复制</button></td>
+      <td>打包目录（不压缩）</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· tar</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux tar -czf file1.tar.gz /path 打包并 gzip 压缩 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">tar -czf file1.tar.gz /path</code><button class="btn-mini copy-btn" type="button" data-copytext="tar -czf file1.tar.gz /path">复制</button></td>
+      <td>打包并 gzip 压缩</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· tar</span></td>
+    </tr><tr data-tool="Linux" data-env="Linux" data-kind="cmd" data-text="linux chmod +x 可执行文件 给文件加上可执行权限 linux">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">chmod +x 可执行文件</code><button class="btn-mini copy-btn" type="button" data-copytext="chmod +x 可执行文件">复制</button></td>
+      <td>给文件加上可执行权限</td>
+      <td>Linux</td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· chmod</span></td>
+    </tr><tr data-tool="Linux" data-env="待确认" data-kind="cmd" data-text="linux grep -rn &quot;关键词&quot; 目录 递归搜索文本并显示行号 待确认">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">grep -rn &quot;关键词&quot; 目录</code><button class="btn-mini copy-btn" type="button" data-copytext="grep -rn &quot;关键词&quot; 目录">复制</button></td>
+      <td>递归搜索文本并显示行号<span class="muted small">（通用用法，笔记里没有对应段落，确认后再算正式条目）</span></td>
+      <td>待确认<span class="pending-tag">待确认</span></td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· （笔记未收录）</span></td>
+    </tr><tr data-tool="Linux" data-env="待确认" data-kind="cmd" data-text="linux find . -name &quot;*.pyc&quot; 按文件名查找文件 待确认">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">find . -name &quot;*.pyc&quot;</code><button class="btn-mini copy-btn" type="button" data-copytext="find . -name &quot;*.pyc&quot;">复制</button></td>
+      <td>按文件名查找文件<span class="muted small">（通用用法，笔记里没有对应段落）</span></td>
+      <td>待确认<span class="pending-tag">待确认</span></td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· （笔记未收录）</span></td>
+    </tr><tr data-tool="Linux" data-env="待确认" data-kind="cmd" data-text="linux du -sh 目录 / df -h 查看目录占用 / 磁盘剩余空间 待确认">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">du -sh 目录 / df -h</code><button class="btn-mini copy-btn" type="button" data-copytext="du -sh 目录 / df -h">复制</button></td>
+      <td>查看目录占用 / 磁盘剩余空间<span class="muted small">（通用用法，笔记里没有对应段落）</span></td>
+      <td>待确认<span class="pending-tag">待确认</span></td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· （笔记未收录）</span></td>
+    </tr><tr data-tool="Linux" data-env="待确认" data-kind="cmd" data-text="linux ssh 用户名@主机 远程登录 待确认">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">ssh 用户名@主机</code><button class="btn-mini copy-btn" type="button" data-copytext="ssh 用户名@主机">复制</button></td>
+      <td>远程登录<span class="muted small">（通用用法，笔记里没有对应段落）</span></td>
+      <td>待确认<span class="pending-tag">待确认</span></td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· （笔记未收录）</span></td>
+    </tr><tr data-tool="Linux" data-env="待确认" data-kind="cmd" data-text="linux apt install 包名 安装软件包（debian/ubuntu 系） 待确认">
+      <td class="cheat-tool">Linux</td>
+      <td class="cheat-key"><code class="cheat-cmd">apt install 包名</code><button class="btn-mini copy-btn" type="button" data-copytext="apt install 包名">复制</button></td>
+      <td>安装软件包（Debian/Ubuntu 系）<span class="muted small">（通用用法，笔记里没有对应段落）</span></td>
+      <td>待确认<span class="pending-tag">待确认</span></td>
+      <td class="small"><a href="notes/linux-commands.html">Linux 基础命令</a> <span class="muted">· （笔记未收录）</span></td>
+    </tr></tbody>
+  </table>
+</div>
+<p class="muted small" id="cheat-empty" hidden>没有符合条件的条目。</p>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

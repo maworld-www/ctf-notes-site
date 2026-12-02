@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html">按内容预览</a>
       <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -52,9 +54,9 @@
 <h3 id="2，文件基础信息收集">2，文件基础信息收集<a class="anchor" href="#2，文件基础信息收集" aria-label="本节链接">#</a></h3>
 <h4 id="提取字符串">提取字符串<a class="anchor" href="#提取字符串" aria-label="本节链接">#</a></h4>
 <p>采用</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>strings chal14</code></pre></div>
+<div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>strings chal14</code></pre></div>
 <p>提取，得到</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>/lib64/ld-linux-x86-64.so.2
+<div class="code-wrap code-long" id="code-2" data-lines="72" data-collapsed="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">72 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-2" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>/lib64/ld-linux-x86-64.so.2
 __libc_start_main
 printf
 __isoc99_scanf
@@ -133,7 +135,7 @@ _init
 <h3 id="3，静态分析">3，静态分析<a class="anchor" href="#3，静态分析" aria-label="本节链接">#</a></h3>
 <h4 id="使用-ida-工具">使用 ida 工具<a class="anchor" href="#使用-ida-工具" aria-label="本节链接">#</a></h4>
 <p>找到 main 函数，用 f5 查看伪代码，结果是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int __fastcall main(int argc, const char **argv, const char **envp)
+<div class="code-wrap code-long" id="code-3" data-lines="20" data-collapsed="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">20 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-3" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>int __fastcall main(int argc, const char **argv, const char **envp)
 {
   _DWORD v4[38]; // [rsp+0h] [rbp-A0h] BYREF
   int j; // [rsp+98h] [rbp-8h]
@@ -155,13 +157,13 @@ _init
 }</code></pre></div>
 <p>首先它定义了一个定义了一个整数数组 <code>v4</code>，用来存放输入的数据。并且将 <code>i</code> 和 <code>j</code> 定义为整型数。</p>
 <p>然后</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>printf(&quot;Input: &quot;);
+<div class="code-wrap" id="code-4" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>printf(&quot;Input: &quot;);
   for ( i = 0; i &lt;= 35; ++i )
     __isoc99_scanf(&quot;%d&quot;, &amp;v4[i]);</code></pre></div>
 <p>循环 36 次，读取你输入的 36 个整数并且存入数组 <code>v4</code> 中第 <code>i</code> 个位置（因为 <code>%d</code> 要求程序读取的是十进制整数）</p>
 <blockquote><ul><li><code>__isoc99_scanf</code> 就是 c 语言中的代码 <code>scanf</code> 用于读取用户输入的数据</li><li><code>v4[i]</code> 代表数组的第 i 个数据</li><li><code>&amp;</code> 是取地址运算符，<code>&amp;v4[i]</code> 得到该元素在内存中的地址。</li></ul></blockquote>
 <hr>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>for ( j = 0; j &lt;= 35; ++j )
+<div class="code-wrap" id="code-5" data-lines="11"><div class="code-head"><span class="lang">c++</span><span class="code-lines">11 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>for ( j = 0; j &lt;= 35; ++j )
   {
     if ( (v4[j] ^ 0x66) != cipher[j] )
     {
@@ -178,17 +180,17 @@ _init
 <p>回到 IDA 的伪代码界面（<code>F5</code> 视图）然后鼠标双击代码中的 <strong><code>cipher</code></strong> 这个变量名，跳转界面为：</p>
 <aside class="callout c-warning"><p class="callout-title">此图暂不上线</p><div class="callout-body"><p>原图（bbxor3）未完成隐私复核，按本轮决定挂起；正文保留说明，不插图。</p></div></aside>
 <p>其中数组内容是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>.data:0000000000404040 cipher          dd 0Bh, 9, 3, 5, 12h, 0, 1Dh, 24h, 52h, 15h, 0Fh, 5, 39h
+<div class="code-wrap" id="code-6" data-lines="5"><div class="code-head"><span class="lang">text</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>.data:0000000000404040 cipher          dd 0Bh, 9, 3, 5, 12h, 0, 1Dh, 24h, 52h, 15h, 0Fh, 5, 39h
 .data:0000000000404040                                         ; DATA XREF: main+88↑o
 .data:0000000000404074                 dd 1Eh, 56h, 14h, 39h, 5, 0Eh, 7, 57h, 0Ah, 3, 8, 1, 3
 .data:00000000004040A8                 dd 39h, 15h, 9, 0Ah, 10h, 3, 2, 2 dup(47h), 1Bh
 .data:00000000004040A8 _data           ends</code></pre></div>
 <ul><li>其中 <code>dd</code> 代表 "Define Dword"（定义 32 位/4 字节的数据）。因为你的伪代码中 <code>v4</code> 是 <code>_DWORD</code> 类型，所以 <code>cipher</code> 也是同样类型。数组长度声明为 <code>cipher[36]</code>，正好对应 3 行数据。</li><li>带 <code>h</code> 的是十六进制（如 <code>08h</code>, <code>12h</code>, <code>1Dh</code>）。不带 <code>h</code> 的是十进制（如 <code>9</code>, <code>3</code>, <code>5</code>, <code>0</code>）。IDA 为了方便阅读，会自动把小于 10 的数字显示为十进制。</li><li>第三行有 <code>2 dup(47h)</code>，意思是"重复两次 47h"，即 <code>47h, 47h</code>。</li></ul>
 <p>对应的 16 进制为</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x08, 0x09, 0x03, 0x05, 0x12, 0x00, 0x1D, 0x24,0x52, 0x15, 0x0F, 0x05, 0x39, 0x1E, 0x56, 0x14,0x39, 0x05, 0x0E, 0x07, 0x57, 0x0A, 0x03, 0x08,0x01, 0x03, 0x39, 0x15, 0x09, 0x0A, 0x10, 0x03,0x02, 0x47, 0x47, 0x1B</code></pre></div>
+<div class="code-wrap" id="code-7" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>0x08, 0x09, 0x03, 0x05, 0x12, 0x00, 0x1D, 0x24,0x52, 0x15, 0x0F, 0x05, 0x39, 0x1E, 0x56, 0x14,0x39, 0x05, 0x0E, 0x07, 0x57, 0x0A, 0x03, 0x08,0x01, 0x03, 0x39, 0x15, 0x09, 0x0A, 0x10, 0x03,0x02, 0x47, 0x47, 0x1B</code></pre></div>
 <h3 id="4，开始异或解码">4，开始异或解码<a class="anchor" href="#4，开始异或解码" aria-label="本节链接">#</a></h3>
 <p>编写 python 脚本</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">python</span></div><pre class="code"><code>cipher = [
+<div class="code-wrap" id="code-8" data-lines="8"><div class="code-head"><span class="lang">python</span><span class="code-lines">8 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>cipher = [
     0x0B, 0x09, 0x03, 0x05, 0x12, 0x00, 0x1D, 0x24,
     0x52, 0x15, 0x0F, 0x05, 0x39, 0x1E, 0x56, 0x14,
     0x39, 0x05, 0x0E, 0x07, 0x57, 0x0A, 0x03, 0x08,
@@ -197,7 +199,7 @@ _init
 key = 0x66
 print(&quot;&quot;.join([chr(c ^ key) for c in cipher]))</code></pre></div>
 <p>得出结果为</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>moectf{B4sic_x0r_cha1lenge_solved!!}</code></pre></div>
+<div class="code-wrap" id="code-9" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>moectf{B4sic_x0r_cha1lenge_solved!!}</code></pre></div>
 <h3 id="关联">关联<a class="anchor" href="#关联" aria-label="本节链接">#</a></h3>
 <ul><li>工具笔记：<span class="pending" title="本站尚未收录该笔记">IDA 使用过程中的常见问题<span class="pending-tag">暂未收录</span></span></li><li>方向目录：<span class="pending" title="本站尚未收录该笔记">04-Reverse<span class="pending-tag">暂未收录</span></span></li><li>知识索引：<span class="pending" title="本站尚未收录该笔记">知识索引<span class="pending-tag">暂未收录</span></span></li><li>赛事清单：<span class="pending" title="本站尚未收录该笔记">moectf 2026<span class="pending-tag">暂未收录</span></span></li><li>写作模板：<span class="pending" title="本站尚未收录该笔记">CTF题解模板<span class="pending-tag">暂未收录</span></span></li></ul>
 <h3 id="关联知识">关联知识<a class="anchor" href="#关联知识" aria-label="本节链接">#</a></h3>
@@ -206,6 +208,7 @@ print(&quot;&quot;.join([chr(c ^ key) for c in cipher]))</code></pre></div>
     <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#1，文件的检测">1，文件的检测</a></li><li class="lvl-3"><a href="#2，文件基础信息收集">2，文件基础信息收集</a></li><li class="lvl-3"><a href="#3，静态分析">3，静态分析</a></li><li class="lvl-3"><a href="#4，开始异或解码">4，开始异或解码</a></li><li class="lvl-3"><a href="#关联">关联</a></li><li class="lvl-3"><a href="#关联知识">关联知识</a></li></ul></nav>
   </div>
 </article>
+
 
 </main>
 <footer class="footer">

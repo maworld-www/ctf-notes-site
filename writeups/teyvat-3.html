@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html">按内容预览</a>
       <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -45,7 +47,7 @@
     <div class="doc-body">
 <h3 id="一，分析信息">一，分析信息<a class="anchor" href="#一，分析信息" aria-label="本节链接">#</a></h3>
 <p>运行程序，得到</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>Akasha dispatch terminal:
+<div class="code-wrap" id="code-1" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>Akasha dispatch terminal:
 flag{aaaaaaaaaaaaaaaaaaaaaaaa}
 Complete workflow, incorrect state order.</code></pre></div>
 <p>拖入die</p>
@@ -54,7 +56,7 @@ Complete workflow, incorrect state order.</code></pre></div>
 <h3 id="二。静态分析">二。静态分析<a class="anchor" href="#二。静态分析" aria-label="本节链接">#</a></h3>
 <p>打开ida，按<code>shift+F12</code>调出字符串界面，按<code>ctrl+f</code>搜索输出结果，我们找到主函数。</p>
 <p><figure class="fig"><img src="../assets/img/teyvat-3/2.png" alt="image-20261014141427032" loading="lazy"><figcaption>image-20261014141427032</figcaption></figure></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>_int64 sub_140001CD8()
+<div class="code-wrap" id="code-2" data-lines="12"><div class="code-head"><span class="lang">c</span><span class="code-lines">12 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>_int64 sub_140001CD8()
 {
   _BYTE v1[32]; // [rsp+20h] [rbp-20h] BYREF
 
@@ -67,7 +69,7 @@ Complete workflow, incorrect state order.</code></pre></div>
   return 0;
 }</code></pre></div>
 <p>我们看<code>sub_1400017A1</code>的代码，</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>__int64 __fastcall sub_1400017A1(void *a1)
+<div class="code-wrap code-long" id="code-3" data-lines="28" data-collapsed="1"><div class="code-head"><span class="lang">c</span><span class="code-lines">28 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-3" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>__int64 __fastcall sub_1400017A1(void *a1)
 {
   char Str[32]; // [rsp+20h] [rbp-60h] BYREF
   __int64 v3; // [rsp+40h] [rbp-40h]
@@ -97,7 +99,7 @@ Complete workflow, incorrect state order.</code></pre></div>
 }</code></pre></div>
 <blockquote><p>我们发现，这串代码将<code>Str</code>的第5位到第29位的内容复制到了<code>a1</code>里，而<code>a1</code>很明显是我输入字符串的一部分，那么<code>sub_1400016D0</code>大概就是输入函数。</p><p>这串代码实际上说明，我的输入必须不为空白，必须以<code>flag{}</code>开头。</p></blockquote>
 <p>我们看另一个函数<code>sub_14000196F</code>，那个一定是核心函数</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>__int64 __fastcall sub_14000196F(__int64 a1)
+<div class="code-wrap code-long" id="code-4" data-lines="97" data-collapsed="1"><div class="code-head"><span class="lang">c</span><span class="code-lines">97 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-4" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>__int64 __fastcall sub_14000196F(__int64 a1)
 {
   int v1; // ebx
   unsigned int v2; // eax
@@ -196,7 +198,7 @@ Complete workflow, incorrect state order.</code></pre></div>
 }</code></pre></div>
 <hr>
 <p>我们按顺序看这串代码：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>for ( i = 0; i &lt;= 0xB; ++i )
+<div class="code-wrap" id="code-5" data-lines="6"><div class="code-head"><span class="lang">c</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>for ( i = 0; i &lt;= 0xB; ++i )
   {
     v1 = rand() &lt;&lt; 16;
     dword_1400190A0[i] = (0x9E3779B9 * i) ^ rand() ^ v1;
@@ -204,7 +206,7 @@ Complete workflow, incorrect state order.</code></pre></div>
   v4 = dword_1400190A0[0];</code></pre></div>
 <blockquote><p><code>rand</code>是标准c语言库的函数，功能是产生<strong>伪随机数</strong>（他的内部有固定算法，它的每一格都由上一格完全决定）<code>srand(种子)</code> 就是设他的第一格，不写这个函数时默认是由1开始。</p><p>这串代码就是为了产生一个伪随机数组<code>dword_1400190A0[</code>。</p></blockquote>
 <p>接下来我们先看<code>sub_1400018AB</code>确定这是干什么的函数</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>__int64 __fastcall sub_1400018AB(int a1)
+<div class="code-wrap" id="code-6" data-lines="11"><div class="code-head"><span class="lang">c</span><span class="code-lines">11 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>__int64 __fastcall sub_1400018AB(int a1)
 {
   unsigned int i; // [rsp+Ch] [rbp-4h]
 
@@ -218,7 +220,7 @@ Complete workflow, incorrect state order.</code></pre></div>
 <p>这串代码用于查<code>v4</code>的数据在<code>dword_1400190A0</code>数组中的索引是什么</p>
 <hr>
 <p>看<code>sub_1400018F3</code>函数的代码：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>__int64 __fastcall sub_1400018F3(int a1, unsigned int a2)
+<div class="code-wrap" id="code-7" data-lines="5"><div class="code-head"><span class="lang">c</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>__int64 __fastcall sub_1400018F3(int a1, unsigned int a2)
 {
   dword_1400190D0 ^= rand();
   return (unsigned int)dword_1400190A0[byte_140014140[3 * a1 + a2 % 3]];
@@ -227,12 +229,12 @@ Complete workflow, incorrect state order.</code></pre></div>
 <p><strong>注意：</strong><code>byte_140014140</code>里的值就是前面的伪随机数。</p>
 <p>据此我们简化流程为：每次<code>byte_140014140</code>函数的<code>byte_140014140</code>取到什么值，下一步代码就跳转对应的<code>case</code></p>
 <p><code>byte_140014140</code>的值是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>1，1，1，5，2，2，3，3，3，4，4，4，1，1，1，6，6，6，9，7，7，6，8，8，12 dup（10)</code></pre></div>
+<div class="code-wrap" id="code-8" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>1，1，1，5，2，2，3，3，3，4，4，4，1，1，1，6，6，6，9，7，7，6，8，8，12 dup（10)</code></pre></div>
 <hr>
 <p>我们整理出跳转表格</p>
 <div class="table-wrap"><table><thead><tr><th>当前 case</th><th>条件为<strong>假</strong>时去</th><th>条件为<strong>真</strong>时去</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td><strong>5</strong></td><td><strong>2</strong></td></tr><tr><td>2</td><td>3</td><td>3</td></tr><tr><td>3</td><td>4</td><td>4</td></tr><tr><td>4</td><td><strong>1</strong></td><td><strong>1</strong></td></tr><tr><td>5</td><td>6</td><td>6</td></tr><tr><td>6</td><td><strong>9</strong></td><td><strong>7</strong></td></tr><tr><td>7</td><td><strong>6</strong></td><td><strong>8</strong></td></tr><tr><td>8</td><td>10</td><td>10</td></tr><tr><td>9</td><td>10</td><td>10</td></tr><tr><td>10</td><td>10</td><td>10</td></tr><tr><td>11</td><td>10</td><td>10</td></tr></tbody></table></div>
 <p>经过分析</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>      case 0u:
+<div class="code-wrap code-long" id="code-9" data-lines="27" data-collapsed="1"><div class="code-head"><span class="lang">c</span><span class="code-lines">27 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-9" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>      case 0u:
         for ( j = 0; j &lt;= 23; ++j )
           *((_BYTE *)&amp;v5[24] + j) = *(_BYTE *)(byte_140014070[j] + a1);
         v14 = 0;
@@ -261,7 +263,7 @@ Complete workflow, incorrect state order.</code></pre></div>
         continue;</code></pre></div>
 <blockquote><p>程序会在这里循环6次（<code>v14</code>从0到5）<code>v14</code>=6时跳到<code>case 5</code></p></blockquote>
 <p>我们挨个看这里的代码：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>case 0u:
+<div class="code-wrap" id="code-10" data-lines="6"><div class="code-head"><span class="lang">c</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>case 0u:
         for ( j = 0; j &lt;= 23; ++j )
           *((_BYTE *)&amp;v5[24] + j) = *(_BYTE *)(byte_140014070[j] + a1);
         v14 = 0;
@@ -269,9 +271,9 @@ Complete workflow, incorrect state order.</code></pre></div>
         continue;</code></pre></div>
 <blockquote><p>程序按照<code>byte_140014070</code>的每一个数据为指针偏移（或说索引）打乱了我的输入，将打乱后结果放到了<code>v5</code>里</p><p> <strong><code>v5[24]</code></strong> ：<code>v5</code>是一个由39个元素的数组，每个元素占两个字节（前面定义的），<code>v5[24]</code>就表示<strong><code>v5</code> 这块内存中，"字节偏移 48"处的那个地址。</strong>（<code>&amp;v5[24]</code>是将这个地方当作地址，后面元素的存放是每字节一个元素，可以存30个）</p></blockquote>
 <p><strong><code>byte_140014070</code></strong> 的内容</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code> 7, 12, 17, 22,  3,  8, 13, 18, 23,  4,  9, 14, 19,  0,  5, 10, 15, 20,  1,  6, 11, 16, 21,  2 </code></pre></div>
+<div class="code-wrap" id="code-11" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code> 7, 12, 17, 22,  3,  8, 13, 18, 23,  4,  9, 14, 19,  0,  5, 10, 15, 20,  1,  6, 11, 16, 21,  2 </code></pre></div>
 <hr>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>case 2u:
+<div class="code-wrap" id="code-12" data-lines="10"><div class="code-head"><span class="lang">c</span><span class="code-lines">10 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>case 2u:
         for ( k = 0; k &lt;= 3; ++k )
         {
           v7 = word_1400140C0[4 * v14 + k];
@@ -285,12 +287,12 @@ Complete workflow, incorrect state order.</code></pre></div>
 <p>总结就是一次<code>case 2</code>将我输入（被打乱）的每个数据都乘一个值加进了<code>v7</code>里，然后用它除以257取余数放到了<code>v5</code>的<strong>前24个元素</strong>（0--23）（这24个每个占2字节）中</p>
 <hr>
 <p>我们不看<code>case 3</code>，直接看<code>case 4</code>因为<code>case 3</code>出现过的<code>v11</code>全程没有改变其他任何变量的值，只改变了他自己，对检验程序和代码的跳转没影响</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>case 4u:
+<div class="code-wrap" id="code-13" data-lines="3"><div class="code-head"><span class="lang">c</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button></span></div><pre class="code"><code>case 4u:
         ++v14;
         v4 = sub_1400018F3(4, 0);</code></pre></div>
 <blockquote><p>他负责给<code>v14</code>每次加1，控制了6次循环，6次后代码跳转到<code>case5</code></p></blockquote>
 <hr>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>      case 5u:
+<div class="code-wrap" id="code-14" data-lines="17"><div class="code-head"><span class="lang">c</span><span class="code-lines">17 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code>      case 5u:
         v13 = 0;
         v4 = sub_1400018F3(5, 0);
         continue;
@@ -309,13 +311,13 @@ Complete workflow, incorrect state order.</code></pre></div>
         continue;</code></pre></div>
 <blockquote><p>程序会在这里循环24次，<code>v13=24</code>时跳转到<code>case 8</code></p></blockquote>
 <hr>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code> case 5u:
+<div class="code-wrap" id="code-15" data-lines="4"><div class="code-head"><span class="lang">c</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-15">复制</button></span></div><pre class="code"><code> case 5u:
         v13 = 0;
         v4 = sub_1400018F3(5, 0);
         continue;</code></pre></div>
 <blockquote><p>这里只是对<code>v13</code>进行了初始赋值</p></blockquote>
 <hr>
-<div class="code-wrap"><div class="code-head"><span class="lang">c</span></div><pre class="code"><code>case 6u:
+<div class="code-wrap" id="code-16" data-lines="7"><div class="code-head"><span class="lang">c</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-16">复制</button></span></div><pre class="code"><code>case 6u:
         if ( v5[v13] == aYmGec1[v13] )
           v2 = sub_1400018F3(6, 1);
         else
@@ -324,7 +326,7 @@ Complete workflow, incorrect state order.</code></pre></div>
         continue;</code></pre></div>
 <blockquote><p>这里将<code>v5</code>的<strong>前24个元素</strong>（每个占2字节）与<code>aYmGec1</code>的前24个元素进行了比较，结果影响跳转的分支，也就是说，这里是最终校验函数。</p></blockquote>
 <p>下面是<code>aYmGec1</code>的数据</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>.rdata:0000000140014100 byte_140014100  db 59h                  ; DATA XREF: sub_14000196F+290↑o
+<div class="code-wrap code-long" id="code-17" data-lines="47" data-collapsed="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">47 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-17">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-17" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>.rdata:0000000140014100 byte_140014100  db 59h                  ; DATA XREF: sub_14000196F+290↑o
 .rdata:0000000140014101                 db    0
 .rdata:0000000140014102                 db  4Dh ; M
 .rdata:0000000140014103                 db    0
@@ -372,31 +374,31 @@ Complete workflow, incorrect state order.</code></pre></div>
 .rdata:000000014001412D                 db    0
 .rdata:000000014001412E                 db  89h</code></pre></div>
 <p>得到数据是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x59 0x4D 0x3E 0x2F 0x47 0x45 0x43 0x31 0x26 0x1A 0x1B 0x5C 
+<div class="code-wrap" id="code-18" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-18">复制</button></span></div><pre class="code"><code>0x59 0x4D 0x3E 0x2F 0x47 0x45 0x43 0x31 0x26 0x1A 0x1B 0x5C 
 0x55 0x64 0x7A 0x7F 0x55 0x27 0x24 0x27 0x66 0x71 0x7D 0x89</code></pre></div>
 <hr>
 <p><strong>整理一下：</strong>整个加密逻辑是</p>
 <blockquote><p>先将我的输入打乱，然后将我的输入做一些算法放在<code>v5</code>的前48字节（24个元素），然后将其与已知数据比较</p></blockquote>
 <p>已知数据</p>
 <p>word_1400140C0 （m）{两字节一个数据}</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x01, 0x04, 0x07, 0x0A, 0x0C, 0x0F, 0x12, 0x15, 0x17, 0x1A, 0x1D, 0x20,
+<div class="code-wrap" id="code-19" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-19">复制</button></span></div><pre class="code"><code>0x01, 0x04, 0x07, 0x0A, 0x0C, 0x0F, 0x12, 0x15, 0x17, 0x1A, 0x1D, 0x20,
 0x22, 0x25, 0x28, 0x2B, 0x2D, 0x30, 0x33, 0x36, 0x38, 0x3B, 0x3E, 0x41</code></pre></div>
 <p>word_1400140A0（n）{两字节一个数据}</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x02, 0x01, 0x00. 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01,
+<div class="code-wrap" id="code-20" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-20">复制</button></span></div><pre class="code"><code>0x02, 0x01, 0x00. 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01,
 0x00, 0x00, 0x01, 0x02</code></pre></div>
 <p>密文{两字节一个数据}</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x59, 0x4D, 0x3E, 0x2F, 0x47, 0x45, 0x43, 0x31, 0x26, 0x1A, 0x1B, 0x5C, 
+<div class="code-wrap" id="code-21" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-21">复制</button></span></div><pre class="code"><code>0x59, 0x4D, 0x3E, 0x2F, 0x47, 0x45, 0x43, 0x31, 0x26, 0x1A, 0x1B, 0x5C, 
 0x55, 0x64, 0x7A, 0x7F, 0x55, 0x27, 0x24, 0x27, 0x66, 0x71, 0x7D, 0x89</code></pre></div>
 <p>打乱表</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>7, 12, 17, 22,  3,  8, 13, 18, 23,  4,  9, 14, 19,  0,  5, 10, 15, 20,  1,  6, 11, 16, 21,  2 </code></pre></div>
+<div class="code-wrap" id="code-22" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-22">复制</button></span></div><pre class="code"><code>7, 12, 17, 22,  3,  8, 13, 18, 23,  4,  9, 14, 19,  0,  5, 10, 15, 20,  1,  6, 11, 16, 21,  2 </code></pre></div>
 <p><figure class="fig"><img src="../assets/img/teyvat-3/3.jpg" alt="b9738f4074779a0d4484c905c0997f25" loading="lazy"><figcaption>b9738f4074779a0d4484c905c0997f25</figcaption></figure></p>
 <p>额啊，要疯了。</p>
 <p>经过复杂运算，我们得到打乱后的原文</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>0x73, 0x73, 0x64, 0x61, 0x64, 0x74, 0x5F, 0x5F,
+<div class="code-wrap" id="code-23" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-23">复制</button></span></div><pre class="code"><code>0x73, 0x73, 0x64, 0x61, 0x64, 0x74, 0x5F, 0x5F,
 0x70, 0x30, 0x61, 0x6E, 0x61, 0x72, 0x6D, 0x74,
 0x65, 0x5F, 0x34, 0x5F, 0x65, 0x65, 0x6D, 0x6E</code></pre></div>
 <p>解密脚本</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">python</span></div><pre class="code"><code>code=[
+<div class="code-wrap" id="code-24" data-lines="13"><div class="code-head"><span class="lang">python</span><span class="code-lines">13 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-24">复制</button></span></div><pre class="code"><code>code=[
     0x73, 0x73, 0x64, 0x61, 0x64, 0x74, 0x5F, 0x5F,
     0x70, 0x30, 0x61, 0x6E, 0x61, 0x72, 0x6D, 0x74,
     0x65, 0x5F, 0x34, 0x5F, 0x65, 0x65, 0x6D, 0x6E
@@ -410,7 +412,7 @@ for i in range (24):
     true_flag+=chr (flag[i])
 print(&quot;flag{&quot;+true_flag+&quot;}&quot;)</code></pre></div>
 <p>得到</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>flag{r4nd0m_states_need_a_map}</code></pre></div>
+<div class="code-wrap" id="code-25" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-25">复制</button></span></div><pre class="code"><code>flag{r4nd0m_states_need_a_map}</code></pre></div>
 <h3 id="关联知识">关联知识<a class="anchor" href="#关联知识" aria-label="本节链接">#</a></h3>
 <ul><li><a class="xlink" href="../notes/crypto-stream.html#种子和伪随机序列">种子和伪随机序列</a>。复习固定种子为何能在同一实现中重现序列。</li></ul>
     </div>
@@ -418,6 +420,7 @@ print(&quot;flag{&quot;+true_flag+&quot;}&quot;)</code></pre></div>
   </div>
 </article>
 <section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="../notes/crypto-stream.html">加密与流密码</a></h3><p class="muted small">RC4 属于哪一类，种子与伪随机序列怎么理解。</p></li></ul></section>
+
 </main>
 <footer class="footer">
   <div class="wrap">

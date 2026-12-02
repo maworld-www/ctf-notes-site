@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
       <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -49,30 +51,30 @@
 <h3 id="一，启动与运行">一，启动与运行<a class="anchor" href="#一，启动与运行" aria-label="本节链接">#</a></h3>
 <h4 id="1.-1启动-GDB"><strong>1. 1启动 GDB</strong><a class="anchor" href="#1.-1启动-GDB" aria-label="本节链接">#</a></h4>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>gdb ./你的程序</code></pre></div>
+<div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>gdb ./你的程序</code></pre></div>
 <p>启动后，GDB 会加载程序但<strong>不会立即运行</strong>，等待你的命令。</p>
 <h4 id="1.2运行程序"><strong>1.2运行程序</strong><a class="anchor" href="#1.2运行程序" aria-label="本节链接">#</a></h4>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>(gdb) run          # 简写 r，从头开始运行
+<div class="code-wrap" id="code-2" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>(gdb) run          # 简写 r，从头开始运行
 (gdb) run arg1 arg2    # 带参数运行
 (gdb) run &lt; input.txt  # 从文件读取输入</code></pre></div>
 <p>程序会在遇到断点或结束时暂停。如果程序需要交互输入，直接在 GDB 里输入即可。</p>
 <h4 id="1.3退出-GDB"><strong>1.3退出 GDB</strong><a class="anchor" href="#1.3退出-GDB" aria-label="本节链接">#</a></h4>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>(gdb) quit         # 简写 q</code></pre></div>
+<div class="code-wrap" id="code-3" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>(gdb) quit         # 简写 q</code></pre></div>
 <h4 id="1.4附加到运行中的进程"><strong>1.4附加到运行中的进程</strong><a class="anchor" href="#1.4附加到运行中的进程" aria-label="本节链接">#</a></h4>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>gdb -p &lt;PID&gt;       # 附加到指定进程 ID</code></pre></div>
+<div class="code-wrap" id="code-4" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>gdb -p &lt;PID&gt;       # 附加到指定进程 ID</code></pre></div>
 <p>或者进入 GDB 后：</p>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>(gdb) attach 1234
+<div class="code-wrap" id="code-5" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>(gdb) attach 1234
 (gdb) detach       # 分离</code></pre></div>
 <hr>
 <h3 id="二、断点管理核心中的核心">二、断点管理（核心中的核心）<a class="anchor" href="#二、断点管理核心中的核心" aria-label="本节链接">#</a></h3>
 <p>断点让程序在指定位置暂停，是逆向调试最重要的手段。</p>
 <h4 id="2.1-设置断点">2.1 设置断点<a class="anchor" href="#2.1-设置断点" aria-label="本节链接">#</a></h4>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>(gdb) break main                  # 在 main 函数入口下断
+<div class="code-wrap" id="code-6" data-lines="5"><div class="code-head"><span class="lang">text</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>(gdb) break main                  # 在 main 函数入口下断
 (gdb) break check_password        # 在指定函数下断
 (gdb) break *0x401234             # 在指定地址下断
 (gdb) break *main+0x100           # 相对 main 偏移下断（PIE 程序常用）
@@ -81,11 +83,11 @@
 <h4 id="2.2-条件断点CTF-常用">2.2 条件断点（CTF 常用）<a class="anchor" href="#2.2-条件断点CTF-常用" aria-label="本节链接">#</a></h4>
 <p>只在满足条件时暂停，极大提高效率：</p>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>(gdb) break *0x401234 if $eax == 42
+<div class="code-wrap" id="code-7" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>(gdb) break *0x401234 if $eax == 42
 (gdb) break loop_body if i == 30</code></pre></div>
 <p>也可以给已有断点添加条件：</p>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>(gdb) condition 1 $eax == 42     # 给 1 号断点加条件
+<div class="code-wrap" id="code-8" data-lines="10"><div class="code-head"><span class="lang">text</span><span class="code-lines">10 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>(gdb) condition 1 $eax == 42     # 给 1 号断点加条件
 ```[reference:5][reference:6]
 
 ### 2.3 查看、启用、禁用、删除断点
@@ -97,7 +99,7 @@
 (gdb) clear                       # 清除所有断点</code></pre></div>
 <h4 id="2.4-临时断点">2.4 临时断点<a class="anchor" href="#2.4-临时断点" aria-label="本节链接">#</a></h4>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>(gdb) tbreak main                 # 触发一次后自动删除
+<div class="code-wrap" id="code-9" data-lines="10"><div class="code-head"><span class="lang">text</span><span class="code-lines">10 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>(gdb) tbreak main                 # 触发一次后自动删除
 ```[reference:8]
 
 ### 2.5 观察点（Watchpoint）
@@ -116,7 +118,7 @@
 <h3 id="四、查看数据寄存器、内存、栈">四、查看数据（寄存器、内存、栈）<a class="anchor" href="#四、查看数据寄存器、内存、栈" aria-label="本节链接">#</a></h3>
 <h4 id="4.1-查看寄存器">4.1 查看寄存器<a class="anchor" href="#4.1-查看寄存器" aria-label="本节链接">#</a></h4>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>(gdb) info registers              # 查看所有寄存器
+<div class="code-wrap" id="code-10" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>(gdb) info registers              # 查看所有寄存器
 (gdb) info registers rax          # 只看 rax
 (gdb) i r eax                     # 简写
 (gdb) p $rax                      # 打印寄存器值</code></pre></div>
@@ -124,7 +126,7 @@
 <p>语法：<code>x/&lt;n&gt;&lt;f&gt;&lt;u&gt; &lt;地址&gt;</code></p>
 <ul><li><strong>n</strong>：显示多少个单位</li><li><strong>f</strong>：格式（<code>x</code> 十六进制、<code>d</code> 十进制、<code>s</code> 字符串、<code>i</code> 指令、<code>c</code> 字符）</li><li><strong>u</strong>：单位大小（<code>b</code> 1字节、<code>h</code> 2字节、<code>w</code> 4字节、<code>g</code> 8字节）</li></ul>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>(gdb) x/s $rdi                    # 把 rdi 当字符串打印
+<div class="code-wrap" id="code-11" data-lines="5"><div class="code-head"><span class="lang">text</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>(gdb) x/s $rdi                    # 把 rdi 当字符串打印
 (gdb) x/20x $rsp                  # 从栈顶打印 20 个十六进制字
 (gdb) x/10i $rip                  # 从当前指令反汇编 10 条
 (gdb) x/38c $rsi                  # 打印 38 个字符
@@ -132,18 +134,18 @@
 <p><strong>CTF 常用</strong>：在 <code>strcmp</code> 断点处用 <code>x/s $rdi</code> 和 <code>x/s $rsi</code> 直接看两个比较字符串。</p>
 <h4 id="4.3-查看栈和调用栈">4.3 查看栈和调用栈<a class="anchor" href="#4.3-查看栈和调用栈" aria-label="本节链接">#</a></h4>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>(gdb) bt                          # 查看调用栈（backtrace）
+<div class="code-wrap" id="code-12" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>(gdb) bt                          # 查看调用栈（backtrace）
 (gdb) bt full                     # 带局部变量
 (gdb) info frame                  # 当前栈帧信息
 (gdb) x/20gx $rsp                 # 查看栈内存</code></pre></div>
 <h4 id="4.4-反汇编">4.4 反汇编<a class="anchor" href="#4.4-反汇编" aria-label="本节链接">#</a></h4>
 <p>bash</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>(gdb) disassemble main            # 反汇编 main 函数
+<div class="code-wrap" id="code-13" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button></span></div><pre class="code"><code>(gdb) disassemble main            # 反汇编 main 函数
 (gdb) disas /r main               # 带原始操作码
 (gdb) disas 0x401234 0x401300     # 反汇编指定地址范围
 (gdb) set disassembly-flavor intel # 切换 Intel 语法（更易读）</code></pre></div>
 <h4 id="4.5查看程序符号">4.5查看程序符号<a class="anchor" href="#4.5查看程序符号" aria-label="本节链接">#</a></h4>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>(gdb) info functions            # 列出所有函数
+<div class="code-wrap" id="code-14" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code>(gdb) info functions            # 列出所有函数
 (gdb) info functions check      # 正则过滤，只找名字带 check 的函数
 (gdb) info variables            # 列出全局变量</code></pre></div>
 <hr>
@@ -152,6 +154,7 @@
   </div>
 </article>
 
+<section class="panel related"><h2>引用本篇的题解</h2><ul class="doclist tight"><li><h3><a href="../writeups/manbo-1.html">曼波维修部·一：你先别急，让它跑一下</a></h3><p class="muted small">Linux ELF + GDB 动态调试，跟着寄存器读出解密流程。</p></li></ul></section>
 </main>
 <footer class="footer">
   <div class="wrap">

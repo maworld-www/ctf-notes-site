@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
       <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -63,10 +65,10 @@
 <h5 id="1.-基本语句结构">1. 基本语句结构<a class="anchor" href="#1.-基本语句结构" aria-label="本节链接">#</a></h5>
 <p>一条典型的汇编指令由 <strong>标号（可选）</strong> + <strong>操作码（指令）</strong> + <strong>目标操作数</strong> + <strong>源操作数</strong> + <strong>注释</strong> 构成。</p>
 <p>assembly</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>标号:   操作码   目标操作数, 源操作数   ; 注释</code></pre></div>
+<div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>标号:   操作码   目标操作数, 源操作数   ; 注释</code></pre></div>
 <p><strong>举个例子：</strong></p>
 <p>assembly</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>start:  MOV     EAX, 1234H      ; 将十六进制数1234赋值给EAX寄存器
+<div class="code-wrap" id="code-2" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>start:  MOV     EAX, 1234H      ; 将十六进制数1234赋值给EAX寄存器
         ADD     EAX, EBX        ; 执行 EAX = EAX + EBX</code></pre></div>
 <h5 id="2.-操作数的三种类型极其重要">2. 操作数的三种类型（极其重要）<a class="anchor" href="#2.-操作数的三种类型极其重要" aria-label="本节链接">#</a></h5>
 <p>汇编里的数据只有三种来源，写法完全不同：</p>
@@ -104,7 +106,7 @@
 <h6 id="5.push">5.push<a class="anchor" href="#5.push" aria-label="本节链接">#</a></h6>
 <p><strong>功能：</strong>将<mark>操作数</mark>压入堆栈，栈指针 ESP/RSP 自动减小（先减后存）</p>
 <blockquote><p>把东西放进栈里。64 位下 <code>push rax</code> 等价于：</p></blockquote>
-<div class="code-wrap"><div class="code-head"><span class="lang">asm</span></div><pre class="code"><code>sub rsp, 8
+<div class="code-wrap" id="code-3" data-lines="2"><div class="code-head"><span class="lang">asm</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>sub rsp, 8
 mov [rsp], rax</code></pre></div>
 <p><strong>注意：</strong></p>
 <ul><li><strong>ROP 链的核心</strong>：<code>pop rdi; ret</code> 就是靠 POP 把栈上的数据弹进寄存器</li><li>Shellcode 中常把 <code>/bin/sh</code> 字符串压栈，再用 <code>mov rdi, rsp</code> 取地址</li></ul>
@@ -115,7 +117,7 @@ mov [rsp], rax</code></pre></div>
 <h6 id="7.pop">7.pop<a class="anchor" href="#7.pop" aria-label="本节链接">#</a></h6>
 <p><strong>功能：</strong>从堆栈弹出数据到目的操作数，栈指针自动增加（先取后加）</p>
 <blockquote><p>从栈里拿东西出来。<code>pop rax</code> 等价于：</p></blockquote>
-<div class="code-wrap"><div class="code-head"><span class="lang">asm</span></div><pre class="code"><code>mov rax, [rsp]
+<div class="code-wrap" id="code-4" data-lines="2"><div class="code-head"><span class="lang">asm</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>mov rax, [rsp]
 add rsp, 8</code></pre></div>
 <h6 id="8.popapopad">8.popa/popad<a class="anchor" href="#8.popapopad" aria-label="本节链接">#</a></h6>
 <p><strong>功能：</strong>从堆栈恢复所有通用寄存器，与 PUSHA/PUSHAD 对称使用</p>
@@ -158,7 +160,7 @@ add rsp, 8</code></pre></div>
 <p><strong>注意：</strong></p>
 <ul><li>不允许两个操作数同时为内存（如 <code>ADD [mem1], [mem2]</code> 非法），必须通过寄存器中转。</li><li>操作数位宽必须严格一致（<code>ADD AL, BX</code> 非法）。</li><li>在 x86-64 下，如果目的是 32 位寄存器（如 EAX），结果会自动零扩展至 64 位（RAX 高 32 位清零）。</li></ul>
 <p><strong>例如：</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>MOV EAX, 5      ; EAX = 5
+<div class="code-wrap" id="code-5" data-lines="3"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>MOV EAX, 5      ; EAX = 5
 ADD EAX, 10     ; EAX = 15
 ADD EAX, EBX    ; EAX = EAX + EBX</code></pre></div>
 <h6 id="2.adc">2.adc<a class="anchor" href="#2.adc" aria-label="本节链接">#</a></h6>
@@ -167,14 +169,14 @@ ADD EAX, EBX    ; EAX = EAX + EBX</code></pre></div>
 <p><strong>注意：</strong></p>
 <ul><li><strong>绝不能单独使用</strong>，必须跟在 <code>ADD</code> 指令之后，用于处理大数运算（如 128 位加法）的高位部分。</li><li>如果低位运算产生进位（CF=1），高位运算会被自动加上 1；如果没有进位，CF=0，不影响高位。</li><li>同样受 x86-64 32 位寄存器写入零扩展规则的限制。</li></ul>
 <p><strong>例如：</strong> <code>EDX:EAX = EDX:EAX + ECX:EBX</code></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>ADD EAX, EBX    ; 低32位相加，产生进位CF
+<div class="code-wrap" id="code-6" data-lines="2"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>ADD EAX, EBX    ; 低32位相加，产生进位CF
 ADC EDX, ECX    ; 高32位相加，加上低位产生的CF</code></pre></div>
 <h6 id="3.-SUB">3. SUB<a class="anchor" href="#3.-SUB" aria-label="本节链接">#</a></h6>
 <p><strong>功能：</strong>减法，目的 = 目的 - 源</p>
 <p><strong>注意：</strong></p>
 <ul><li>与 ADD 一样，不支持内存到内存操作。</li><li>减法会产生借位（CF=1），如果做有符号减法，还要关注 OF（溢出标志）。</li></ul>
 <p><strong>例如：</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>MOV EAX, 10     ; EAX = 10
+<div class="code-wrap" id="code-7" data-lines="2"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>MOV EAX, 10     ; EAX = 10
 SUB EAX, 3      ; EAX = 7</code></pre></div>
 <h6 id="4.sbb">4.sbb<a class="anchor" href="#4.sbb" aria-label="本节链接">#</a></h6>
 <p><strong>功能：</strong>带借位减法，目的 = 目的 - 源 - CF，配合 ADC 用于多精度运算</p>
@@ -182,14 +184,14 @@ SUB EAX, 3      ; EAX = 7</code></pre></div>
 <p><strong>注意：</strong></p>
 <ul><li>必须跟在 <code>SUB</code> 后面使用，用于大数减法的高位计算。</li><li>如果低位减法产生了借位（CF=1），高位计算时会自动多减 1。</li></ul>
 <p><strong>例如：</strong>64 位减法 <code>EDX:EAX = EDX:EAX - ECX:EBX</code></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>SUB EAX, EBX    ; 低32位相减，产生借位CF
+<div class="code-wrap" id="code-8" data-lines="2"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>SUB EAX, EBX    ; 低32位相减，产生借位CF
 SBB EDX, ECX    ; 高32位相减，减去低位产生的借位CF</code></pre></div>
 <h6 id="5.incdec">5.inc/dec<a class="anchor" href="#5.incdec" aria-label="本节链接">#</a></h6>
 <p><strong>功能：</strong>操作数加 一或减一，不影响 CF 标志</p>
 <p><strong>注意：</strong></p>
 <ul><li><strong>不影响 CF（进位标志）！</strong> 但会影响 OF、SF、ZF、AF、PF。</li><li>设计初衷是为了在循环中做计数器时，不破坏之前大数运算产生的进位状态。</li><li>在 x86-64 下，如果操作数是 32 位寄存器，同样会触发高 32 位清零。</li></ul>
 <p><strong>例如：</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>MOV ECX, 5
+<div class="code-wrap" id="code-9" data-lines="3"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>MOV ECX, 5
 INC ECX         ; ECX = 6，CF 保持不变
 DEC ECX         ; ECX = 5, CF 保持不变</code></pre></div>
 <h6 id="6.neg">6.neg<a class="anchor" href="#6.neg" aria-label="本节链接">#</a></h6>
@@ -197,7 +199,7 @@ DEC ECX         ; ECX = 5, CF 保持不变</code></pre></div>
 <p><strong>注意：</strong></p>
 <ul><li>只要操作数<strong>不为 0</strong>，CF 永远被置 1（因为相当于 0 减去它，必然产生借位）。</li><li>如果操作数是 0，CF 才会被清零。</li><li>如果对最小的有符号数（如 8 位的 -128 即 0x80）求补，结果依然是 0x80，此时 OF=1（溢出）。</li></ul>
 <p><strong>例如：</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>MOV EAX, 5
+<div class="code-wrap" id="code-10" data-lines="2"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>MOV EAX, 5
 NEG EAX         ; EAX = -5 (0xFFFFFFFB)，CF = 1</code></pre></div>
 <h6 id="7.cmp">7.cmp<a class="anchor" href="#7.cmp" aria-label="本节链接">#</a></h6>
 <p><strong>功能：</strong>比较两个操作数，执行减法但不保存结果，仅影响标志位（通常后跟条件跳转）</p>
@@ -205,7 +207,7 @@ NEG EAX         ; EAX = -5 (0xFFFFFFFB)，CF = 1</code></pre></div>
 <p><strong>注意：</strong></p>
 <ul><li>本质是“影子减法”，执行 <code>目的 - 源</code>，只改标志位不写回。</li><li>做<strong>无符号比较</strong>时，看 CF 和 ZF（<code>JB</code> 小于跳转，<code>JA</code> 大于跳转）。</li><li>做<strong>有符号比较</strong>时，看 SF、OF 和 ZF（<code>JL</code> 小于跳转，<code>JG</code> 大于跳转）。混淆两者会导致逻辑严重错误。</li></ul>
 <p><strong>例如：</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">assembly</span></div><pre class="code"><code>CMP EAX, EBX    ; 比较 EAX 和 EBX
+<div class="code-wrap" id="code-11" data-lines="3"><div class="code-head"><span class="lang">assembly</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>CMP EAX, EBX    ; 比较 EAX 和 EBX
 JE  equal_label ; 如果相等（ZF=1）则跳转
 JG  greater     ; 如果有符号 EAX &gt; EBX 则跳转</code></pre></div>
 <h4 id="第四部分：一些概念">第四部分：一些概念<a class="anchor" href="#第四部分：一些概念" aria-label="本节链接">#</a></h4>
@@ -220,7 +222,7 @@ JG  greater     ; 如果有符号 EAX &gt; EBX 则跳转</code></pre></div>
 <p>想象一个地下室，<strong>地面是高地址，地下是低地址</strong>。 你想在这个楼里叠盘子（放数据），你只能从地面从地下叠。每叠一个盘子，你的位置（栈顶指针 <code>rsp</code>）就往下走一层。如果你拿走盘子，你的位置就往上走一层。</p>
 <blockquote><p>其中，rsp的位置是内存地址，rsp与rbp间的区间是内存空间</p></blockquote>
 <p>所以，<strong>“分配内存空间”</strong>在栈里的意思，其实就是<strong>“把栈顶指针往下挪，空出地方来”</strong>。这就解释了你在代码里看到的 <code>sub rsp, 16</code>（把栈顶往下挪 16 字节）。</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>高地址 (0xFFFFFFFF...)
+<div class="code-wrap" id="code-12" data-lines="18"><div class="code-head"><span class="lang">text</span><span class="code-lines">18 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>高地址 (0xFFFFFFFF...)
 +---------------------+
 |      内核空间       |
 +---------------------+
@@ -272,17 +274,18 @@ JG  greater     ; 如果有符号 EAX &gt; EBX 则跳转</code></pre></div>
 <h5 id="1.-为什么必须要有它？核心难点">1. 为什么必须要有它？（核心难点）<a class="anchor" href="#1.-为什么必须要有它？核心难点" aria-label="本节链接">#</a></h5>
 <p>在 x86 汇编中，<strong>寄存器</strong>没有大小歧义（比如 <code>EAX</code> 天然就是 4 字节），但<strong>内存地址（方括号 <code>[]</code>）</strong>有。</p>
 <p>看看下面这条<strong>错误</strong>的指令：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>mov [eax], 1   ; 错误！汇编器会报错：不知道是写1字节、2字节还是4字节？</code></pre></div>
+<div class="code-wrap" id="code-13" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button></span></div><pre class="code"><code>mov [eax], 1   ; 错误！汇编器会报错：不知道是写1字节、2字节还是4字节？</code></pre></div>
 <p>CPU 看到 <code>[eax]</code> 只知道“去这个地址”，但不知道“写多少个二进制位”。此时 <strong><code>BYTE PTR</code></strong> 就是给汇编器下命令：“别问了，就写 1 个字节！”</p>
 <p><strong>正确的写法：</strong></p>
 <p>assembly</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>mov BYTE PTR [eax], 1   ; 把1写入 eax 指向的内存地址，只占1个字节
+<div class="code-wrap" id="code-14" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code>mov BYTE PTR [eax], 1   ; 把1写入 eax 指向的内存地址，只占1个字节
 mov DWORD PTR [eax], 1  ; 把1写入 eax 指向的内存地址，占4个字节（后面3个字节补0）</code></pre></div>
     </div>
     <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#补充CTF">补充（CTF)</a></li></ul></nav>
   </div>
 </article>
 <section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="asm-basics.html">汇编语言</a></h3><p class="muted small">寄存器、Intel 与 AT&amp;T 语法、操作数与寻址、常用指令、栈与标志位。</p></li></ul></section>
+<section class="panel related"><h2>引用本篇的题解</h2><ul class="doclist tight"><li><h3><a href="../writeups/teyvat-2.html">提瓦特委托局·二：前面的区域，以后再来吧</a></h3><p class="muted small">从 memcmp 交叉引用找到密钥与密文，再写解码脚本。</p></li><li><h3><a href="../writeups/teyvat-4.html">提瓦特委托局·四：向着星辰与1&amp;￥……%！</a></h3><p class="muted small">黑盒到 DIE 再到 IDA，还原一长串常量运算。</p></li><li><h3><a href="../writeups/moectf-assembly.html">Assembly 逆向题解</a></h3><p class="muted small">照着汇编逐段还原复制循环、条件判断与异或解密。</p></li></ul></section>
 </main>
 <footer class="footer">
   <div class="wrap">

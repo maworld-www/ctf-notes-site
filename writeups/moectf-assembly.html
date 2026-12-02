@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html">按内容预览</a>
       <a href="../events/index.html" class="on" aria-current="page">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -44,7 +46,7 @@
   <div class="doc-layout">
     <div class="doc-body">
 <h3 id="源代码">源代码<a class="anchor" href="#源代码" aria-label="本节链接">#</a></h3>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>; x86-64, Intel syntax
+<div class="code-wrap code-long" id="code-1" data-lines="78" data-collapsed="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">78 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-1" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>; x86-64, Intel syntax
 ; rdi points to output buffer
 
 start:
@@ -124,19 +126,19 @@ buf:
     db 64 dup(0)</code></pre></div>
 <h3 id="前言">前言<a class="anchor" href="#前言" aria-label="本节链接">#</a></h3>
 <p>首先这是64 位 x86 汇编，使用 Intel 语法</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">x86-64</span></div><pre class="code"><code>; x86-64, Intel syntax
+<div class="code-wrap" id="code-2" data-lines="2"><div class="code-head"><span class="lang">x86-64</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>; x86-64, Intel syntax
 ; rdi points to output buffer</code></pre></div>
 <blockquote><p>其中rdi指向<strong>输出缓冲区</strong>，一段内存区域，程序把结果写进去（是<strong>目标变址</strong>：字符串/数据拷贝时的目标地址指针）</p></blockquote>
 <p>汇编语法为 <code>Intel syntax</code>，即“目标操作数在前，源操作数在后”</p>
 <h3 id="1，入口">1，入口<a class="anchor" href="#1，入口" aria-label="本节链接">#</a></h3>
 <p><a name="my-anchor">rdi锚点</a></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>start:
+<div class="code-wrap" id="code-3" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>start:
     lea     rdi, [buf]</code></pre></div>
 <p>把全局变量 <code>buf</code> 的地址放到 <code>rdi</code> 里，之后往 <code>buf</code> 写数据。</p>
 <blockquote><ul><li><code>start:</code>：标签，表示代码入口位置。</li><li><strong><code>lea</code>：Load Effective Address，加载有效地址。</strong></li><li><code>[buf]</code>：内存寻址表达式，表示 <code>buf</code> 的地址。</li><li><code>buf</code>：数据段中的缓冲区。</li></ul></blockquote>
 <p><font color="red"><strong>buf是哪里来的呢？</strong></font></p>
 <p>在代码的最后有</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>buf:
+<div class="code-wrap" id="code-4" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>buf:
     db 64 dup(0)</code></pre></div>
 <p>意思是：从 <code>buf</code> 这个地址开始，分配 64 个字节，并且每个字节的初值都是 0。可以把它想成：</p>
 <blockquote><p>准备一个 64 格的小盒子，盒子名字叫 <code>buf</code>，每格先放 0。以后程序要写字符串，就从 <code>buf</code> 第一格开始往后写。</p></blockquote>
@@ -147,13 +149,13 @@ buf:
 <p>严格说，如果代码里没有写 <code>global buf</code> 或 <code>.globl buf</code>，那 <code>buf</code> 只是本文件内的符号，不一定是链接层面上的全局符号。但它位于数据段，程序运行期间一直存在，所以可以通俗理解为“<strong>全局缓冲区</strong>”。</p>
 <p><a name="rsi">rsi锚点</a></p>
 <hr>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>    lea     rsi, [byte_404000]
+<div class="code-wrap" id="code-5" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>    lea     rsi, [byte_404000]
     mov     ecx, 25</code></pre></div>
 <p><code>rsi</code> 作为源指针，指向 <code>byte_404000</code>。<code>ecx</code> 被赋值为 <code>25</code>，后面 <code>loop</code> 指令会用它作为计数器。写 <code>ecx</code> 会清零 <code>rcx</code> 高 32 位，所以 64 位下 <code>rcx</code> 也等于 25。</p>
 <blockquote><ul><li><code>rsi</code>：64 位寄存器，常作为源索引/源指针。</li><li><code>ecx</code>：<code>rcx</code> 的低 32 位计数器。</li><li><code>loop</code> 指令在 64 位模式下实际使用 <code>rcx/ecx</code> 作为递减计数器。</li><li><code>byte_404000</code>：IDA 风格命名，表示地址 <code>0x404000</code> 处的字节数据。</li></ul></blockquote>
 <p><strong><font color="red">同样，地址 <code>0x404000</code> 处的字节数据是哪里来的？</font></strong></p>
 <p>在后续的代码里有</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>byte_404000:
+<div class="code-wrap" id="code-6" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>byte_404000:
     db 0x6d, 0x6f, 0x65, 0x63, 0x74, 0x66, 0x7b
     db 0x41, 0x73, 0x73, 0x65, 0x6d, 0x62, 0x31, 0x79
     db 0x5f, 0x4c, 0x34, 0x6e, 0x67, 0x75, 0x61, 0x67, 0x65, 0x5f</code></pre></div>
@@ -163,7 +165,7 @@ buf:
 <p>因为反汇编器或 IDA 这类工具会读取符号表或调试信息。如果原始符号名是 <code>byte_404000</code>，它就显示这个名字；如果没有符号信息，工具也可能根据地址自动生成类似 <code>byte_404000</code> 的标签。它本质上还是地址 <code>0x404000</code>。</p>
 <hr>
 <h3 id="2.-第一次复制循环：复制前缀">2. 第一次复制循环：复制前缀<a class="anchor" href="#2.-第一次复制循环：复制前缀" aria-label="本节链接">#</a></h3>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>loc_401000:
+<div class="code-wrap" id="code-7" data-lines="6"><div class="code-head"><span class="lang">text</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>loc_401000:
     mov     al, byte ptr [rsi]
     mov     byte ptr [rdi], al
     inc     rsi
@@ -174,7 +176,7 @@ buf:
 <p>第二行和第三行指令的作用就是把<code>rsi</code>为地址的内存按字节写入<code>rdi</code>为地址的内存</p>
 <p>第四行与第五行是将内存分别指向rsi和rdi的下一个字节。</p>
 <p>完成循环后，前25个字节的内容是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>moectf{Assemb1y_L4nguage_</code></pre></div>
+<div class="code-wrap" id="code-8" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>moectf{Assemb1y_L4nguage_</code></pre></div>
 <blockquote><p>原内容是由ASCII编码的16进制内容</p><p>例如0x6d，0x表示后面数字是16进制，6d转化成10进制就是109，对应ASCII编码为字符‘m’</p></blockquote>
 <p><strong><font color="red">为什么是ASCII编码？</font></strong>      <mark>不确定</mark></p>
 <p>  1.这些字节都在可打印 ASCII 范围内（ASCII 可打印字符的范围是 <strong><code>0x20</code> 到 <code>0x7E</code></strong>)</p>
@@ -184,7 +186,7 @@ buf:
 <p><font color="red"><strong>怎么确定是Linux环境</strong>？</font></p>
 <ol><li><code>rdi</code>、<code>rsi</code> 用作函数参数，符合 System V AMD64 ABI；</li><li>地址 <code>0x401000</code>、<code>0x404000</code> 像 Linux ELF 非 PIE 可执行文件；</li><li>没有 Windows API 和 Windows x64 调用约定的痕迹；</li><li>CTF 逆向题通常运行在 Linux 下。</li></ol>
 <h3 id="3.-条件判断部分">3. 条件判断部分<a class="anchor" href="#3.-条件判断部分" aria-label="本节链接">#</a></h3>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>    mov     eax, 0x2a
+<div class="code-wrap" id="code-9" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>    mov     eax, 0x2a
     add     eax, 0x16
     cmp     eax, 0x40
     jne     loc_401080</code></pre></div>
@@ -198,7 +200,7 @@ buf:
 <p><font color="red"><strong>什么是溢出？</strong></font></p>
 <p>算出来的结果，超出了当前位数能表示的范围，导致结果变得不对了。</p>
 <hr>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>    mov     ebx, 0x10
+<div class="code-wrap" id="code-10" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>    mov     ebx, 0x10
     shl     ebx, 2
     cmp     eax, ebx
     jne     loc_401080</code></pre></div>
@@ -209,7 +211,7 @@ buf:
 <p>从算术上看，左移 n 位相当于乘以 2 的 n次方。</p>
 <p><strong>同理</strong>逻辑右移就是相当于除法</p>
 <hr>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>    mov     ecx, 0x39
+<div class="code-wrap" id="code-11" data-lines="6"><div class="code-head"><span class="lang">text</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>    mov     ecx, 0x39
     sub     ecx, 0x20
     cmp     ecx, 0x18
     jg      loc_401050
@@ -219,17 +221,17 @@ buf:
 <p><span class="pending" title="该锚点在本页不存在"><strong>跳转到标志位锚点</strong><span class="pending-tag">锚点缺失</span></span></p>
 <blockquote><ul><li><code>sub</code>：减法。</li><li><code>jg</code>：Jump if Greater，有符号大于时跳转。</li><li><code>jmp</code>：无条件跳转。</li><li><code>SF</code>：Sign Flag，符号标志位。</li><li><code>OF</code>：Overflow Flag，溢出标志位。</li><li>假分支：程序故意设置的错误路径，可能输出假 flag。</li></ul></blockquote>
 <h3 id="4.-正确分支：异或解密">4. 正确分支：异或解密<a class="anchor" href="#4.-正确分支：异或解密" aria-label="本节链接">#</a></h3>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>loc_401050:
+<div class="code-wrap" id="code-12" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>loc_401050:
     lea     rsi, [byte_404020]
     mov     ecx, 15</code></pre></div>
 <p><code>rsi</code> 指向加密数据 <code>byte_404020</code>，<code>ecx = 15</code>，准备循环 15 次。</p>
 <p><code>byte_404020</code>的内容为</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>byte_404020:
+<div class="code-wrap" id="code-13" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button></span></div><pre class="code"><code>byte_404020:
     db 0x73, 0x11, 0x1d, 0x21, 0x2d
     db 0x72, 0x2d, 0x72, 0x0d, 0x2d
     db 0x2d, 0x2e, 0x63, 0x63, 0x3f</code></pre></div>
 <hr>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>loc_401060:
+<div class="code-wrap" id="code-14" data-lines="7"><div class="code-head"><span class="lang">text</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code>loc_401060:
     mov     al, byte ptr [rsi]
     xor     al, 0x42
     mov     byte ptr [rdi], al
@@ -248,27 +250,27 @@ buf:
 <p>                   2. <strong>任何数和自己异或，结果是 0</strong>                    2. <strong>异或满足交换律</strong>                    2. <strong>异或满足结合律</strong>                    2. <strong>异或两次会还原</strong>（解密的原理）</p>
 <hr>
 <p>最终得到</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>1S_co0o0Oool!!}</code></pre></div>
+<div class="code-wrap" id="code-15" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-15">复制</button></span></div><pre class="code"><code>1S_co0o0Oool!!}</code></pre></div>
 <p>结果为</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>moectf{Assemb1y_L4nguage_1S_co0o0Oool!!}</code></pre></div>
+<div class="code-wrap" id="code-16" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-16">复制</button></span></div><pre class="code"><code>moectf{Assemb1y_L4nguage_1S_co0o0Oool!!}</code></pre></div>
 <p>是flag！！！</p>
 <h3 id="5.-结尾：写字符串结束符并返回">5. 结尾：写字符串结束符并返回<a class="anchor" href="#5.-结尾：写字符串结束符并返回" aria-label="本节链接">#</a></h3>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>loc_4010b0:
+<div class="code-wrap" id="code-17" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-17">复制</button></span></div><pre class="code"><code>loc_4010b0:
     mov     byte ptr [rdi], 0
     ret</code></pre></div>
 <p>在 <code>buf</code> 当前末尾写一个 <code>0</code>，写入 NUL 终止符，表示 C 风格字符串结束。然后函数返回。</p>
 <blockquote><div class="table-wrap"><table><thead><tr><th>NUL</th><th>ASCII 0，即 <code>\0</code>，C 字符串结束标志</th></tr></thead><tbody><tr><td><code>ret</code></td><td>从子程序返回</td></tr><tr><td>C 风格字符串</td><td>以 <code>\0</code> 结尾的字符数组</td></tr></tbody></table></div></blockquote>
 <h3 id="6.最终-buf-内容变化过程">6.最终 <code>buf</code> 内容变化过程<a class="anchor" href="#6.最终-buf-内容变化过程" aria-label="本节链接">#</a></h3>
 <p>初始：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>buf = [0, 0, 0, ...]</code></pre></div>
+<div class="code-wrap" id="code-18" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-18">复制</button></span></div><pre class="code"><code>buf = [0, 0, 0, ...]</code></pre></div>
 <p>复制 25 字节后：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>buf = &quot;moectf{Assemb1y_L4nguage_&quot;</code></pre></div>
+<div class="code-wrap" id="code-19" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-19">复制</button></span></div><pre class="code"><code>buf = &quot;moectf{Assemb1y_L4nguage_&quot;</code></pre></div>
 <p>异或解密并追加 15 字节后：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>buf = &quot;moectf{Assemb1y_L4nguage_1S_co0o0Oool!!}&quot;</code></pre></div>
+<div class="code-wrap" id="code-20" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-20">复制</button></span></div><pre class="code"><code>buf = &quot;moectf{Assemb1y_L4nguage_1S_co0o0Oool!!}&quot;</code></pre></div>
 <p>写 NUL 后：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>buf = &quot;moectf{Assemb1y_L4nguage_1S_co0o0Oool!!}\0&quot;</code></pre></div>
+<div class="code-wrap" id="code-21" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-21">复制</button></span></div><pre class="code"><code>buf = &quot;moectf{Assemb1y_L4nguage_1S_co0o0Oool!!}\0&quot;</code></pre></div>
 <p>最终 flag：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>moectf{Assemb1y_L4nguage_1S_co0o0Oool!!}</code></pre></div>
+<div class="code-wrap" id="code-22" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-22">复制</button></span></div><pre class="code"><code>moectf{Assemb1y_L4nguage_1S_co0o0Oool!!}</code></pre></div>
 <hr>
 <h2 id="考点">考点<a class="anchor" href="#考点" aria-label="本节链接">#</a></h2>
 <h3 id="1.-x86-64-汇编基础">1. x86-64 汇编基础<a class="anchor" href="#1.-x86-64-汇编基础" aria-label="本节链接">#</a></h3>
@@ -309,6 +311,7 @@ buf:
   </div>
 </article>
 <section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="../notes/asm-basics.html">汇编语言</a></h3><p class="muted small">寄存器、Intel 与 AT&amp;T 语法、操作数与寻址、常用指令、栈与标志位。</p></li><li><h3><a href="../notes/endianness-bitmask.html">字节序与位掩码</a></h3><p class="muted small">小端与大端的字节排列，掩码选位，以及 Python 为什么需要掩码。</p></li></ul></section>
+
 </main>
 <footer class="footer">
   <div class="wrap">

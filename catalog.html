@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识索引 · 逆向笔记站</title>
+<meta name="description" content="中文 CTF 知识库：按方向与赛事浏览笔记和题解，支持标题、标签与正文搜索，公式与提示框完整渲染。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="catalog.html" class="on" aria-current="page">知识索引</a>
+      <a href="categories/index.html">按内容预览</a>
+      <a href="events/index.html">按赛事浏览</a>
+      <a href="cheatsheet.html">速查</a>
+      <a href="search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<h1>知识索引</h1>
+<p class="lede">按方向、主题、赛事和标签筛选。条目由内容元数据生成；元数据缺失时显示「待确认」，不猜。</p>
+
+<section class="panel filters">
+  <div class="filter-row"><span class="filter-label">方向</span><button class="chip-btn on" type="button" data-group="category" data-value="" aria-pressed="false">全部</button><button class="chip-btn" type="button" data-group="category" data-value="reverse" aria-pressed="false">逆向工程</button><button class="chip-btn" type="button" data-group="category" data-value="crypto" aria-pressed="false">密码学</button><button class="chip-btn" type="button" data-group="category" data-value="tools" aria-pressed="false">工具与命令</button><button class="chip-btn" type="button" data-group="category" data-value="reference" aria-pressed="false">离线参考资料</button></div>
+  <div class="filter-row"><span class="filter-label">主题</span><button class="chip-btn on" type="button" data-group="kind" data-value="" aria-pressed="false">全部</button><button class="chip-btn" type="button" data-group="kind" data-value="note" aria-pressed="false">知识笔记</button><button class="chip-btn" type="button" data-group="kind" data-value="writeup" aria-pressed="false">题解</button></div>
+  <div class="filter-row"><span class="filter-label">赛事</span><button class="chip-btn on" type="button" data-group="event" data-value="" aria-pressed="false">全部</button><button class="chip-btn" type="button" data-group="event" data-value="spark-2026" aria-pressed="false">spark 2026</button><button class="chip-btn" type="button" data-group="event" data-value="moectf-2026" aria-pressed="false">moectf 2026</button></div>
+  <div class="filter-row filter-tags"><span class="filter-label">标签</span><button class="chip-btn on" type="button" data-group="tag" data-value="" aria-pressed="false">全部</button><button class="chip-btn" type="button" data-group="tag" data-value="ABI" aria-pressed="false">#ABI</button><button class="chip-btn" type="button" data-group="tag" data-value="APK" aria-pressed="false">#APK</button><button class="chip-btn" type="button" data-group="tag" data-value="ASCII" aria-pressed="false">#ASCII</button><button class="chip-btn" type="button" data-group="tag" data-value="Android" aria-pressed="false">#Android</button><button class="chip-btn" type="button" data-group="tag" data-value="Base64" aria-pressed="false">#Base64</button><button class="chip-btn" type="button" data-group="tag" data-value="C++" aria-pressed="false">#C++</button><button class="chip-btn" type="button" data-group="tag" data-value="CPython" aria-pressed="false">#CPython</button><button class="chip-btn" type="button" data-group="tag" data-value="DIE" aria-pressed="false">#DIE</button><button class="chip-btn" type="button" data-group="tag" data-value="ELF" aria-pressed="false">#ELF</button><button class="chip-btn" type="button" data-group="tag" data-value="GDB" aria-pressed="false">#GDB</button><button class="chip-btn" type="button" data-group="tag" data-value="Hex-Rays" aria-pressed="false">#Hex-Rays</button><button class="chip-btn" type="button" data-group="tag" data-value="IDA" aria-pressed="false">#IDA</button><button class="chip-btn" type="button" data-group="tag" data-value="JNI" aria-pressed="false">#JNI</button><button class="chip-btn" type="button" data-group="tag" data-value="LaTeX" aria-pressed="false">#LaTeX</button><button class="chip-btn" type="button" data-group="tag" data-value="Linux" aria-pressed="false">#Linux</button><button class="chip-btn" type="button" data-group="tag" data-value="Markdown" aria-pressed="false">#Markdown</button><button class="chip-btn" type="button" data-group="tag" data-value="PE" aria-pressed="false">#PE</button><button class="chip-btn" type="button" data-group="tag" data-value="PIE" aria-pressed="false">#PIE</button><button class="chip-btn" type="button" data-group="tag" data-value="Python" aria-pressed="false">#Python</button><button class="chip-btn" type="button" data-group="tag" data-value="RC4" aria-pressed="false">#RC4</button><button class="chip-btn" type="button" data-group="tag" data-value="RVA" aria-pressed="false">#RVA</button><button class="chip-btn" type="button" data-group="tag" data-value="SHA-256" aria-pressed="false">#SHA-256</button><button class="chip-btn" type="button" data-group="tag" data-value="Typora" aria-pressed="false">#Typora</button><button class="chip-btn" type="button" data-group="tag" data-value="UPX" aria-pressed="false">#UPX</button><button class="chip-btn" type="button" data-group="tag" data-value="file 命令" aria-pressed="false">#file 命令</button><button class="chip-btn" type="button" data-group="tag" data-value="jadx" aria-pressed="false">#jadx</button><button class="chip-btn" type="button" data-group="tag" data-value="memcmp" aria-pressed="false">#memcmp</button><button class="chip-btn" type="button" data-group="tag" data-value="native" aria-pressed="false">#native</button><button class="chip-btn" type="button" data-group="tag" data-value="pyc" aria-pressed="false">#pyc</button><button class="chip-btn" type="button" data-group="tag" data-value="so" aria-pressed="false">#so</button><button class="chip-btn" type="button" data-group="tag" data-value="spark" aria-pressed="false">#spark</button><button class="chip-btn" type="button" data-group="tag" data-value="strings" aria-pressed="false">#strings</button><button class="chip-btn" type="button" data-group="tag" data-value="x86-64" aria-pressed="false">#x86-64</button><button class="chip-btn" type="button" data-group="tag" data-value="专题导航" aria-pressed="false">#专题导航</button><button class="chip-btn" type="button" data-group="tag" data-value="交叉引用" aria-pressed="false">#交叉引用</button><button class="chip-btn" type="button" data-group="tag" data-value="公式" aria-pressed="false">#公式</button><button class="chip-btn" type="button" data-group="tag" data-value="内存" aria-pressed="false">#内存</button><button class="chip-btn" type="button" data-group="tag" data-value="函数" aria-pressed="false">#函数</button><button class="chip-btn" type="button" data-group="tag" data-value="加壳" aria-pressed="false">#加壳</button><button class="chip-btn" type="button" data-group="tag" data-value="动态调试" aria-pressed="false">#动态调试</button><button class="chip-btn" type="button" data-group="tag" data-value="压缩" aria-pressed="false">#压缩</button><button class="chip-btn" type="button" data-group="tag" data-value="原像" aria-pressed="false">#原像</button><button class="chip-btn" type="button" data-group="tag" data-value="参数寄存器" aria-pressed="false">#参数寄存器</button><button class="chip-btn" type="button" data-group="tag" data-value="反汇编" aria-pressed="false">#反汇编</button><button class="chip-btn" type="button" data-group="tag" data-value="反编译" aria-pressed="false">#反编译</button><button class="chip-btn" type="button" data-group="tag" data-value="反调试" aria-pressed="false">#反调试</button><button class="chip-btn" type="button" data-group="tag" data-value="命令" aria-pressed="false">#命令</button><button class="chip-btn" type="button" data-group="tag" data-value="哈希" aria-pressed="false">#哈希</button><button class="chip-btn" type="button" data-group="tag" data-value="图形视图" aria-pressed="false">#图形视图</button><button class="chip-btn" type="button" data-group="tag" data-value="基础" aria-pressed="false">#基础</button><button class="chip-btn" type="button" data-group="tag" data-value="复制循环" aria-pressed="false">#复制循环</button><button class="chip-btn" type="button" data-group="tag" data-value="字节" aria-pressed="false">#字节</button><button class="chip-btn" type="button" data-group="tag" data-value="字节序" aria-pressed="false">#字节序</button><button class="chip-btn" type="button" data-group="tag" data-value="字节码" aria-pressed="false">#字节码</button><button class="chip-btn" type="button" data-group="tag" data-value="寄存器" aria-pressed="false">#寄存器</button><button class="chip-btn" type="button" data-group="tag" data-value="寄存器别名" aria-pressed="false">#寄存器别名</button><button class="chip-btn" type="button" data-group="tag" data-value="对称加密" aria-pressed="false">#对称加密</button><button class="chip-btn" type="button" data-group="tag" data-value="寻址模式" aria-pressed="false">#寻址模式</button><button class="chip-btn" type="button" data-group="tag" data-value="导入表" aria-pressed="false">#导入表</button><button class="chip-btn" type="button" data-group="tag" data-value="导出表" aria-pressed="false">#导出表</button><button class="chip-btn" type="button" data-group="tag" data-value="工具" aria-pressed="false">#工具</button><button class="chip-btn" type="button" data-group="tag" data-value="工具链" aria-pressed="false">#工具链</button><button class="chip-btn" type="button" data-group="tag" data-value="常量还原" aria-pressed="false">#常量还原</button><button class="chip-btn" type="button" data-group="tag" data-value="异常传播" aria-pressed="false">#异常传播</button><button class="chip-btn" type="button" data-group="tag" data-value="异常处理" aria-pressed="false">#异常处理</button><button class="chip-btn" type="button" data-group="tag" data-value="异或" aria-pressed="false">#异或</button><button class="chip-btn" type="button" data-group="tag" data-value="归档" aria-pressed="false">#归档</button><button class="chip-btn" type="button" data-group="tag" data-value="循环移位" aria-pressed="false">#循环移位</button><button class="chip-btn" type="button" data-group="tag" data-value="手册" aria-pressed="false">#手册</button><button class="chip-btn" type="button" data-group="tag" data-value="指令" aria-pressed="false">#指令</button><button class="chip-btn" type="button" data-group="tag" data-value="排错" aria-pressed="false">#排错</button><button class="chip-btn" type="button" data-group="tag" data-value="控制流" aria-pressed="false">#控制流</button><button class="chip-btn" type="button" data-group="tag" data-value="掩码" aria-pressed="false">#掩码</button><button class="chip-btn" type="button" data-group="tag" data-value="摘要" aria-pressed="false">#摘要</button><button class="chip-btn" type="button" data-group="tag" data-value="文件系统" aria-pressed="false">#文件系统</button><button class="chip-btn" type="button" data-group="tag" data-value="文件识别" aria-pressed="false">#文件识别</button><button class="chip-btn" type="button" data-group="tag" data-value="断点" aria-pressed="false">#断点</button><button class="chip-btn" type="button" data-group="tag" data-value="条件跳转" aria-pressed="false">#条件跳转</button><button class="chip-btn" type="button" data-group="tag" data-value="标志位" aria-pressed="false">#标志位</button><button class="chip-btn" type="button" data-group="tag" data-value="栈" aria-pressed="false">#栈</button><button class="chip-btn" type="button" data-group="tag" data-value="汇编" aria-pressed="false">#汇编</button><button class="chip-btn" type="button" data-group="tag" data-value="流密码" aria-pressed="false">#流密码</button><button class="chip-btn" type="button" data-group="tag" data-value="混淆" aria-pressed="false">#混淆</button><button class="chip-btn" type="button" data-group="tag" data-value="碰撞" aria-pressed="false">#碰撞</button><button class="chip-btn" type="button" data-group="tag" data-value="算法还原" aria-pressed="false">#算法还原</button><button class="chip-btn" type="button" data-group="tag" data-value="类型" aria-pressed="false">#类型</button><button class="chip-btn" type="button" data-group="tag" data-value="索引" aria-pressed="false">#索引</button><button class="chip-btn" type="button" data-group="tag" data-value="结构体" aria-pressed="false">#结构体</button><button class="chip-btn" type="button" data-group="tag" data-value="编码" aria-pressed="false">#编码</button><button class="chip-btn" type="button" data-group="tag" data-value="网址" aria-pressed="false">#网址</button><button class="chip-btn" type="button" data-group="tag" data-value="网络" aria-pressed="false">#网络</button><button class="chip-btn" type="button" data-group="tag" data-value="脱壳" aria-pressed="false">#脱壳</button><button class="chip-btn" type="button" data-group="tag" data-value="节区" aria-pressed="false">#节区</button><button class="chip-btn" type="button" data-group="tag" data-value="节区表" aria-pressed="false">#节区表</button><button class="chip-btn" type="button" data-group="tag" data-value="花指令" aria-pressed="false">#花指令</button><button class="chip-btn" type="button" data-group="tag" data-value="表达式" aria-pressed="false">#表达式</button><button class="chip-btn" type="button" data-group="tag" data-value="调用约定" aria-pressed="false">#调用约定</button><button class="chip-btn" type="button" data-group="tag" data-value="调试" aria-pressed="false">#调试</button><button class="chip-btn" type="button" data-group="tag" data-value="逆向" aria-pressed="false">#逆向</button><button class="chip-btn" type="button" data-group="tag" data-value="速查" aria-pressed="false">#速查</button><button class="chip-btn" type="button" data-group="tag" data-value="静态分析" aria-pressed="false">#静态分析</button><button class="chip-btn" type="button" data-group="tag" data-value="预处理" aria-pressed="false">#预处理</button></div>
+  <p class="muted small" id="catalog-count">共 32 条</p>
+</section>
+
+<div id="catalog-list" class="catalog-list">
+  
+  <article class="catalog-item" data-kind="note" data-category="reverse" data-event="" data-tags="PE|节区表|导入表|导出表|RVA|调用约定">
+    <h2><a href="notes/windows-pe-basics.html">Windows 逆向基础：从 PE 文件到函数调用</a></h2>
+    <p class="muted">拿到一个 EXE，先看导入、再看导出，最后回到调用点跟参数。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#PE</span></li><li><span>#节区表</span></li><li><span>#导入表</span></li><li><span>#导出表</span></li><li><span>#RVA</span></li><li><span>#调用约定</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="reverse" data-event="" data-tags="汇编|寄存器别名|条件跳转|复制循环|花指令|异常传播">
+    <h2><a href="notes/asm-dataflow.html">从汇编读出数据流和控制流</a><span class="badge-archive">归档版本</span></h2>
+    <p class="muted">先记三件事：这一轮搬了几字节、从哪读往哪写、到什么时候停。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#汇编</span></li><li><span>#寄存器别名</span></li><li><span>#条件跳转</span></li><li><span>#复制循环</span></li><li><span>#花指令</span></li><li><span>#异常传播</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="reverse" data-event="" data-tags="汇编|寄存器|寻址模式|指令|栈|标志位">
+    <h2><a href="notes/asm-basics.html">汇编语言</a></h2>
+    <p class="muted">寄存器、Intel 与 AT&amp;T 语法、操作数与寻址、常用指令、栈与标志位。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#汇编</span></li><li><span>#寄存器</span></li><li><span>#寻址模式</span></li><li><span>#指令</span></li><li><span>#栈</span></li><li><span>#标志位</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="reverse" data-event="" data-tags="索引|专题导航|spark|归档">
+    <h2><a href="notes/spark-guide.html">Spark 知识总结 · 专题导航</a></h2>
+    <p class="muted">原始 summary 的 22 节分别落到哪篇笔记，以及哪些解释保留原话。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#索引</span></li><li><span>#专题导航</span></li><li><span>#spark</span></li><li><span>#归档</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="reverse" data-event="" data-tags="逆向|工具链|文件识别|反编译">
+    <h2><a href="notes/reverse-intro.html">软件逆向入门</a></h2>
+    <p class="muted">逆向策略、工具链与文件识别，先把流程走顺再谈技巧。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#逆向</span></li><li><span>#工具链</span></li><li><span>#文件识别</span></li><li><span>#反编译</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="reverse" data-event="" data-tags="调用约定|x86-64|参数寄存器">
+    <h2><a href="notes/calling-conventions.html">x86-64 调用约定入门</a></h2>
+    <p class="muted">Windows 用 RCX/RDX/R8/R9，Linux 用 RDI/RSI/RDX/RCX/R8/R9。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#调用约定</span></li><li><span>#x86-64</span></li><li><span>#参数寄存器</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="reverse" data-event="" data-tags="PE|节区|ELF|file 命令|PIE">
+    <h2><a href="notes/pe-sections.html">PE 节区与 ELF 标识</a></h2>
+    <p class="muted">节区含义速查，以及 `file` 输出里 PIE / stripped / dynamically linked 的含义。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#PE</span></li><li><span>#节区</span></li><li><span>#ELF</span></li><li><span>#file 命令</span></li><li><span>#PIE</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="reverse" data-event="" data-tags="字节序|掩码|循环移位|Python">
+    <h2><a href="notes/endianness-bitmask.html">字节序与位掩码</a></h2>
+    <p class="muted">小端与大端的字节排列，掩码选位，以及 Python 为什么需要掩码。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#字节序</span></li><li><span>#掩码</span></li><li><span>#循环移位</span></li><li><span>#Python</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="reverse" data-event="" data-tags="Python|pyc|字节码|CPython">
+    <h2><a href="notes/python-bytecode.html">CPython 字节码与 pyc 缓存</a></h2>
+    <p class="muted">源码 → 代码对象 → 字节码 → pyc：分层理解 Python 逆向。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#Python</span></li><li><span>#pyc</span></li><li><span>#字节码</span></li><li><span>#CPython</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="reverse" data-event="" data-tags="Android|APK|JNI|ABI|native">
+    <h2><a href="notes/android-jni.html">Android ABI 与 JNI 基础</a></h2>
+    <p class="muted">APK 里的 lib/ 多 ABI、native 与 JNI、符号命名与显式注册。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#Android</span></li><li><span>#APK</span></li><li><span>#JNI</span></li><li><span>#ABI</span></li><li><span>#native</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="crypto" data-event="" data-tags="哈希|摘要|SHA-256|碰撞|原像">
+    <h2><a href="notes/hash-digest.html">哈希与摘要</a></h2>
+    <p class="muted">定长摘要、机密性与表示形式、「不可逆」的两层意思。</p>
+    <p class="meta-row">
+      <span class="chip">密码学</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#哈希</span></li><li><span>#摘要</span></li><li><span>#SHA-256</span></li><li><span>#碰撞</span></li><li><span>#原像</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="crypto" data-event="" data-tags="流密码|RC4|对称加密|异或">
+    <h2><a href="notes/crypto-stream.html">加密与流密码</a></h2>
+    <p class="muted">RC4 属于哪一类，种子与伪随机序列怎么理解。</p>
+    <p class="meta-row">
+      <span class="chip">密码学</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#流密码</span></li><li><span>#RC4</span></li><li><span>#对称加密</span></li><li><span>#异或</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="crypto" data-event="" data-tags="编码|Base64|ASCII|字节">
+    <h2><a href="notes/encoding-base64.html">字符编码与 Base64</a></h2>
+    <p class="muted">从字符到字节，再到 Base64 的表示形式。</p>
+    <p class="meta-row">
+      <span class="chip">密码学</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#编码</span></li><li><span>#Base64</span></li><li><span>#ASCII</span></li><li><span>#字节</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="tools" data-event="" data-tags="GDB|断点|调试|寄存器|内存">
+    <h2><a href="notes/gdb-basics.html">GDB 基础调试</a></h2>
+    <p class="muted">启动运行、断点管理、单步与流程控制、寄存器/内存/栈查看。</p>
+    <p class="meta-row">
+      <span class="chip">工具与命令</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#GDB</span></li><li><span>#断点</span></li><li><span>#调试</span></li><li><span>#寄存器</span></li><li><span>#内存</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="tools" data-event="" data-tags="Linux|命令|文件系统|网络|压缩">
+    <h2><a href="notes/linux-commands.html">Linux 基础命令</a></h2>
+    <p class="muted">文件系统、查看修改、系统管理、网络、压缩与密码学命令速查。</p>
+    <p class="meta-row">
+      <span class="chip">工具与命令</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#Linux</span></li><li><span>#命令</span></li><li><span>#文件系统</span></li><li><span>#网络</span></li><li><span>#压缩</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="tools" data-event="" data-tags="UPX|加壳|压缩|脱壳">
+    <h2><a href="notes/upx-guide.html">UPX 使用手册</a></h2>
+    <p class="muted">压缩后的可执行文件为什么还能跑，壳与安装包有什么区别。</p>
+    <p class="meta-row">
+      <span class="chip">工具与命令</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#UPX</span></li><li><span>#加壳</span></li><li><span>#压缩</span></li><li><span>#脱壳</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="tools" data-event="" data-tags="IDA|图形视图|排错|花指令">
+    <h2><a href="notes/ida-faq.html">IDA 使用过程中的常见问题</a></h2>
+    <p class="muted">图形视图报错的处理，以及花指令为什么让反汇编难读。</p>
+    <p class="meta-row">
+      <span class="chip">工具与命令</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#IDA</span></li><li><span>#图形视图</span></li><li><span>#排错</span></li><li><span>#花指令</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="tools" data-event="" data-tags="IDA|手册|反汇编|结构体|Hex-Rays">
+    <h2><a href="notes/ida-manual.html">IDA 使用手册（完整版）</a></h2>
+    <p class="muted">启动流程、桌面与各窗口、反汇编操作、结构体、签名、反编译与调试。</p>
+    <p class="meta-row">
+      <span class="chip">工具与命令</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#IDA</span></li><li><span>#手册</span></li><li><span>#反汇编</span></li><li><span>#结构体</span></li><li><span>#Hex-Rays</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="tools" data-event="" data-tags="Typora|Markdown|LaTeX|公式">
+    <h2><a href="notes/typora-manual.html">Typora 语法与公式排版手册</a></h2>
+    <p class="muted">区域元素、快捷键与 LaTeX 公式汇总，含矩阵、表格与多行对齐。</p>
+    <p class="meta-row">
+      <span class="chip">工具与命令</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#Typora</span></li><li><span>#Markdown</span></li><li><span>#LaTeX</span></li><li><span>#公式</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="reference" data-event="" data-tags="C++|基础|类型|表达式">
+    <h2><a href="notes/cpp-notes-1.html">C++ 笔记（一）</a></h2>
+    <p class="muted">程序基本要素、数据类型与表达式、命名空间与关键字。</p>
+    <p class="meta-row">
+      <span class="chip">离线参考资料</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#C++</span></li><li><span>#基础</span></li><li><span>#类型</span></li><li><span>#表达式</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="reference" data-event="" data-tags="C++|函数|预处理|控制流">
+    <h2><a href="notes/cpp-notes-2.html">C++ 笔记（二）</a></h2>
+    <p class="muted">基本流程输入、函数、编译预处理。</p>
+    <p class="meta-row">
+      <span class="chip">离线参考资料</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#C++</span></li><li><span>#函数</span></li><li><span>#预处理</span></li><li><span>#控制流</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="note" data-category="reference" data-event="" data-tags="网址|工具|速查">
+    <h2><a href="notes/dev-tools-links.html">开发工具网址</a></h2>
+    <p class="muted">语言运行环境与 AI 工具的官网入口。</p>
+    <p class="meta-row">
+      <span class="chip">离线参考资料</span>
+      <span class="chip chip-ghost">知识笔记</span>
+      <span class="chip chip-ghost">赛事 —</span>
+    </p>
+    <ul class="tags"><li><span>#网址</span></li><li><span>#工具</span></li><li><span>#速查</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="writeup" data-category="reverse" data-event="spark-2026" data-tags="PE|strings|节区表|导出表">
+    <h2><a href="writeups/teyvat-1.html">提瓦特委托局·一：欢迎来到逆向世界</a></h2>
+    <p class="muted">从运行提示出发，用 strings、节区表和导出表拼出三段 flag。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">题解</span>
+      <span class="chip chip-alt">赛事 · spark 2026</span>
+    </p>
+    <ul class="tags"><li><span>#PE</span></li><li><span>#strings</span></li><li><span>#节区表</span></li><li><span>#导出表</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="writeup" data-category="reverse" data-event="spark-2026" data-tags="IDA|memcmp|交叉引用|花指令">
+    <h2><a href="writeups/teyvat-2.html">提瓦特委托局·二：前面的区域，以后再来吧</a></h2>
+    <p class="muted">从 memcmp 交叉引用找到密钥与密文，再写解码脚本。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">题解</span>
+      <span class="chip chip-alt">赛事 · spark 2026</span>
+    </p>
+    <ul class="tags"><li><span>#IDA</span></li><li><span>#memcmp</span></li><li><span>#交叉引用</span></li><li><span>#花指令</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="writeup" data-category="reverse" data-event="spark-2026" data-tags="逆向|静态分析|算法还原">
+    <h2><a href="writeups/teyvat-3.html">提瓦特委托局·三：构造与混沌</a></h2>
+    <p class="muted">静态分析为主，结合混沌映射式的构造还原输入。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">题解</span>
+      <span class="chip chip-alt">赛事 · spark 2026</span>
+    </p>
+    <ul class="tags"><li><span>#逆向</span></li><li><span>#静态分析</span></li><li><span>#算法还原</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="writeup" data-category="reverse" data-event="spark-2026" data-tags="DIE|IDA|常量还原|异常处理">
+    <h2><a href="writeups/teyvat-4.html">提瓦特委托局·四：向着星辰与1&amp;￥……%！</a></h2>
+    <p class="muted">黑盒到 DIE 再到 IDA，还原一长串常量运算。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">题解</span>
+      <span class="chip chip-alt">赛事 · spark 2026</span>
+    </p>
+    <ul class="tags"><li><span>#DIE</span></li><li><span>#IDA</span></li><li><span>#常量还原</span></li><li><span>#异常处理</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="writeup" data-category="reverse" data-event="spark-2026" data-tags="GDB|ELF|动态调试|寄存器">
+    <h2><a href="writeups/manbo-1.html">曼波维修部·一：你先别急，让它跑一下</a></h2>
+    <p class="muted">Linux ELF + GDB 动态调试，跟着寄存器读出解密流程。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">题解</span>
+      <span class="chip chip-alt">赛事 · spark 2026</span>
+    </p>
+    <ul class="tags"><li><span>#GDB</span></li><li><span>#ELF</span></li><li><span>#动态调试</span></li><li><span>#寄存器</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="writeup" data-category="reverse" data-event="spark-2026" data-tags="APK|jadx|Android|混淆">
+    <h2><a href="writeups/galactic-1.html">银河售后中心·一：垃圾桶也要验证码？</a></h2>
+    <p class="muted">APK 静态分析：jadx 全局搜索定位校验逻辑。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">题解</span>
+      <span class="chip chip-alt">赛事 · spark 2026</span>
+    </p>
+    <ul class="tags"><li><span>#APK</span></li><li><span>#jadx</span></li><li><span>#Android</span></li><li><span>#混淆</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="writeup" data-category="reverse" data-event="spark-2026" data-tags="APK|JNI|native|so">
+    <h2><a href="writeups/galactic-2.html">银河售后中心·二：黑塔女士，别转了</a></h2>
+    <p class="muted">Java 层与 native 层配合校验，跟到 libmaintenance.so。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">题解</span>
+      <span class="chip chip-alt">赛事 · spark 2026</span>
+    </p>
+    <ul class="tags"><li><span>#APK</span></li><li><span>#JNI</span></li><li><span>#native</span></li><li><span>#so</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="writeup" data-category="reverse" data-event="spark-2026" data-tags="UPX|脱壳|IDA|memcmp">
+    <h2><a href="writeups/asara-1.html">阿萨拉下班指南·一：机密档案</a></h2>
+    <p class="muted">UPX 加壳 → 脱壳 → IDA 静态分析定位 memcmp。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">题解</span>
+      <span class="chip chip-alt">赛事 · spark 2026</span>
+    </p>
+    <ul class="tags"><li><span>#UPX</span></li><li><span>#脱壳</span></li><li><span>#IDA</span></li><li><span>#memcmp</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="writeup" data-category="reverse" data-event="moectf-2026" data-tags="异或|反调试|静态分析">
+    <h2><a href="writeups/moectf-bbxor.html">bbxor 逆向题解</a></h2>
+    <p class="muted">查壳、静态分析到异或解码的完整流程。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">题解</span>
+      <span class="chip chip-alt">赛事 · moectf 2026</span>
+    </p>
+    <ul class="tags"><li><span>#异或</span></li><li><span>#反调试</span></li><li><span>#静态分析</span></li></ul>
+  </article>
+  <article class="catalog-item" data-kind="writeup" data-category="reverse" data-event="moectf-2026" data-tags="汇编|复制循环|异或|条件跳转">
+    <h2><a href="writeups/moectf-assembly.html">Assembly 逆向题解</a></h2>
+    <p class="muted">照着汇编逐段还原复制循环、条件判断与异或解密。</p>
+    <p class="meta-row">
+      <span class="chip">逆向工程</span>
+      <span class="chip chip-ghost">题解</span>
+      <span class="chip chip-alt">赛事 · moectf 2026</span>
+    </p>
+    <ul class="tags"><li><span>#汇编</span></li><li><span>#复制循环</span></li><li><span>#异或</span></li><li><span>#条件跳转</span></li></ul>
+  </article>
+</div>
+<p class="muted small" id="catalog-empty" hidden>没有符合筛选条件的条目。</p>
+<script type="application/json" id="catalog-count-total">32</script>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

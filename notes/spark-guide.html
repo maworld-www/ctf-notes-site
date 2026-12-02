@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
       <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -56,7 +58,7 @@
 <p>找到程序入口点 → dump 内存 → 修复导入表</p>
 <p><strong>1> 找程序入口点（ESP 定律 + 手工回溯）</strong></p>
 <p>ESP 定律原理：<strong>栈平衡的反向利用</strong>。壳入口处栈顶存着"某个重要值"，跳 OEP 前一定会 <code>pop/ret</code> 取走它。所以监视"栈顶 8 字节被读走"，命中点往后找就能看到 <code>jmp</code>。</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">asm</span></div><pre class="code"><code>bph rsp, rw        ; 把 [RSP] 当数据断点，监视读/写</code></pre></div>
+<div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">asm</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>bph rsp, rw        ; 把 [RSP] 当数据断点，监视读/写</code></pre></div>
 <p>断点失效时，可以改为<strong>手工往下翻，找一连串出栈 + 后续 jmp</strong>，在其上一步下断点，单步 <code>F7</code> 步入 <code>jmp</code>，进入后立刻再下断点。</p>
 <p><strong>2> x64dbg 三种断点</strong></p>
 <div class="table-wrap"><table><thead><tr><th>类型</th><th>怎么设</th><th>特点</th></tr></thead><tbody><tr><td>软件断点</td><td>选中行 <code>F2</code> / <code>bp 地址</code></td><td>数量无限，但<strong>会改内存字节</strong>，壳自校验会发现</td></tr><tr><td>硬件断点</td><td><code>bph 地址, 类型</code></td><td>只有 <strong>4 个</strong>，不改内存，<strong>可监视读/写</strong></td></tr><tr><td>内存断点</td><td>右键 → 内存访问/写入</td><td>粒度是<strong>整页 4KB</strong>，一罩一大片</td></tr><tr><td>单步</td><td><code>F7</code> 步入 / <code>F8</code> 步过</td><td>最细但慢，<strong>跟尾跳转只能用 F7</strong></td></tr></tbody></table></div>
@@ -65,7 +67,7 @@
 <aside class="callout c-warning"><p class="callout-title">原稿的自我提醒</p><div class="callout-body"><p>（这里我并不是很会，后续还需要继续学习这方面的知识，<strong>特别是导入表的修复，和如何判断 dump 后程序代码完整性</strong>）</p></div></aside>
 <h4 id="9.-如何关闭内存地址随机化">9. 如何关闭内存地址随机化<a class="anchor" href="#9.-如何关闭内存地址随机化" aria-label="本节链接">#</a></h4>
 <p>在 <code>gdb</code> 里面关：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>set disable-randomization on</code></pre></div>
+<div class="code-wrap" id="code-2" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>set disable-randomization on</code></pre></div>
 <blockquote><p><strong>gdb 默认就在关</strong>，所以很多时候"没关也固定"是因为 gdb 帮你关了。</p></blockquote>
 <h4 id="12.-什么是壳？">12. 什么是壳？<a class="anchor" href="#12.-什么是壳？" aria-label="本节链接">#</a></h4>
 <p>壳 = 在原程序外面套的一段"先运行的代码"。它负责在内存中把原程序还原出来，然后跳过去执行。</p>
@@ -80,7 +82,7 @@
 <h4 id="14.-RC4-的加密算法">14. RC4 的加密算法<a class="anchor" href="#14.-RC4-的加密算法" aria-label="本节链接">#</a></h4>
 <blockquote><p>RC4 是<strong>对称密码、流密码</strong>。他的核心是一个 256 字节的 <strong>S 盒</strong>（S-Box，一个 0~255 的置换）+ 两个下标 i、j</p></blockquote>
 <p><strong>他的原理是：</strong>用密钥把 0~255 的"顺序表"打乱成一张伪随机置换表，然后像从这张表里"随机抽牌"一样，一字节一字节地抽出密钥流，与明文异或。</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">python</span></div><pre class="code"><code>def RC4(key, data):
+<div class="code-wrap code-long" id="code-3" data-lines="20" data-collapsed="1"><div class="code-head"><span class="lang">python</span><span class="code-lines">20 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-3" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>def RC4(key, data):
     #key/data 都传 bytes，返回 bytes。加解密同一函数
     S = list(range(256))                          # S 盒
     v9 = 0
@@ -109,6 +111,7 @@
   </div>
 </article>
 <section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="calling-conventions.html">x86-64 调用约定入门</a></h3><p class="muted small">Windows 用 RCX/RDX/R8/R9，Linux 用 RDI/RSI/RDX/RCX/R8/R9。</p></li><li><h3><a href="pe-sections.html">PE 节区与 ELF 标识</a></h3><p class="muted small">节区含义速查，以及 `file` 输出里 PIE / stripped / dynamically linked 的含义。</p></li><li><h3><a href="windows-pe-basics.html">Windows 逆向基础：从 PE 文件到函数调用</a></h3><p class="muted small">拿到一个 EXE，先看导入、再看导出，最后回到调用点跟参数。</p></li><li><h3><a href="upx-guide.html">UPX 使用手册</a></h3><p class="muted small">压缩后的可执行文件为什么还能跑，壳与安装包有什么区别。</p></li><li><h3><a href="endianness-bitmask.html">字节序与位掩码</a></h3><p class="muted small">小端与大端的字节排列，掩码选位，以及 Python 为什么需要掩码。</p></li><li><h3><a href="gdb-basics.html">GDB 基础调试</a></h3><p class="muted small">启动运行、断点管理、单步与流程控制、寄存器/内存/栈查看。</p></li><li><h3><a href="crypto-stream.html">加密与流密码</a></h3><p class="muted small">RC4 属于哪一类，种子与伪随机序列怎么理解。</p></li><li><h3><a href="encoding-base64.html">字符编码与 Base64</a></h3><p class="muted small">从字符到字节，再到 Base64 的表示形式。</p></li><li><h3><a href="android-jni.html">Android ABI 与 JNI 基础</a></h3><p class="muted small">APK 里的 lib/ 多 ABI、native 与 JNI、符号命名与显式注册。</p></li></ul></section>
+
 </main>
 <footer class="footer">
   <div class="wrap">

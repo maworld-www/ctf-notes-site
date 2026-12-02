@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
       <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -49,7 +51,7 @@
 <h4 id="1.1c++程序的基本要素">1.1c++程序的基本要素<a class="anchor" href="#1.1c++程序的基本要素" aria-label="本节链接">#</a></h4>
 <h5 id="1.注释">1.注释<a class="anchor" href="#1.注释" aria-label="本节链接">#</a></h5>
 <p>c++中用<code>//</code>来表示注释，例如</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int a=1      //给a赋值为1</code></pre></div>
+<div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>int a=1      //给a赋值为1</code></pre></div>
 <p>注释只起到解释程序段的功能，不参与命令</p>
 <h5 id="2.编译预处理指令">2.编译预处理指令<a class="anchor" href="#2.编译预处理指令" aria-label="本节链接">#</a></h5>
 <p>C++ 程序的编译过程分为四个阶段：<strong>预处理 -> 编译 -> 汇编 -> 链接</strong>。“预处理”就是<strong>正式编译代码之前</strong>的一个预备阶段。在这个阶段，编译器还没开始真正把 C++ 翻译成机器码，而是先处理那些以 <strong><code>#</code></strong> 开头的特殊命令，也就是<strong>预处理指令</strong>。</p>
@@ -74,7 +76,7 @@
 <p>  ``<code>c++   #ifdef _WIN32       // Windows 平台专用的代码   #else       // Linux / Mac 平台专用的代码   #endif   </code>``</p>
 <h5 id="3.使用标准命名空间std">3.使用标准命名空间std<a class="anchor" href="#3.使用标准命名空间std" aria-label="本节链接">#</a></h5>
 <p>代码为</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>using namespace std</code></pre></div>
+<div class="code-wrap" id="code-2" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>using namespace std</code></pre></div>
 <p><span class="pending" title="该锚点在本页不存在"><strong>跳转到锚点</strong><span class="pending-tag">锚点缺失</span></span></p>
 <aside class="callout c-note"><p class="callout-title">补充：std::cout 怎么读？</p><div class="callout-body"><p>把 std::cout 读成「std 命名空间里的 cout」。例如 std::cout 和 std::cin 都用同一个前缀。看到 :: 时，可以先看左边提供了什么作用域，再看右边的名字。</p></div></aside>
 <h5 id="4.主函数main">4.主函数<code>main</code><a class="anchor" href="#4.主函数main" aria-label="本节链接">#</a></h5>
@@ -83,11 +85,11 @@
 <p>每一个语句都要以分号<code>;</code>结尾，分为<strong>说明语句</strong>和<strong>执行语句</strong>。<mark>说明语句用于说明程序中使用的变量，函数等的类型和参数</mark>，执行语句用于执行某种功能。</p>
 <h5 id="6.输入与输出">6.输入与输出<a class="anchor" href="#6.输入与输出" aria-label="本节链接">#</a></h5>
 <p>在c++中</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>cin&gt;&gt;     //输出语句</code></pre></div>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>cout&lt;&lt;    //输入语句</code></pre></div>
+<div class="code-wrap" id="code-3" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>cin&gt;&gt;     //输出语句</code></pre></div>
+<div class="code-wrap" id="code-4" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>cout&lt;&lt;    //输入语句</code></pre></div>
 <p>他们的头文件就是<code>&lt;iostream&gt;</code>命名空间在<code>std</code></p>
 <p>i<strong>在连续输入多个值时：</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int a, b, c;
+<div class="code-wrap" id="code-5" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>int a, b, c;
 cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;      // 输入：10 20 30（用空格或回车隔开）</code></pre></div>
 <p><code>cin</code> <strong>会自动根据变量类型进行类型转换（你输入数字字符，它会转为对应整数或小数）。</strong></p>
 <hr>
@@ -175,8 +177,8 @@ cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;      // 输入：10 20 30（用空格或�
 <h5 id="1.常量">1.常量<a class="anchor" href="#1.常量" aria-label="本节链接">#</a></h5>
 <p>常量是指程序在运行过程中其值始终不变的量，其中直接表示的量为<strong>直接常量</strong>，用符号表示的量称为<strong>符号常量</strong>。</p>
 <p><strong>在c++中有两种方法定义符号常量：</strong>一种是用编译预处理指令；另一种是使用C++中的常量说明符<code>coust</code>，例如</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>#define PI 3.1415926</code></pre></div>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>const double radius=2.5</code></pre></div>
+<div class="code-wrap" id="code-6" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>#define PI 3.1415926</code></pre></div>
+<div class="code-wrap" id="code-7" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>const double radius=2.5</code></pre></div>
 <blockquote><p><strong>注意：</strong>在程序中符号常量必须先定义后使用，并且符号常量在程序中只能引用不能改变其值。<strong>并且</strong><code>const</code> 常量在定义时<strong>必须初始化</strong>，定义后不可修改。</p></blockquote>
 <h5 id="2.变量">2.变量<a class="anchor" href="#2.变量" aria-label="本节链接">#</a></h5>
 <p>在程序的执行过程中，其值是可以改变的的量称为变量。</p>
@@ -186,7 +188,7 @@ cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;      // 输入：10 20 30（用空格或�
 <h6 id="2原则"><font color="red">2>原则</font><a class="anchor" href="#2原则" aria-label="本节链接">#</a></h6>
 <p>先定义后使用。例如<code>int a</code>是定义，<strong>旨在在内存中给变量开辟一块存储空间，摈弃指明该存储空间的数据类型和名字。</strong></p>
 <h6 id="3变量初始化方式"><font color="red">3>变量初始化方式</font><a class="anchor" href="#3变量初始化方式" aria-label="本节链接">#</a></h6>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int a = 0;    // 传统赋值
+<div class="code-wrap" id="code-8" data-lines="4"><div class="code-head"><span class="lang">c++</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>int a = 0;    // 传统赋值
 int a(0);     // 括号初始化
 int a = {0};  // 列表初始化
 int a{0};     // 列表初始化（C++11）</code></pre></div>
@@ -404,13 +406,13 @@ int a{0};     // 列表初始化（C++11）</code></pre></div>
 <h4 id="六、-自定义命名空间高级用法"><strong>六、 自定义命名空间（高级用法）</strong><a class="anchor" href="#六、-自定义命名空间高级用法" aria-label="本节链接">#</a></h4>
 <p><strong>除了用官方的，你可以建自己的命名空间，甚至玩出花来。</strong></p>
 <h5 id="1.-嵌套命名空间C++17-支持简写"><strong>1. 嵌套命名空间（C++17 支持简写）</strong><a class="anchor" href="#1.-嵌套命名空间C++17-支持简写" aria-label="本节链接">#</a></h5>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>namespace Company::Project::Module {
+<div class="code-wrap" id="code-9" data-lines="4"><div class="code-head"><span class="lang">c++</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>namespace Company::Project::Module {
     void doSomething() { ... }
 }
 // 访问：Company::Project::Module::doSomething();</code></pre></div>
 <h5 id="2.-内联命名空间inline-namespace"><strong>2. 内联命名空间（<code>inline namespace</code>）</strong><a class="anchor" href="#2.-内联命名空间inline-namespace" aria-label="本节链接">#</a></h5>
 <p><strong>这是 C++ 提供的一种版本管理机制。</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>namespace MyLib {
+<div class="code-wrap" id="code-10" data-lines="13"><div class="code-head"><span class="lang">c++</span><span class="code-lines">13 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>namespace MyLib {
     inline namespace v1 {      // 是 inline 的，可以直接被父空间访问
         void func() { /* 版本1的实现 */ }
     }
@@ -425,7 +427,7 @@ MyLib::func();
 MyLib::v2::func(); </code></pre></div>
 <h5 id="3.-匿名命名空间"><strong>3. 匿名命名空间</strong><a class="anchor" href="#3.-匿名命名空间" aria-label="本节链接">#</a></h5>
 <p><strong>没有名字的命名空间。作用等同于 C 语言里的 <code>static</code>，它里面的东西只能在本文件内访问，不会暴露给链接器，防止全局名字冲突。</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>namespace {
+<div class="code-wrap" id="code-11" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>namespace {
     int secret_value = 100; // 其他文件无法访问这个变量
 }</code></pre></div>
 <h3 id="常见的乱码图谱"><strong>常见的乱码图谱</strong><a class="anchor" href="#常见的乱码图谱" aria-label="本节链接">#</a></h3>
@@ -480,6 +482,7 @@ MyLib::v2::func(); </code></pre></div>
     <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#一，c++程序的基本要素">一，c++程序的基本要素</a></li><li class="lvl-3"><a href="#二，数据基本类型和表达式">二，数据基本类型和表达式</a></li><li class="lvl-2"><a href="#附录">附录</a></li><li class="lvl-3"><a href="#其他命名空间">其他命名空间</a></li><li class="lvl-3"><a href="#常见的乱码图谱">常见的乱码图谱</a></li><li class="lvl-3"><a href="#C++-的关键字部分">C++ 的关键字（部分）</a></li><li class="lvl-3"><a href="#其他头文件">其他头文件</a></li></ul></nav>
   </div>
 </article>
+
 
 </main>
 <footer class="footer">

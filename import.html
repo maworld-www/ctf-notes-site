@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地导入 · 逆向笔记站</title>
+<meta name="description" content="中文 CTF 知识库：按方向与赛事浏览笔记和题解，支持标题、标签与正文搜索，公式与提示框完整渲染。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="catalog.html">知识索引</a>
+      <a href="categories/index.html">按内容预览</a>
+      <a href="events/index.html">按赛事浏览</a>
+      <a href="cheatsheet.html">速查</a>
+      <a href="search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<h1>本地导入</h1>
+<p class="lede">把 Markdown 与配图拖进来做预览、查重、导出待审清单。<strong>文件不会上传</strong>，草稿与附件只存在这台机器的浏览器里；导入内容也不会进入本站的公开搜索索引。</p>
+
+<section class="panel">
+  <h2>1. 选择文件</h2>
+  <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="拖拽或点击选择 Markdown 与图片">
+    <p><strong>把 .md 和图片拖到这里</strong>，或 <label class="link-like" for="file-input">点击选择</label></p>
+    <p class="muted small">支持 .md / .markdown 与 .png .jpg .jpeg .webp .gif；一次可多选。</p>
+    <input id="file-input" type="file" multiple accept=".md,.markdown,.png,.jpg,.jpeg,.webp,.gif" hidden>
+  </div>
+  <ul id="import-queue" class="queue"></ul>
+  <p class="muted small" id="import-status" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+  <h2>2. 草稿（浏览器本地）</h2>
+  <div id="draft-list" class="draft-list"></div>
+  <p class="muted small">刷新页面后草稿仍在。点击草稿可查看预览与元数据。</p>
+</section>
+
+<section class="panel" id="preview-panel" hidden>
+  <h2>3. 预览与元数据</h2>
+  <div class="meta-form">
+    <label>标题<input id="f-title" type="text" placeholder="默认取正文第一个一级标题"></label>
+    <label>方向<select id="f-category"><option value="">待确认</option><option value="reverse">逆向工程</option><option value="crypto">密码学</option><option value="tools">工具与命令</option><option value="reference">离线参考资料</option></select></label>
+    <label>赛事<select id="f-event"><option value="">不属赛事</option><option value="spark-2026">spark 2026</option><option value="moectf-2026">moectf 2026</option></select></label>
+    <label>标签<input id="f-tags" type="text" placeholder="逗号分隔，例如：PE, 脱壳"></label>
+    <label>来源<input id="f-source" type="text" placeholder="例如：桌面笔记 / 某场比赛"></label>
+  </div>
+  <div class="issues" id="preview-issues"></div>
+  <div class="preview-body doc-body" id="preview-body"></div>
+  <div class="row-actions">
+    <button class="btn btn-primary" type="button" id="btn-save">保存草稿</button>
+    <button class="btn" type="button" id="btn-export">导出 Markdown 与附件</button>
+    <button class="btn" type="button" id="btn-checklist">导出待审清单</button>
+    <button class="btn btn-ghost" type="button" id="btn-delete">清理本篇草稿</button>
+  </div>
+</section>
+
+<p class="muted small">导入后的公开发布仍需人工确认：先导出待审清单，核对正文、图片、搜索索引与隐私项，再走 <code>node publish.mjs</code>。</p>
+<script type="application/json" id="import-config">{"categories":[{"id":"reverse","name":"逆向工程"},{"id":"crypto","name":"密码学"},{"id":"tools","name":"工具与命令"},{"id":"reference","name":"离线参考资料"}],"events":[{"id":"spark-2026","name":"spark 2026"},{"id":"moectf-2026","name":"moectf 2026"}],"existing":[{"slug":"windows-pe-basics","title":"Windows 逆向基础：从 PE 文件到函数调用","url":"notes/windows-pe-basics.html","hash":"8D554A9C82F9B6A7B40FF4E48894CA36937A49E65000E4C7646D5BD26D533058"},{"slug":"asm-dataflow","title":"从汇编读出数据流和控制流","url":"notes/asm-dataflow.html","hash":"1D3070D20FDC543F9B0D486AB569FAB4005F35024D9D8FB0FE2319E6794DCD81"},{"slug":"asm-basics","title":"汇编语言","url":"notes/asm-basics.html","hash":"81A34DC97C5228EAFE4014479FEC2957054425C3D6F267029098338529CB5CD8"},{"slug":"spark-guide","title":"Spark 知识总结 · 专题导航","url":"notes/spark-guide.html","hash":"A3D4FDD2CA541592A6BEBB89C6BB937E3A92789A7F845FC82227F1FE2E69B425"},{"slug":"reverse-intro","title":"软件逆向入门","url":"notes/reverse-intro.html","hash":"184E440FA9BA00CB66E63D2D51A4E27A746BCFBCCD095F827A11C16AE52596DB"},{"slug":"calling-conventions","title":"x86-64 调用约定入门","url":"notes/calling-conventions.html","hash":"4E82C6D176C64D4EFF5320E29B5DC43BC7A4B0CFA6C81E82B3F0E2056B73AA5A"},{"slug":"pe-sections","title":"PE 节区与 ELF 标识","url":"notes/pe-sections.html","hash":"B4140374EDD9590FED4370D758CCA47D6EBBFBCD19C53BC554FDF1E012B28D81"},{"slug":"endianness-bitmask","title":"字节序与位掩码","url":"notes/endianness-bitmask.html","hash":"2E69A6C3D38B640DA1BE9DEBA95DB51B8E09F2750FA97B5057E7E846EECDE343"},{"slug":"python-bytecode","title":"CPython 字节码与 pyc 缓存","url":"notes/python-bytecode.html","hash":"7E55A4B04E7D5A5C7D6506438D330EFE1A5E07ADDE2924A53F81AE196B21EBD1"},{"slug":"android-jni","title":"Android ABI 与 JNI 基础","url":"notes/android-jni.html","hash":"7D199CEAAB5659D079411572E3FA7B38FA90732DCB68F32AD67855091975F4EE"},{"slug":"hash-digest","title":"哈希与摘要","url":"notes/hash-digest.html","hash":"403CD0ACAD88550B0D3D50FA6D8B2B81EA1EF6C2FCE1D2A303B8AA9B881E0B87"},{"slug":"crypto-stream","title":"加密与流密码","url":"notes/crypto-stream.html","hash":"E30A93D9FD3CEB80E018D646B8049DC820145132A3EE98DFD177308B65144DBD"},{"slug":"encoding-base64","title":"字符编码与 Base64","url":"notes/encoding-base64.html","hash":"D3B2BEDC969BE81D4D3EB12035CD5C9926CB21A20CF063FDFBB96D827B03E857"},{"slug":"gdb-basics","title":"GDB 基础调试","url":"notes/gdb-basics.html","hash":"E63713CB825C947309CDCE2F04EC3E7A119F4C8BE47905E49DC47A8961FECBB2"},{"slug":"linux-commands","title":"Linux 基础命令","url":"notes/linux-commands.html","hash":"23E826EF8EC9975DA5189A56D356646804686B89E84A60CFC11B084E505171BC"},{"slug":"upx-guide","title":"UPX 使用手册","url":"notes/upx-guide.html","hash":"92908268E5EC43D44BEA78793671664B1FCD98E156AAA53C1CEBA5747B2475C0"},{"slug":"ida-faq","title":"IDA 使用过程中的常见问题","url":"notes/ida-faq.html","hash":"8D7B00D3A7811C57FA0B2840634A2D855A5E3EC7DAFA4E843A05071E5C4F015D"},{"slug":"ida-manual","title":"IDA 使用手册（完整版）","url":"notes/ida-manual.html","hash":"176BAC6197118D93EC497827DB41D371FAEED36FD6DB51612ADF66EAC94DEB64"},{"slug":"typora-manual","title":"Typora 语法与公式排版手册","url":"notes/typora-manual.html","hash":"4E82FB72D3BDC493832AC058C71635D49A97C4D26B8808FB2C35F6B8385A63E6"},{"slug":"cpp-notes-1","title":"C++ 笔记（一）","url":"notes/cpp-notes-1.html","hash":"BFEB4C40BBC133E1DE1CB05248B558986FA367EF3E4ED460DBFF4C31834F37BC"},{"slug":"cpp-notes-2","title":"C++ 笔记（二）","url":"notes/cpp-notes-2.html","hash":"B06DE5746D6BEB5E6A4B98B0F7297499CC42B546560428E77D655FB0572DBA4A"},{"slug":"dev-tools-links","title":"开发工具网址","url":"notes/dev-tools-links.html","hash":"A8F85ADC7C6478E69FAD524A0DF5731D3CD8735CCB7D8336AE0F3D8B90B41DCB"},{"slug":"teyvat-1","title":"提瓦特委托局·一：欢迎来到逆向世界","url":"writeups/teyvat-1.html","hash":"E805BD92DBC0A6E65C058E20E168B5C9AF96DC06F1E881024BE343A959898C15"},{"slug":"teyvat-2","title":"提瓦特委托局·二：前面的区域，以后再来吧","url":"writeups/teyvat-2.html","hash":"FD67B0BA6E57386400FD36E9EBDAD38B93F911B9C340EEB5A5C03853AA2EACAE"},{"slug":"teyvat-3","title":"提瓦特委托局·三：构造与混沌","url":"writeups/teyvat-3.html","hash":"1968CBE4C01723D47B77813FA2900AE44AAA7C149D3A648A72ABAAF0D7769A96"},{"slug":"teyvat-4","title":"提瓦特委托局·四：向着星辰与1&￥……%！","url":"writeups/teyvat-4.html","hash":"85C4228D37E8870DE803842D2A9EBAAD8A6887AB755340251F191B6A14899D91"},{"slug":"manbo-1","title":"曼波维修部·一：你先别急，让它跑一下","url":"writeups/manbo-1.html","hash":"B19C855FAEAAAA07501F52FE3F5F81EF3D64FE9047CE6850468C865526E22817"},{"slug":"galactic-1","title":"银河售后中心·一：垃圾桶也要验证码？","url":"writeups/galactic-1.html","hash":"7377510AD8BEF3A9E9A5C806D28128A64C2E160FF7BD0C9336CD005AAAEF2E66"},{"slug":"galactic-2","title":"银河售后中心·二：黑塔女士，别转了","url":"writeups/galactic-2.html","hash":"5D9AF64C15F81F3B9841EE5AB75CDBF161C79CE852B263E713AA482EBDDC572A"},{"slug":"asara-1","title":"阿萨拉下班指南·一：机密档案","url":"writeups/asara-1.html","hash":"B3F28DE065CAFC771E456B3FDD47FA118F5E4E229EBEE9BA8324386E8A72CA22"},{"slug":"moectf-bbxor","title":"bbxor 逆向题解","url":"writeups/moectf-bbxor.html","hash":"BE0B7F327D2A2826AD45107F324570C1F9A496DCA4FD8DAF830055E392E3C950"},{"slug":"moectf-assembly","title":"Assembly 逆向题解","url":"writeups/moectf-assembly.html","hash":"7A8540FF92599E0F48F69360422B88A5FC1DFACFBE350C9582BC848A9C3ED4A8"}]}</script>
+<script src="assets/md-preview.js" defer></script>
+<script src="assets/katex/katex.min.js" defer></script>
+<script src="assets/importer.js" defer></script>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

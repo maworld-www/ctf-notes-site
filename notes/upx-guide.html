@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
       <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -45,22 +47,22 @@
     <div class="doc-body">
 <p>UPX 的基本命令格式为：<code>upx [command] [options] filename...</code>。<strong>压缩是默认操作</strong>，无需指定额外命令。</p>
 <p><strong>压缩文件</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>upx yourfile.exe</code></pre></div>
+<div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>upx yourfile.exe</code></pre></div>
 <p>这会将 <code>yourfile.exe</code> 原地压缩，并覆盖原文件（建议先用 <code>-k</code> 保留备份）。</p>
 <p><strong>解压文件</strong> 对 UPX 能识别且支持解压的文件，可用 <code>-d</code> 恢复：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>upx -d yourfile.exe</code></pre></div>
+<div class="code-wrap" id="code-2" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>upx -d yourfile.exe</code></pre></div>
 <p>需要确认逐字节一致时，请与压缩前保存的副本比对哈希。</p>
 <h4 id="常用选项">常用选项<a class="anchor" href="#常用选项" aria-label="本节链接">#</a></h4>
 <div class="table-wrap"><table><thead><tr><th>选项</th><th>说明</th></tr></thead><tbody><tr><td><code>-1</code> ~ <code>-9</code></td><td>指定压缩级别，数字越大压缩率越高但速度越慢（<code>-9</code> 为最高）</td></tr><tr><td><code>--best</code></td><td>独立的压缩级别，压缩过程可能更慢</td></tr><tr><td><code>--brute</code></td><td>尝试所有压缩方法和过滤器，<strong>速度很慢</strong>，但可能获得更高压缩比</td></tr><tr><td><code>-k</code></td><td>压缩时<strong>保留原始文件的备份</strong>（生成 <code>.bak</code> 文件）</td></tr><tr><td><code>-o &lt;file&gt;</code></td><td>将压缩结果输出到指定文件，不覆盖原文件</td></tr><tr><td><code>-l</code></td><td>列出文件的压缩信息（如是否已被 UPX 压缩、压缩比等）</td></tr><tr><td><code>-t</code></td><td>测试压缩文件的完整性</td></tr></tbody></table></div>
 <h4 id="实用示例">实用示例<a class="anchor" href="#实用示例" aria-label="本节链接">#</a></h4>
 <p><strong>压缩并保留备份，使用最高压缩级别</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>upx -k --best my_program.exe</code></pre></div>
+<div class="code-wrap" id="code-3" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>upx -k --best my_program.exe</code></pre></div>
 <p><strong>压缩到新文件，原文件不动</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>upx -o packed_program.exe my_program.exe</code></pre></div>
+<div class="code-wrap" id="code-4" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>upx -o packed_program.exe my_program.exe</code></pre></div>
 <p><strong>对 Linux ELF 可执行文件进行极限压缩</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>upx --brute my_linux_binary</code></pre></div>
+<div class="code-wrap" id="code-5" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>upx --brute my_linux_binary</code></pre></div>
 <p><strong>查看文件是否已被 UPX 压缩</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>upx -l my_program.exe</code></pre></div>
+<div class="code-wrap" id="code-6" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>upx -l my_program.exe</code></pre></div>
 <h4 id="注意事项">注意事项<a class="anchor" href="#注意事项" aria-label="本节链接">#</a></h4>
 <p>建议压缩后运行 <code>upx -t</code> 验证完整性，对自己构建且确认来源的程序，也可在测试环境验证功能。对于关键程序，最好在压缩前保留原始二进制文件的副本。</p>
 <h3 id="为什么压缩后的可执行文件还能运行">为什么压缩后的可执行文件还能运行<a class="anchor" href="#为什么压缩后的可执行文件还能运行" aria-label="本节链接">#</a></h3>
@@ -78,6 +80,7 @@
   </div>
 </article>
 
+<section class="panel related"><h2>引用本篇的题解</h2><ul class="doclist tight"><li><h3><a href="../writeups/asara-1.html">阿萨拉下班指南·一：机密档案</a></h3><p class="muted small">UPX 加壳 → 脱壳 → IDA 静态分析定位 memcmp。</p></li></ul></section>
 </main>
 <footer class="footer">
   <div class="wrap">

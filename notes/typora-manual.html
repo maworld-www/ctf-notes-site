@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
       <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -46,7 +48,7 @@
 <blockquote><p>来源：桌面「笔记」中的《Typora语法.md》。本副本保留原笔记章节和示例，文末补充 Obsidian 归档说明。</p></blockquote>
 <h3 id="菜单[TOC]+Enter">菜单~[TOC]+Enter~<a class="anchor" href="#菜单[TOC]+Enter" aria-label="本节链接">#</a></h3>
 <p>输入 </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">markdown</span></div><pre class="code"><code>[TOC]</code></pre></div>
+<div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">markdown</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>[TOC]</code></pre></div>
 <p> 然后回车即可自动产生菜单 , 并且菜单会自动刷新 . </p>
 <p>[TOC]</p>
 <h3 id="常用快捷键">常用快捷键<a class="anchor" href="#常用快捷键" aria-label="本节链接">#</a></h3>
@@ -54,90 +56,90 @@
 <p><strong>注 : 一些实体符号需要在实体符号之前加上"\\"才能够正常显示 .</strong> </p>
 <h3 id="区域元素">区域元素<a class="anchor" href="#区域元素" aria-label="本节链接">#</a></h3>
 <p>在文章的最上方输入</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>---</code></pre></div>
+<div class="code-wrap" id="code-2" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>---</code></pre></div>
 <p> 然后回车 , 在里面可以输入内容 . </p>
 <h3 id="段落">段落<a class="anchor" href="#段落" aria-label="本节链接">#</a></h3>
 <p>按<mark>Enter</mark>建立新的一行 , 按<mark>shift +Enter</mark>会产生行间距较小的新的一行 . </p>
 <p>可以在行尾插入打断线  , 打断线后面禁止插入 . 注意是<strong>正斜杠</strong> , 而且斜杠在br后面 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>打断线是&lt;br/&gt;  , 注意是正斜杠 . </code></pre></div>
+<div class="code-wrap" id="code-3" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>打断线是&lt;br/&gt;  , 注意是正斜杠 . </code></pre></div>
 <h3 id="标题ctrl+x-,-1x6">标题~ctrl+x~ ~,~ ~1<=x<=6~<a class="anchor" href="#标题ctrl+x-,-1x6" aria-label="本节链接">#</a></h3>
 <p>开头的#的个数表示不同的级别 , <mark># + 空格 + 标题文字</mark> . 标题一共有六种级别 , 其中一二级有自带分割线 , 按换行键结束 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code># 一级标题 快捷键是 ctrl + 1
+<div class="code-wrap" id="code-4" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code># 一级标题 快捷键是 ctrl + 1
 ## 二级标题 快捷键是 ctrl + 2
 ......
 ###### 六级标题 快捷键是 ctrl + 6</code></pre></div>
 <h3 id="字体">字体<a class="anchor" href="#字体" aria-label="本节链接">#</a></h3>
 <h4 id="斜体ctrl+I">斜体~ctrl+I~<a class="anchor" href="#斜体ctrl+I" aria-label="本节链接">#</a></h4>
 <p>斜体使用<mark>\<em></mark>开头 , 使用<mark>\</em></mark>结尾 ; 或者使用<mark>\_</mark>开头 , 使用<mark>\_</mark>结尾 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>*斜体方法1* _斜体方法2_</code></pre></div>
+<div class="code-wrap" id="code-5" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>*斜体方法1* _斜体方法2_</code></pre></div>
 <p><em>斜体方法1</em> _斜体方法2_</p>
 <h4 id="加粗ctrl+B">加粗~ctrl+B~<a class="anchor" href="#加粗ctrl+B" aria-label="本节链接">#</a></h4>
 <p>加粗<mark>使用\<em>\</em>开头 , 使用\<em>\</em>结尾 ; 或者使用\_\_开头 , 使用\_\_结尾</mark> . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>**加粗方法1** __加粗方法2__</code></pre></div>
+<div class="code-wrap" id="code-6" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>**加粗方法1** __加粗方法2__</code></pre></div>
 <p><strong>加粗方法1</strong> __加粗方法2__</p>
 <h4 id="删除线Alt+shift+5">删除线~Alt+shift+5~<a class="anchor" href="#删除线Alt+shift+5" aria-label="本节链接">#</a></h4>
 <p>删除线<mark>使用\~\~开头 , 使用\~\~结尾</mark> . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">1</span></div><pre class="code"><code>~~学不动了喵~~我现在充满了干劲喵!</code></pre></div>
+<div class="code-wrap" id="code-7" data-lines="1"><div class="code-head"><span class="lang">1</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>~~学不动了喵~~我现在充满了干劲喵!</code></pre></div>
 <p><del>学不动看喵</del>我现在充满了干劲喵!</p>
 <h4 id="下划线ctrl+U">下划线~ctrl+U~<a class="anchor" href="#下划线ctrl+U" aria-label="本节链接">#</a></h4>
 <p>下划线使用HTML标签<mark>\<u></mark>开头 , 使用<mark>\</u></mark>结尾 .  注意是<strong>正斜杠</strong> . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>&lt;u&gt;下划线实例&lt;/u&gt;</code></pre></div>
+<div class="code-wrap" id="code-8" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>&lt;u&gt;下划线实例&lt;/u&gt;</code></pre></div>
 <p><u>下划线实例</u></p>
 <h4 id="高亮">高亮<a class="anchor" href="#高亮" aria-label="本节链接">#</a></h4>
 <p>需要在偏好设置中打开 , 这个不是默认选项 . </p>
 <p>高亮==使用\=\=开头 , 使用\=\=结尾== . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>==这是高亮内容==</code></pre></div>
+<div class="code-wrap" id="code-9" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>==这是高亮内容==</code></pre></div>
 <p><mark>这是高亮内容</mark></p>
 <h3 id="代码">代码<a class="anchor" href="#代码" aria-label="本节链接">#</a></h3>
 <h5 id="方案1-代码块ctrl+shift+K">方案1 : 代码块~ctrl+shift+K~<a class="anchor" href="#方案1-代码块ctrl+shift+K" aria-label="本节链接">#</a></h5>
 <p>开头使用 <mark><strong>\<code>\</code>\` + 语言名</strong></mark> 可以直接开启代码块 , Enter换行 , 光标下键跳出 . 或者使用 <mark>ctrl + shift + K</mark> 快捷键直接创建一个代码块 , 语言可以在右下角的小框中输入 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">markdown</span></div><pre class="code"><code>```python
+<div class="code-wrap" id="code-10" data-lines="2"><div class="code-head"><span class="lang">markdown</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>```python
 print('hello world.')</code></pre></div>
-<div class="code-wrap"><div class="code-head"><span class="lang">python</span></div><pre class="code"><code>print('hello world.')</code></pre></div>
+<div class="code-wrap" id="code-11" data-lines="1"><div class="code-head"><span class="lang">python</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>print('hello world.')</code></pre></div>
 <h5 id="方案2-代码片子">方案2 : 代码片子<a class="anchor" href="#方案2-代码片子" aria-label="本节链接">#</a></h5>
 <p>使用<mark>\<code>开头 , \</code>结尾包裹</mark>的部分总表示为代码 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>我们可以使用`print()`函数打印 . </code></pre></div>
+<div class="code-wrap" id="code-12" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>我们可以使用`print()`函数打印 . </code></pre></div>
 <p>我们可以使用<code>print()</code>函数打印 . </p>
 <h3 id="数学式">数学式<a class="anchor" href="#数学式" aria-label="本节链接">#</a></h3>
 <h4 id="代码块ctrl+shift+m">代码块~ctrl+shift+m~<a class="anchor" href="#代码块ctrl+shift+m" aria-label="本节链接">#</a></h4>
 <p>输入 <mark>\$\$</mark> 然后回车 . 输入的东西叫<strong>LaTex命令</strong> . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-13" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button></span></div><pre class="code"><code>$$
 x \lim_{x\to\infty}\exp(-x)=0
 $$</code></pre></div>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.45em;vertical-align:-0.7em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.4em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight">∞</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">exp</span><span class="mopen">(</span><span class="mord">−</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></div>
 <h4 id="行内插入代码输入$后按esc">行内插入代码~输入$后按esc~<a class="anchor" href="#行内插入代码输入$后按esc" aria-label="本节链接">#</a></h4>
 <p>使用\$开头 , \$结尾</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>$\infty$</code></pre></div>
+<div class="code-wrap" id="code-14" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code>$\infty$</code></pre></div>
 <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord">∞</span></span></span></span></p>
 <p>具体的LaTex语法参照另一文档  .</p>
 <h3 id="下标">下标<a class="anchor" href="#下标" aria-label="本节链接">#</a></h3>
 <p>需要在偏好设置中打开 , 这个不是默认选项 . </p>
 <p>下标<mark>使用\~开头 , 使用\~结尾</mark> . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>H~2~O</code></pre></div>
+<div class="code-wrap" id="code-15" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-15">复制</button></span></div><pre class="code"><code>H~2~O</code></pre></div>
 <p>H~2~O</p>
 <h3 id="上标">上标<a class="anchor" href="#上标" aria-label="本节链接">#</a></h3>
 <p>上标<mark>使用\^开头 , 使用\^结尾</mark> . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>x ^2^ = 4</code></pre></div>
+<div class="code-wrap" id="code-16" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-16">复制</button></span></div><pre class="code"><code>x ^2^ = 4</code></pre></div>
 <p>x ^2^ = 4</p>
 <h3 id="表情">表情<a class="anchor" href="#表情" aria-label="本节链接">#</a></h3>
 <p>Typora支持添加emoji表情 . 输入符号码可以直接使用 . 符号码是<strong>被两个引号包裹的</strong> . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>:smile:
+<div class="code-wrap" id="code-17" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-17">复制</button></span></div><pre class="code"><code>:smile:
 :cry:
 :happy:</code></pre></div>
 <p>:smile: :cry: :happy:</p>
 <h3 id="表格ctrl+T新建表-,-Ctrl+Enter创建行-,-Ctrl+Shift+Backspace删除行">表格~ctrl+T新建表~ , ~Ctrl+Enter创建行~ , ~Ctrl+Shift+Backspace删除行~<a class="anchor" href="#表格ctrl+T新建表-,-Ctrl+Enter创建行-,-Ctrl+Shift+Backspace删除行" aria-label="本节链接">#</a></h3>
 <p>直接<mark>使用\|表示不同列之间的分隔</mark>然后Enter , 创建行使用 <strong><mark>ctrl + Enter</mark></strong>  , 删除行使用<mark>Ctrl + Shift + Backspace</mark>.</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>第一列|第二列|第三列|第四列</code></pre></div>
+<div class="code-wrap" id="code-18" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-18">复制</button></span></div><pre class="code"><code>第一列|第二列|第三列|第四列</code></pre></div>
 <div class="table-wrap"><table><thead><tr><th>第一列</th><th>第二列</th><th>第三列</th><th>第四列</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div>
 <h3 id="分割线">分割线<a class="anchor" href="#分割线" aria-label="本节链接">#</a></h3>
 <p>输入<mark>\<em>\</em>\*或者\-\-\-</mark>然后Enter就可以绘制一条水平线 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>***
+<div class="code-wrap" id="code-19" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-19">复制</button></span></div><pre class="code"><code>***
 ---</code></pre></div>
 <hr>
 <hr>
 <h3 id="引用ctrl+shift+Q">引用~ctrl+shift+Q~<a class="anchor" href="#引用ctrl+shift+Q" aria-label="本节链接">#</a></h3>
 <p>使用<mark>\> + 空格 + 目标内容</mark>进行引用 , 按一次Enter会给当前层级的引用加一行 , 在当前层级引用有空行的情况下再按一次Enter会返回上一级引用或者跳出 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>&gt; 这是引用1
+<div class="code-wrap" id="code-20" data-lines="9"><div class="code-head"><span class="lang">text</span><span class="code-lines">9 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-20">复制</button></span></div><pre class="code"><code>&gt; 这是引用1
 &gt; 这是引用2
 &gt; 同一行引用新开一行不需要加&gt;
 &gt;
@@ -150,7 +152,7 @@ $$</code></pre></div>
 <blockquote><p>引用可以断开的喵</p></blockquote>
 <blockquote><p>使用两下Enter跳出然后再开引用就可以</p></blockquote>
 <h5 id="列表中使用引用">列表中使用引用<a class="anchor" href="#列表中使用引用" aria-label="本节链接">#</a></h5>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>*第一项
+<div class="code-wrap" id="code-21" data-lines="6"><div class="code-head"><span class="lang">text</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-21">复制</button></span></div><pre class="code"><code>*第一项
 
 &gt;引用1
 &gt;引用2
@@ -161,34 +163,34 @@ $$</code></pre></div>
 <p>*第二项</p>
 <h5 id="引用嵌套">引用嵌套<a class="anchor" href="#引用嵌套" aria-label="本节链接">#</a></h5>
 <h6 id="引用嵌套引用">引用嵌套引用<a class="anchor" href="#引用嵌套引用" aria-label="本节链接">#</a></h6>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>&gt; 最外层引用
+<div class="code-wrap" id="code-22" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-22">复制</button></span></div><pre class="code"><code>&gt; 最外层引用
 &gt; &gt; 多一个 
 &gt; 嵌套一层引用
 &gt; &gt; &gt; 可以嵌套很多层</code></pre></div>
 <blockquote><p>最外层引用</p><blockquote><p>多一个  嵌套一层引用</p><blockquote><p>可以嵌套很多层</p></blockquote></blockquote></blockquote>
 <h6 id="引用嵌套列表">引用嵌套列表<a class="anchor" href="#引用嵌套列表" aria-label="本节链接">#</a></h6>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>&gt; - 这是引用里嵌套的一个列表
+<div class="code-wrap" id="code-23" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-23">复制</button></span></div><pre class="code"><code>&gt; - 这是引用里嵌套的一个列表
 &gt; - 还可以有子列表
 &gt;     * 子列表需要从 - 之后延后四个空格开始</code></pre></div>
 <blockquote><ul><li>这是引用里嵌套的一个列表</li><li>还可以有子列表</li></ul><p>    * 子列表需要从 - 之后延后四个空格开始</p></blockquote>
 <h6 id="引用嵌套代码">引用嵌套代码<a class="anchor" href="#引用嵌套代码" aria-label="本节链接">#</a></h6>
-<div class="code-wrap"><div class="code-head"><span class="lang">go</span></div><pre class="code"><code>&gt;     同样的，在前面加四个空格形成代码块
+<div class="code-wrap" id="code-24" data-lines="4"><div class="code-head"><span class="lang">go</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-24">复制</button></span></div><pre class="code"><code>&gt;     同样的，在前面加四个空格形成代码块
 &gt; ```
 &gt; 或者使用 ``` 形成代码块
 &gt; ```</code></pre></div>
 <blockquote><p>    同样的，在前面加四个空格形成代码块     ``<code>     或者使用 </code>`<code> 形成代码块     </code>``</p></blockquote>
 <h3 id="脚注">脚注<a class="anchor" href="#脚注" aria-label="本节链接">#</a></h3>
 <p>在需要脚注的地方添加 <mark>\[^序列]</mark>  . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>脚注产生的方法[^123321]
+<div class="code-wrap" id="code-25" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-25">复制</button></span></div><pre class="code"><code>脚注产生的方法[^123321]
 [^123321]:这个就是脚注</code></pre></div>
 <p>脚注产生的方法[^123321] [^123321]:这个就是脚注</p>
 <h3 id="超链接ctrl+K">(超)链接~ctrl+K~<a class="anchor" href="#超链接ctrl+K" aria-label="本节链接">#</a></h3>
 <h4 id="外部网页链接">(外部)网页链接<a class="anchor" href="#外部网页链接" aria-label="本节链接">#</a></h4>
 <p><strong><mark>格式:</mark></strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>文字链接 : [链接名称](http://链接网址/ &quot;链接标题&quot;)
+<div class="code-wrap" id="code-26" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-26">复制</button></span></div><pre class="code"><code>文字链接 : [链接名称](http://链接网址/ &quot;链接标题&quot;)
 网址链接 : &lt;http://链接网址&gt;</code></pre></div>
 <p>文字链接 : [链接名称](http://链接网址/ "链接标题") 网址链接 : <http://链接网址></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>This is [an example](http://example.com/ &quot;Title&quot;) inline link.
+<div class="code-wrap" id="code-27" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-27">复制</button></span></div><pre class="code"><code>This is [an example](http://example.com/ &quot;Title&quot;) inline link.
 [This link](http://example.net/) has no title attribute.</code></pre></div>
 <p>This is [an example](http://example.com/ "Title") inline link. <a href="http://example.net/" target="_blank" rel="noopener noreferrer">This link<span class="ext">↗</span></a> has no title attribute.</p>
 <p>其中Title就是鼠标放在链接上的时候展示的内容 , 在<mark>网址后面 + 空格 + 目标Title</mark> .  </p>
@@ -196,7 +198,7 @@ $$</code></pre></div>
 <p>ctrl + 单击 可以打开(超)链接 . </p>
 <h5 id="高级链接技巧">高级链接技巧<a class="anchor" href="#高级链接技巧" aria-label="本节链接">#</a></h5>
 <p>可以<strong>使用[标签]</strong>来表示网站 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>这个网站是[百度][标签1]
+<div class="code-wrap" id="code-28" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-28">复制</button></span></div><pre class="code"><code>这个网站是[百度][标签1]
 [标签1]:https://www.baidu.com &quot;baidu&quot;
 这个网站是[知乎专栏][标签2]
 [标签2]:https://zhuanlan.zhihu.com &quot;知乎专栏&quot;</code></pre></div>
@@ -208,29 +210,29 @@ $$</code></pre></div>
 <h5 id="跳转至标题常用">跳转至标题(常用)<a class="anchor" href="#跳转至标题常用" aria-label="本节链接">#</a></h5>
 <p>类似网页链接的格式 , 只不过将网址替换为<code>#标题</code></p>
 <p>不论是几级标题 , 统一可以使用一个# , 目的主要是区分外部链接和内部链接 . Ctrl键访问 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">typora</span></div><pre class="code"><code>[跳转](# (外部)网页链接)</code></pre></div>
+<div class="code-wrap" id="code-29" data-lines="1"><div class="code-head"><span class="lang">typora</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-29">复制</button></span></div><pre class="code"><code>[跳转](# (外部)网页链接)</code></pre></div>
 <p>[跳转](# (外部)网页链接)</p>
 <h5 id="跳转至任意地点锚点">跳转至任意地点（锚点）<a class="anchor" href="#跳转至任意地点锚点" aria-label="本节链接">#</a></h5>
 <p>在需要跳转的地方加入这么一东西:</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>&lt;a name=&quot;my-anchor&quot;&gt;这里输入锚点名字&lt;/a&gt;</code></pre></div>
+<div class="code-wrap" id="code-30" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-30">复制</button></span></div><pre class="code"><code>&lt;a name=&quot;my-anchor&quot;&gt;这里输入锚点名字&lt;/a&gt;</code></pre></div>
 <p><a name="my-ancho">这里输入锚点名字</a></p>
 <p>name参数可调 . 锚点名字可自定义</p>
 <p>然后跳转使用下面这个:</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>[**跳转到锚点**](#my-anchor)</code></pre></div>
+<div class="code-wrap" id="code-31" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-31">复制</button></span></div><pre class="code"><code>[**跳转到锚点**](#my-anchor)</code></pre></div>
 <p><span class="pending" title="该锚点在本页不存在"><strong>跳转到锚点</strong><span class="pending-tag">锚点缺失</span></span></p>
 <h3 id="可选序列">可选序列<a class="anchor" href="#可选序列" aria-label="本节链接">#</a></h3>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>- [ ] 目标文字</code></pre></div>
+<div class="code-wrap" id="code-32" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-32">复制</button></span></div><pre class="code"><code>- [ ] 目标文字</code></pre></div>
 <ul><li>[ ] 目标文字</li></ul>
 <p><strong>先打出\- , 然后打一个空格 , 这时候会变成小黑点 , 此时输入[ ] , 然后Enter</strong>就可以生成可选序列 . 在可选序列下面重复回车可以生成多个可选的行 . delete + shift + Tab 跳出  , 或者新建可选序列行之后删除- [ ]也可以跳出 . </p>
 <h3 id="图片">图片<a class="anchor" href="#图片" aria-label="本节链接">#</a></h3>
 <p>正常使用直接将图片拖拽进文档 , 会自动生成链接 .</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>![显示的文字](图片/demo.png &quot;图片标题&quot;)
+<div class="code-wrap" id="code-33" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-33">复制</button></span></div><pre class="code"><code>![显示的文字](图片/demo.png &quot;图片标题&quot;)
 ![显示的文字](图片/demo1.png)</code></pre></div>
 <p>或者链接网站图片:</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>![图片名称](http://图片网址) </code></pre></div>
+<div class="code-wrap" id="code-34" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-34">复制</button></span></div><pre class="code"><code>![图片名称](http://图片网址) </code></pre></div>
 <p>相比常规网站链接多一个感叹号 .</p>
 <p>同样也可以对图片使用变量 .</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>这个链接用 1 作为网址变量 [Google][1].
+<div class="code-wrap" id="code-35" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-35">复制</button></span></div><pre class="code"><code>这个链接用 1 作为网址变量 [Google][1].
 然后在文档的结尾位变量赋值（网址） 
 
 [1]: http://www.google.com/logo.png</code></pre></div>
@@ -302,7 +304,7 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
 <h5 id="异形箭头">异形箭头<a class="anchor" href="#异形箭头" aria-label="本节链接">#</a></h5>
 <div class="table-wrap"><table><thead><tr><th>数学表达式</th><th>LaTex语法</th><th>数学表达式</th><th>LaTex语法</th></tr></thead><tbody><tr><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5499em;"></span><span class="mrel amsrm">⊸</span></span></span></span></td><td>\multimap</td><td></td><td></td></tr></tbody></table></div>
 <h4 id="9.公式序号">9.公式序号<a class="anchor" href="#9.公式序号" aria-label="本节链接">#</a></h4>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-36" data-lines="4"><div class="code-head"><span class="lang">latex</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-36">复制</button></span></div><pre class="code"><code>$$
 ......
 \tag{6}
 $$</code></pre></div>
@@ -314,7 +316,7 @@ $$</code></pre></div>
 <h3 id="矩阵语法">矩阵语法<a class="anchor" href="#矩阵语法" aria-label="本节链接">#</a></h3>
 <h4 id="1.简单矩阵的生成无括号{matrix}">1.简单矩阵的生成(无括号)~{matrix}~<a class="anchor" href="#1.简单矩阵的生成无括号{matrix}" aria-label="本节链接">#</a></h4>
 <p>使用<code>\begin{matrix}...\end{matrix}</code>生成 , 每行以<code>\\</code>结尾表示换行 , 元素间以<code>&amp;</code>间隔 , 式子表示序号使用<code>\tag{1}</code> . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-37" data-lines="7"><div class="code-head"><span class="lang">latex</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-37">复制</button></span></div><pre class="code"><code>$$
 \begin{matrix}
 1 &amp; 2 &amp; 3 \\
 4 &amp; 5 &amp; 6 \\
@@ -327,9 +329,9 @@ $$</code></pre></div>
 <p>大括号: </p>
 <p>左大括号<code>\left\{</code> , 右大括号<code>\right\}</code> , 注意要转义两次(第一个\\表示后面内容要编译 , 第二个\\表示转义 , {不是语法结构而是展示内容 , 因为{}是LaTex使用的括号)</p>
 <p>如果使用直接打印<code>${$</code>而不是使用语法<code>$\left\{</code> ,括号大小恒定 ,使用语法的括号会变大变小 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$\left\{        \right\}$</code></pre></div>
+<div class="code-wrap" id="code-38" data-lines="1"><div class="code-head"><span class="lang">latex</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-38">复制</button></span></div><pre class="code"><code>$\left\{        \right\}$</code></pre></div>
 <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">{</span><span class="mclose delimcenter" style="top:0em;">}</span></span></span></span></span></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-39" data-lines="9"><div class="code-head"><span class="lang">latex</span><span class="code-lines">9 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-39">复制</button></span></div><pre class="code"><code>$$
  \left\{
  \begin{matrix}
    1 &amp; 2 &amp; 3 \\
@@ -341,9 +343,9 @@ $$</code></pre></div>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:3.6em;vertical-align:-1.55em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-2.5em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-2.492em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.016em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.016em" style="width:0.8889em" viewBox="0 0 888.89 16" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V16 H384z M384 0 H504 V16 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.016em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.016em" style="width:0.8889em" viewBox="0 0 888.89 16" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V16 H384z M384 0 H504 V16 H384z"/></svg></span></span><span style="top:-4.3em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">7</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">9</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span><span class="mclose"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-2.5em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎭</span></span></span><span style="top:-2.492em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.016em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.016em" style="width:0.8889em" viewBox="0 0 888.89 16" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V16 H384z M384 0 H504 V16 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎬</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.016em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.016em" style="width:0.8889em" viewBox="0 0 888.89 16" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V16 H384z M384 0 H504 V16 H384z"/></svg></span></span><span style="top:-4.3em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎫</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span></span><span class="katex-tag"><span class="katex-strut" style="height:3.6em;vertical-align:-1.55em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">2</span></span><span class="mord">)</span></span></span></span></span></span></div>
 <p>中括号:</p>
 <p>左中括号<code>\left[</code> , 右中括号<code>\right]</code> , 这里只要一个\\因为中括号[]不是LaTex语法 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$\left[       \right]$</code></pre></div>
+<div class="code-wrap" id="code-40" data-lines="1"><div class="code-head"><span class="lang">latex</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-40">复制</button></span></div><pre class="code"><code>$\left[       \right]$</code></pre></div>
 <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">[</span><span class="mclose delimcenter" style="top:0em;">]</span></span></span></span></span></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-41" data-lines="9"><div class="code-head"><span class="lang">latex</span><span class="code-lines">9 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-41">复制</button></span></div><pre class="code"><code>$$
  \left[
  \begin{matrix}
    1 &amp; 2 &amp; 3 \\
@@ -357,7 +359,7 @@ H403z M403 1759 V0 H319 V1759 v0 v1759 v84 h84z"/></svg></span></span></span><sp
 M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span></span><span class="katex-tag"><span class="katex-strut" style="height:3.6em;vertical-align:-1.55em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">3</span></span><span class="mord">)</span></span></span></span></span></span></div>
 <p>小括号:</p>
 <p>左小括号<code>\left(</code> , 右小括号<code>\right)</code> , 只要一次转义 , 理由同上 .</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-42" data-lines="9"><div class="code-head"><span class="lang">latex</span><span class="code-lines">9 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-42">复制</button></span></div><pre class="code"><code>$$
  \left(
  \begin{matrix}
    1 &amp; 2 &amp; 3 \\
@@ -385,7 +387,7 @@ l0,-144c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
 <h5 id="方案2-改变begin{matrix}和end{matrix}中的{matrix}{Bmatrix},{bmartix}">方案2: 改变<code>\begin{matrix}</code>和<code>\end{matrix}</code>中的<code>{matrix}</code>~{Bmatrix},{bmartix}~<a class="anchor" href="#方案2-改变begin{matrix}和end{matrix}中的{matrix}{Bmatrix},{bmartix}" aria-label="本节链接">#</a></h5>
 <p>大括号:</p>
 <p>使用<code>{Bmatrix}</code>而不是<code>{matrix}</code>作为开头结尾 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-43" data-lines="7"><div class="code-head"><span class="lang">latex</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-43">复制</button></span></div><pre class="code"><code>$$
  \begin{Bmatrix}
    1 &amp; 2 &amp; 3 \\
    4 &amp; 5 &amp; 6 \\
@@ -395,7 +397,7 @@ $$</code></pre></div>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:3.6em;vertical-align:-1.55em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-2.5em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-2.492em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.016em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.016em" style="width:0.8889em" viewBox="0 0 888.89 16" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V16 H384z M384 0 H504 V16 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.016em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.016em" style="width:0.8889em" viewBox="0 0 888.89 16" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V16 H384z M384 0 H504 V16 H384z"/></svg></span></span><span style="top:-4.3em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">7</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">9</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span><span class="mclose"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-2.5em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎭</span></span></span><span style="top:-2.492em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.016em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.016em" style="width:0.8889em" viewBox="0 0 888.89 16" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V16 H384z M384 0 H504 V16 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎬</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.016em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.016em" style="width:0.8889em" viewBox="0 0 888.89 16" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V16 H384z M384 0 H504 V16 H384z"/></svg></span></span><span style="top:-4.3em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎫</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span></span><span class="katex-tag"><span class="katex-strut" style="height:3.6em;vertical-align:-1.55em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">6</span></span><span class="mord">)</span></span></span></span></span></span></div>
 <p>中括号:</p>
 <p>使用<code>{bmatrix}</code>而不是<code>{matrix}</code></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-44" data-lines="7"><div class="code-head"><span class="lang">latex</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-44">复制</button></span></div><pre class="code"><code>$$
  \begin{bmatrix}
    1 &amp; 2 &amp; 3 \\
    4 &amp; 5 &amp; 6 \\
@@ -408,7 +410,7 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <h4 id="3.包含字母与省略号的矩阵行省略号cdots,列省略号vdots,斜省略号ddots">3.包含字母与省略号的矩阵~行省略号\cdots,列省略号\vdots,斜省略号\ddots~<a class="anchor" href="#3.包含字母与省略号的矩阵行省略号cdots,列省略号vdots,斜省略号ddots" aria-label="本节链接">#</a></h4>
 <p>行省略号<code>\cdots</code>，列省略号<code>\vdots</code>，斜向省略号（左上至右下）<code>\ddots</code> . </p>
 <p>元素正常填充 , 该希腊字母就希腊字母 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-45" data-lines="10"><div class="code-head"><span class="lang">latex</span><span class="code-lines">10 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-45">复制</button></span></div><pre class="code"><code>$$
  \left\{
  \begin{matrix}
  1      &amp; 2        &amp; \cdots &amp; 5        \\
@@ -421,7 +423,7 @@ $$</code></pre></div>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:5.46em;vertical-align:-2.48em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.95em;"><span style="top:-1.6em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-1.592em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.916em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.916em" style="width:0.8889em" viewBox="0 0 888.89 916" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V916 H384z M384 0 H504 V916 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.916em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.916em" style="width:0.8889em" viewBox="0 0 888.89 916" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V916 H384z M384 0 H504 V916 H384z"/></svg></span></span><span style="top:-5.2em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.45em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.98em;"><span style="top:-5.8275em;"><span class="pstrut" style="height:3.6875em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-4.6275em;"><span class="pstrut" style="height:3.6875em;"></span><span class="mord"><span class="mord">6</span></span></span><span style="top:-2.7675em;"><span class="pstrut" style="height:3.6875em;"></span><span class="mord"><span class="mord"><span class="mord">⋮</span><span class="mord katex-rule" style="border-right-width:0em;border-top-width:1.5em;bottom:0em;"></span></span></span></span><span style="top:-1.5675em;"><span class="pstrut" style="height:3.6875em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.48em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.98em;"><span style="top:-5.8275em;"><span class="pstrut" style="height:3.6875em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-4.6275em;"><span class="pstrut" style="height:3.6875em;"></span><span class="mord"><span class="mord">7</span></span></span><span style="top:-2.7675em;"><span class="pstrut" style="height:3.6875em;"></span><span class="mord"><span class="mord"><span class="mord">⋮</span><span class="mord katex-rule" style="border-right-width:0em;border-top-width:1.5em;bottom:0em;"></span></span></span></span><span style="top:-1.5675em;"><span class="pstrut" style="height:3.6875em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.48em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.98em;"><span style="top:-5.64em;"><span class="pstrut" style="height:3.5em;"></span><span class="mord"><span class="minner">⋯</span></span></span><span style="top:-4.44em;"><span class="pstrut" style="height:3.5em;"></span><span class="mord"><span class="minner">⋯</span></span></span><span style="top:-2.58em;"><span class="pstrut" style="height:3.5em;"></span><span class="mord"><span class="minner">⋱</span></span></span><span style="top:-1.38em;"><span class="pstrut" style="height:3.5em;"></span><span class="mord"><span class="minner">⋯</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.48em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.98em;"><span style="top:-5.8275em;"><span class="pstrut" style="height:3.6875em;"></span><span class="mord"><span class="mord">5</span></span></span><span style="top:-4.6275em;"><span class="pstrut" style="height:3.6875em;"></span><span class="mord"><span class="mord">10</span></span></span><span style="top:-2.7675em;"><span class="pstrut" style="height:3.6875em;"></span><span class="mord"><span class="mord"><span class="mord">⋮</span><span class="mord katex-rule" style="border-right-width:0em;border-top-width:1.5em;bottom:0em;"></span></span></span></span><span style="top:-1.5675em;"><span class="pstrut" style="height:3.6875em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.48em;"><span></span></span></span></span></span></span></span><span class="mclose"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.95em;"><span style="top:-1.6em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎭</span></span></span><span style="top:-1.592em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.916em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.916em" style="width:0.8889em" viewBox="0 0 888.89 916" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V916 H384z M384 0 H504 V916 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎬</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.916em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.916em" style="width:0.8889em" viewBox="0 0 888.89 916" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V916 H384z M384 0 H504 V916 H384z"/></svg></span></span><span style="top:-5.2em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎫</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.45em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
 <h4 id="4.行列式{vmatrix}">4.行列式~{vmatrix}~<a class="anchor" href="#4.行列式{vmatrix}" aria-label="本节链接">#</a></h4>
 <p>行列式语法和矩阵相似 , 使用<code>{vmatrix}</code>标志即可 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-46" data-lines="8"><div class="code-head"><span class="lang">text</span><span class="code-lines">8 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-46">复制</button></span></div><pre class="code"><code>$$
  \begin{vmatrix}
    1 &amp; 2 &amp; 3 \\
    4 &amp; 5 &amp; 6 \\
@@ -431,7 +433,7 @@ $$</code></pre></div>
 $$</code></pre></div>
 <h3 id="表格{array}">表格~{array}~<a class="anchor" href="#表格{array}" aria-label="本节链接">#</a></h3>
 <h4 id="1.简易表格四面都有分割线包裹">1.简易表格(四面都有分割线包裹)<a class="anchor" href="#1.简易表格四面都有分割线包裹" aria-label="本节链接">#</a></h4>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-47" data-lines="8"><div class="code-head"><span class="lang">latex</span><span class="code-lines">8 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-47">复制</button></span></div><pre class="code"><code>$$
 \begin{array}{|c|c|c|}
 	\hline 2&amp;9&amp;4\\
 	\hline 7&amp;5&amp;3\\
@@ -447,7 +449,7 @@ $$</code></pre></div>
 <ol><li>竖直分割线: 直接在定义式中插入<code>|</code> 或者<code>||</code> , 其中<code>|</code>表示一条竖直分割线 , <code>||</code>表示两条数值分割线 . </li><li>水平分割线: 行前输入<code>\hline</code> , 表示此行上方有条水平分割线 . </li></ol>
 <p><strong>其他说明</strong>: 每行的所有元素间使用<code>&amp;</code>分割 , 每行元素使用<code>\\</code>结尾 . </p>
 <h4 id="2.真值表部分区域没有分割线">2.真值表(部分区域没有分割线)<a class="anchor" href="#2.真值表部分区域没有分割线" aria-label="本节链接">#</a></h4>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-48" data-lines="9"><div class="code-head"><span class="lang">latex</span><span class="code-lines">9 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-48">复制</button></span></div><pre class="code"><code>$$
 \begin{array}{cc|c}
 	       A&amp;B&amp;F\\
 	\hline 0&amp;0&amp;0\\
@@ -460,7 +462,7 @@ $$</code></pre></div>
 <p>按照前项所述规律 , </p>
 <ol><li>定义式中决定竖直分割线</li><li>列举元素的时候的<code>\hline</code>决定水平分割线</li></ol>
 <h3 id="多行等式对齐{aligned}">多行等式对齐~{aligned}~<a class="anchor" href="#多行等式对齐{aligned}" aria-label="本节链接">#</a></h3>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-49" data-lines="6"><div class="code-head"><span class="lang">latex</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-49">复制</button></span></div><pre class="code"><code>$$
 \begin{aligned}
 a &amp;= b + c \\
   &amp;= d + e + f
@@ -469,7 +471,7 @@ $$</code></pre></div>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.7em;vertical-align:-1.1em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6em;"><span style="top:-3.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">a</span></span></span><span style="top:-2.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6em;"><span style="top:-3.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">c</span></span></span><span style="top:-2.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
 <p>使用<code>{aligned}</code>作为对齐的标志 , 在对齐的区域内使用<code>&amp;</code>标记需要对齐的部分 . </p>
 <h3 id="方程组与条件表达式{cases}">方程组与条件表达式~{cases}~<a class="anchor" href="#方程组与条件表达式{cases}" aria-label="本节链接">#</a></h3>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-50" data-lines="7"><div class="code-head"><span class="lang">latex</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-50">复制</button></span></div><pre class="code"><code>$$
 \begin{cases}
 3x + 5y +  z \\
 7x - 2y + 4z \\
@@ -477,7 +479,7 @@ $$</code></pre></div>
 \end{cases}
 $$</code></pre></div>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:4.32em;vertical-align:-1.91em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-2.2em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-2.192em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-4.6em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">3</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">5</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">7</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">−</span><span class="mord">6</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-51" data-lines="7"><div class="code-head"><span class="lang">latex</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-51">复制</button></span></div><pre class="code"><code>$$
 f(n) =
 \begin{cases} 
 n/2,  &amp; \text{if }n\text{ is even} \\
@@ -487,7 +489,7 @@ $$</code></pre></div>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mord">/2</span><span class="mpunct">,</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">3</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal">n</span><span class="mord text"><span class="mord"> is even</span></span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal">n</span><span class="mord text"><span class="mord"> is odd</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
 <p>使用<code>{cases}</code>作为区域标志 , 中间的<code>&amp;</code>作为对齐标志 , 输入文档使用<code>\text{}</code> , 换行使用<code>\\</code>. </p>
 <h3 id="各种空格">各种空格<a class="anchor" href="#各种空格" aria-label="本节链接">#</a></h3>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$$
+<div class="code-wrap" id="code-52" data-lines="3"><div class="code-head"><span class="lang">latex</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-52">复制</button></span></div><pre class="code"><code>$$
 a\!b + ab + a\,b + a\;b + a\ b + a\quad b + a\qquad b
 $$</code></pre></div>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">ab</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace"> </span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:1em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal">b</span></span></span></span></span></div>
@@ -498,44 +500,44 @@ $$</code></pre></div>
 <p>常规空格我们直接输入也可以 , 如果不可以 , 使用中空格效果一致 . </p>
 <h2 id="LaTex字体设置">LaTex字体设置<a class="anchor" href="#LaTex字体设置" aria-label="本节链接">#</a></h2>
 <h3 id="双粗体特征空间">双粗体(特征空间)<a class="anchor" href="#双粗体特征空间" aria-label="本节链接">#</a></h3>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>\mathbb{R}</code></pre></div>
+<div class="code-wrap" id="code-53" data-lines="1"><div class="code-head"><span class="lang">latex</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-53">复制</button></span></div><pre class="code"><code>\mathbb{R}</code></pre></div>
 <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span></p>
 <h3 id="字体设置">字体设置<a class="anchor" href="#字体设置" aria-label="本节链接">#</a></h3>
 <h4 id="正体默认mathrm{}">正体(默认)~mathrm{}~<a class="anchor" href="#正体默认mathrm{}" aria-label="本节链接">#</a></h4>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$\mathrm{H}$</code></pre></div>
+<div class="code-wrap" id="code-54" data-lines="1"><div class="code-head"><span class="lang">latex</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-54">复制</button></span></div><pre class="code"><code>$\mathrm{H}$</code></pre></div>
 <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathrm">H</span></span></span></span></p>
 <h4 id="正体-+-粗体mathbf{}">正体 + 粗体~mathbf{}~<a class="anchor" href="#正体-+-粗体mathbf{}" aria-label="本节链接">#</a></h4>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$\mathbf{H}$\</code></pre></div>
+<div class="code-wrap" id="code-55" data-lines="1"><div class="code-head"><span class="lang">latex</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-55">复制</button></span></div><pre class="code"><code>$\mathbf{H}$\</code></pre></div>
 <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6861em;"></span><span class="mord mathbf">H</span></span></span></span></p>
 <h4 id="希腊字母加粗boldsymbol{}">希腊字母加粗~boldsymbol{}~<a class="anchor" href="#希腊字母加粗boldsymbol{}" aria-label="本节链接">#</a></h4>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$\boldsymbol{\Theta}$</code></pre></div>
+<div class="code-wrap" id="code-56" data-lines="1"><div class="code-head"><span class="lang">latex</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-56">复制</button></span></div><pre class="code"><code>$\boldsymbol{\Theta}$</code></pre></div>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6861em;"></span><span class="mord"><span class="mord"><span class="mord mathbf">Θ</span></span></span></span></span></span></span></div>
 <p>对比使用正体粗体的希腊字母的效果: </p>
 <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6861em;"></span><span class="mord mathbf">Θ</span></span></span></span></span></div>
 <p>最大的区别在于 , 使用<code>\mathbf{}</code>的粗体是原字母然后程序进行描边加粗 , 使用<code>boldsymbol{}</code>则是使用了一整套新定义的字体 , 这套新字体就是专用的加粗希腊字母 . </p>
 <h4 id="花体mathcal{}或者mathscr{}">花体~\mathcal{}或者\mathscr{}~<a class="anchor" href="#花体mathcal{}或者mathscr{}" aria-label="本节链接">#</a></h4>
 <p>cal和scr是两种花体 , cal能辨认 , scr花完了 . </p>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$\mathcal{C}$
+<div class="code-wrap" id="code-57" data-lines="2"><div class="code-head"><span class="lang">latex</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-57">复制</button></span></div><pre class="code"><code>$\mathcal{C}$
 $\mathscr{C}$</code></pre></div>
 <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0583em;">C</span></span></span></span> </p>
 <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7em;"></span><span class="mord mathscr" style="margin-right:0.1689em;">C</span></span></span></span></p>
 <h4 id="双粗体mathbb{}">双粗体~\mathbb{}~<a class="anchor" href="#双粗体mathbb{}" aria-label="本节链接">#</a></h4>
 <p>表示数域等常用的方法</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">latex</span></div><pre class="code"><code>$\mathbb{R}$</code></pre></div>
+<div class="code-wrap" id="code-58" data-lines="1"><div class="code-head"><span class="lang">latex</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-58">复制</button></span></div><pre class="code"><code>$\mathbb{R}$</code></pre></div>
 <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span></p>
 <hr>
 <h3 id="字体大小与颜色变化">字体大小与颜色变化<a class="anchor" href="#字体大小与颜色变化" aria-label="本节链接">#</a></h3>
 <h4 id="颜色">颜色<a class="anchor" href="#颜色" aria-label="本节链接">#</a></h4>
 <p><font color="red">字体颜色为红色</font></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>&lt;font color=&quot;red&quot;&gt;字体颜色为红色&lt;/font&gt;</code></pre></div>
+<div class="code-wrap" id="code-59" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-59">复制</button></span></div><pre class="code"><code>&lt;font color=&quot;red&quot;&gt;字体颜色为红色&lt;/font&gt;</code></pre></div>
 <p>改变<code>&quot;  &quot;</code>中的单词可以改变颜色</p>
 <h4 id="大小">大小<a class="anchor" href="#大小" aria-label="本节链接">#</a></h4>
 <p><font size=10>10</font></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>&lt;font size=10&gt;10&lt;/font&gt;</code></pre></div>
+<div class="code-wrap" id="code-60" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-60">复制</button></span></div><pre class="code"><code>&lt;font size=10&gt;10&lt;/font&gt;</code></pre></div>
 <p>改变size的值可以改变大小</p>
 <p><strong>注意</strong>可以和颜色一起使用</p>
 <p><font color="red" size=5>字体颜色为红色，大小为5</font></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>&lt;font color=&quot;red&quot; size=5&gt;字体颜色为红色，大小为5&lt;/font&gt;</code></pre></div>
+<div class="code-wrap" id="code-61" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-61">复制</button></span></div><pre class="code"><code>&lt;font color=&quot;red&quot; size=5&gt;字体颜色为红色，大小为5&lt;/font&gt;</code></pre></div>
 <h3 id="Obsidian-归档说明">Obsidian 归档说明<a class="anchor" href="#Obsidian-归档说明" aria-label="本节链接">#</a></h3>
 <ul><li>在 Obsidian 中用大纲按标题跳转。原文中的 [TOC]、快捷键和图床设置是 Typora 用法。</li><li>图片优先使用笔记相对路径。复制截图时同时核对图片文件是否存在，并在预览中检查链接。文中的 demo 图片路径是语法示例。</li><li>文首的 YAML 属性属于 Typora 配置。编辑文首属性时，说明性文字写成以 # 开头的注释。</li><li>公式可按原文用单个美元符号包围行内表达式，或用成对的双美元符号围住独立公式。归档后可抽查矩阵、分段函数与多行对齐示例。</li></ul>
 <p>此外Obsidian 的 **Callout（提示框）可以运用在这里，格式是</p>
@@ -544,6 +546,7 @@ $\mathscr{C}$</code></pre></div>
     <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#菜单[TOC]+Enter">菜单 [TOC]+Enter</a></li><li class="lvl-3"><a href="#常用快捷键">常用快捷键</a></li><li class="lvl-3"><a href="#区域元素">区域元素</a></li><li class="lvl-3"><a href="#段落">段落</a></li><li class="lvl-3"><a href="#标题ctrl+x-,-1x6">标题 ctrl+x , 1&lt; x&lt; 6</a></li><li class="lvl-3"><a href="#字体">字体</a></li><li class="lvl-3"><a href="#代码">代码</a></li><li class="lvl-3"><a href="#数学式">数学式</a></li><li class="lvl-3"><a href="#下标">下标</a></li><li class="lvl-3"><a href="#上标">上标</a></li><li class="lvl-3"><a href="#表情">表情</a></li><li class="lvl-3"><a href="#表格ctrl+T新建表-,-Ctrl+Enter创建行-,-Ctrl+Shift+Backspace删除行">表格 ctrl+T新建表 , Ctrl+Enter创建行 , Ctrl+Shift+Backspace删除行</a></li><li class="lvl-3"><a href="#分割线">分割线</a></li><li class="lvl-3"><a href="#引用ctrl+shift+Q">引用 ctrl+shift+Q</a></li><li class="lvl-3"><a href="#脚注">脚注</a></li><li class="lvl-3"><a href="#超链接ctrl+K">(超)链接 ctrl+K</a></li><li class="lvl-3"><a href="#可选序列">可选序列</a></li><li class="lvl-3"><a href="#图片">图片</a></li><li class="lvl-2"><a href="#Typora数学公式LaTex汇总">Typora数学公式(LaTex)汇总</a></li><li class="lvl-3"><a href="#常用语法">常用语法</a></li><li class="lvl-3"><a href="#集合语法">集合语法</a></li><li class="lvl-3"><a href="#矩阵语法">矩阵语法</a></li><li class="lvl-3"><a href="#表格{array}">表格 {array}</a></li><li class="lvl-3"><a href="#多行等式对齐{aligned}">多行等式对齐 {aligned}</a></li><li class="lvl-3"><a href="#方程组与条件表达式{cases}">方程组与条件表达式 {cases}</a></li><li class="lvl-3"><a href="#各种空格">各种空格</a></li><li class="lvl-2"><a href="#LaTex字体设置">LaTex字体设置</a></li><li class="lvl-3"><a href="#双粗体特征空间">双粗体(特征空间)</a></li><li class="lvl-3"><a href="#字体设置">字体设置</a></li><li class="lvl-3"><a href="#字体大小与颜色变化">字体大小与颜色变化</a></li><li class="lvl-3"><a href="#Obsidian-归档说明">Obsidian 归档说明</a></li></ul></nav>
   </div>
 </article>
+
 
 </main>
 <footer class="footer">

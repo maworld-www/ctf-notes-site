@@ -16,8 +16,10 @@
     <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
     <nav class="nav">
       <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
       <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
       <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
       <a href="../search.html">搜索</a>
     </nav>
   </div>
@@ -49,27 +51,27 @@
 <h5 id="1.基本控制结构">1.基本控制结构<a class="anchor" href="#1.基本控制结构" aria-label="本节链接">#</a></h5>
 <div class="table-wrap"><table><thead><tr><th>结构</th><th>说明</th><th>对应语句</th></tr></thead><tbody><tr><td><strong>顺序结构</strong></td><td>程序按代码书写顺序依次执行</td><td>默认执行顺序</td></tr><tr><td><strong>选择结构</strong></td><td>根据条件判断，选择执行不同的分支</td><td><code>if</code>、<code>switch</code></td></tr><tr><td><strong>循环结构</strong></td><td>在条件满足时，重复执行某段代码</td><td><code>while</code>、<code>do-while</code>、<code>for</code></td></tr></tbody></table></div>
 <h6 id="1顺序结构"><font color="red">1>顺序结构</font><a class="anchor" href="#1顺序结构" aria-label="本节链接">#</a></h6>
-<div class="code-wrap"><div class="code-head"><span class="lang">mermaid</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span></div><pre class="code"><code>flowchart LR
+<div class="code-wrap" id="code-1" data-lines="2"><div class="code-head"><span class="lang">mermaid</span><span class="code-lines">2 行</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>flowchart LR
     A[程序模块1] --&gt; B[程序模块2]</code></pre></div>
 <h6 id="2选择结构"><font color="red">2>选择结构</font><a class="anchor" href="#2选择结构" aria-label="本节链接">#</a></h6>
-<div class="code-wrap"><div class="code-head"><span class="lang">mermaid</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span></div><pre class="code"><code>flowchart LR
+<div class="code-wrap" id="code-2" data-lines="4"><div class="code-head"><span class="lang">mermaid</span><span class="code-lines">4 行</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>flowchart LR
     Cond{条件}
     Cond -- 成立 --&gt; M1[程序模块1]
     Cond -- 不成立 --&gt; M2[程序模块2]</code></pre></div>
 <h6 id="3循环结构"><font color="red">3>循环结构</font><a class="anchor" href="#3循环结构" aria-label="本节链接">#</a></h6>
 <p><strong>单分支循环结构</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">mermaid</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span></div><pre class="code"><code>flowchart LR
+<div class="code-wrap" id="code-3" data-lines="4"><div class="code-head"><span class="lang">mermaid</span><span class="code-lines">4 行</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>flowchart LR
     Cond{条件}
     Cond -- 成立 --&gt; M[程序模块]
     Cond -- 不成立 --&gt; Exit((出口))</code></pre></div>
 <p><strong>当型循环结构</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">mermaid</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span></div><pre class="code"><code>flowchart LR
+<div class="code-wrap" id="code-4" data-lines="5"><div class="code-head"><span class="lang">mermaid</span><span class="code-lines">5 行</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>flowchart LR
     Cond{条件}
     Cond -- 成立 --&gt; M[程序模块]
     M -- 循环返回 --&gt; Cond
     Cond -- 不成立 --&gt; Exit((出口))</code></pre></div>
 <p><strong>直到型循环结构</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">mermaid</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span></div><pre class="code"><code>flowchart LR
+<div class="code-wrap" id="code-5" data-lines="5"><div class="code-head"><span class="lang">mermaid</span><span class="code-lines">5 行</span><span class="code-note">图示：本站不渲染 mermaid，请按代码读</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>flowchart LR
     M[程序模块]
     M --&gt; Cond{条件}
     Cond -- 成立 --&gt; M
@@ -89,11 +91,11 @@
 <h5 id="2.条件运算符">2.条件运算符<code>? : </code><a class="anchor" href="#2.条件运算符" aria-label="本节链接">#</a></h5>
 <p><strong>语法</strong>：<code>表达式1 ? 表达式2 : 表达式3</code> <strong>执行逻辑</strong>：如果 <code>表达式1</code> 为真（非0），整个表达式的值为 <code>表达式2</code> 的值；否则为 <code>表达式3</code> 的值。</p>
 <p><strong>例如</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int a = 10, b = 20;
+<div class="code-wrap" id="code-6" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>int a = 10, b = 20;
 int max = (a &gt; b) ? a : b;  // max 的值为 20</code></pre></div>
 <h5 id="3.switch语句">3.<code>switch</code>语句<a class="anchor" href="#3.switch语句" aria-label="本节链接">#</a></h5>
 <p><strong>语法：</strong></p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>switch (表达式) {  // 表达式必须是整型、字符型或枚举型，不能是浮点型和字符串
+<div class="code-wrap" id="code-7" data-lines="9"><div class="code-head"><span class="lang">c++</span><span class="code-lines">9 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>switch (表达式) {  // 表达式必须是整型、字符型或枚举型，不能是浮点型和字符串
     case 常量1:语句序列1;
         break;     // 跳出 switch
     case 常量2:语句序列2;
@@ -107,19 +109,19 @@ int max = (a &gt; b) ? a : b;  // max 的值为 20</code></pre></div>
 <h4 id="3.3循环结构语句">3.3循环结构语句<a class="anchor" href="#3.3循环结构语句" aria-label="本节链接">#</a></h4>
 <h5 id="1.while语句">1.<code>while</code>语句<a class="anchor" href="#1.while语句" aria-label="本节链接">#</a></h5>
 <p><code>while</code>语句可以实现<strong>当型循环结构</strong>，他的一般格式是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>while（表达式）
+<div class="code-wrap" id="code-8" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>while（表达式）
 循环体;</code></pre></div>
 <blockquote><p><code>while</code>语句的执行是<strong>先判断循环条件，再执行循环体</strong>，所以循环体可以被执行很多次，也可能一次都不执行</p><p>在循环体或表达式中，应该有使循环趋向于结束的成分，否则循环永远不结束（除非有<code>break</code>）</p><p>当循环体中有很多个语句时，必须用<code>{}</code>将他们括起来，构成一个复合语句。如果没有<code>{}</code>，<code>while</code>语句只能控制到其后的第一个分号处</p></blockquote>
 <h5 id="2.do-while语句">2.<code>do-while</code>语句<a class="anchor" href="#2.do-while语句" aria-label="本节链接">#</a></h5>
 <p><code>do-while</code>语句可以时实现<strong>直到型循环结构</strong>，他的一般格式是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>do
+<div class="code-wrap" id="code-9" data-lines="4"><div class="code-head"><span class="lang">c++</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>do
 {
 循环体
 }while(表达式);</code></pre></div>
 <blockquote><p><code>do-while</code>语句中，<code>while</code>后的分号是<strong>必不可少的</strong></p></blockquote>
 <h5 id="3.for循环语句">3.<code>for</code>循环语句<a class="anchor" href="#3.for循环语句" aria-label="本节链接">#</a></h5>
 <p>他的一般格式是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>for(表达式1;表达式2;表达式3)
+<div class="code-wrap" id="code-10" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>for(表达式1;表达式2;表达式3)
     循环体;</code></pre></div>
 <blockquote><p>表达式1来给循环控制变量赋值，表达式2来决定什么时候退出循环，表达式3决定循环控制变量每次循环后按什么方式变换。这三个表达式不一定都必须写，但是分号<code>;</code>不可以省略。也就是说，<mark><code>for</code>循环语句里必须有两个分号</mark></p></blockquote>
 <blockquote><p><code>for</code> 循环的循环变量在 C++ 中可以在 <code>for</code> 内部声明（如 <code>int i = 0</code>），其作用域<strong>仅限于该循环中</strong>。</p></blockquote>
@@ -131,7 +133,7 @@ int max = (a &gt; b) ? a : b;  // max 的值为 20</code></pre></div>
 <p>只能用在循环语句中，<strong>作用是</strong>结束<mark>本轮循环</mark>，即跳过循环体中的 剩余语句，转到判断循环条件的位置，直接判断循环条件，决定是否重新开始下一次循环。</p>
 <h5 id="3.goto语句">3.<code>goto</code>语句<a class="anchor" href="#3.goto语句" aria-label="本节链接">#</a></h5>
 <p>他是一种无条件转移语句，他的使用格式是：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>goto 语句标号；</code></pre></div>
+<div class="code-wrap" id="code-11" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>goto 语句标号；</code></pre></div>
 <p>其中，语句标号是一个有效的标识符，这个表示符加一个冒号<code>：</code>一起出现在程序中的某处，执行<code>goto</code>语句后，程序将跳转到该标号处并且执行其后的语句。</p>
 <p><mark>结构化程序设计方法主张限制使用<code>goto</code>语句，但一般有两种用途</mark></p>
 <blockquote><p>1.与<code>if</code>语句组成循环结构</p><p>2.从循环体内跳出循环体外。</p></blockquote>
@@ -142,14 +144,14 @@ int max = (a &gt; b) ? a : b;  // max 的值为 20</code></pre></div>
 <h4 id="4.2函数的定义和调用">4.2函数的定义和调用<a class="anchor" href="#4.2函数的定义和调用" aria-label="本节链接">#</a></h4>
 <h5 id="1.函数的定义">1.函数的定义<a class="anchor" href="#1.函数的定义" aria-label="本节链接">#</a></h5>
 <p>一个函数必须定义后才能使用。所谓定义函数就是编写完成函数功能的程序块。函数的定义格式是：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>类型标识符 函数名 （形参类型说明表）
+<div class="code-wrap" id="code-12" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>类型标识符 函数名 （形参类型说明表）
 （函数体）</code></pre></div>
 <p>定义一个函数要包括<strong>函数名，函数的参数，和函数值的类型。</strong></p>
 <h6 id="1函数名"><font color="red">1>函数名</font><a class="anchor" href="#1函数名" aria-label="本节链接">#</a></h6>
 <p>要满足标识符的命名规则，命名方式与变量名相同。</p>
 <h6 id="2函数的参数"><strong><font color="red">2>函数的参数</font></strong><a class="anchor" href="#2函数的参数" aria-label="本节链接">#</a></h6>
 <p>有参函数中，接受外部数据的变量是<strong>形式参数</strong>，而从外部传过来的数据称为<strong>实际参数</strong>。有参函数的参数传递应当注意下面几点：</p>
-<blockquote><p>1，未运行函数调用语句时，形参不分配内存空间，只有在函数调用时才给形参分配内存空间</p><p>2，实参对形参的传递是值的传递，他们在内存中占不同的内存单元，并且<mark>实参和形参的类型要一致</mark></p><p>3，实参可以是变量，常量，数组或者表达式。<mark><strong>如果是表达式</strong>，会先计算后调用</mark></p><p>4，形参通常是变量和数组，定义有参函数的形参时必须要定义他们的类型，比如：</p><div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int max(int x,int y){
+<blockquote><p>1，未运行函数调用语句时，形参不分配内存空间，只有在函数调用时才给形参分配内存空间</p><p>2，实参对形参的传递是值的传递，他们在内存中占不同的内存单元，并且<mark>实参和形参的类型要一致</mark></p><p>3，实参可以是变量，常量，数组或者表达式。<mark><strong>如果是表达式</strong>，会先计算后调用</mark></p><p>4，形参通常是变量和数组，定义有参函数的形参时必须要定义他们的类型，比如：</p><div class="code-wrap" id="code-13" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button></span></div><pre class="code"><code>int max(int x,int y){
 函数体
 }</code></pre></div></blockquote>
 <p><font color="blue" size=5>（这是注意点）</font><mark><strong>注意：</strong>类型名字<code>void</code></mark>定义参数类型表示这个函数<strong>没有参数</strong></p>
@@ -158,24 +160,24 @@ int max = (a &gt; b) ? a : b;  // max 的值为 20</code></pre></div>
 <blockquote><p>1，如果函数运行后有一个确定的值，无论这个值是怎么求出来的，主调函数必须通过被调函数里的<code>return</code>语句才能得到这个值。</p><p>2，如果函数的类型与<code>return</code>表达式中值的类型不一致，以函数的类型为准。</p><p>3，在函数体内可以有多个<code>return</code>语句，但是每次调用只能有一个<code>return</code>语句被执行，也就是说每次函数调用只能返回一个返回值。</p><p>4，有些函数不需要返回值，所以可以把他们定义为<code>void</code>类型</p></blockquote>
 <h5 id="2.函数的调用">2.函数的调用<a class="anchor" href="#2.函数的调用" aria-label="本节链接">#</a></h5>
 <p>函数调用的一般格式是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>函数名（实参表）</code></pre></div>
+<div class="code-wrap" id="code-14" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code>函数名（实参表）</code></pre></div>
 <p>其中，实参表是调用函数时所提供的实际参数值，这些参数值可以是常量，也可以是变量，或者是表达式。每个实参之间用<strong>逗号</strong>隔开。实参和形参应该<strong>个数相等，类型匹配，顺序一致</strong>。如果调用的是无参函数那么实参列表为空，但是括号不能省略。</p>
-<blockquote><p><strong>注意：</strong>如果一个函数的定义在调用之后，那再调用前要出现函数的原型声明。例如：</p><div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int max(int a,int b);    //函数的原型声明
+<blockquote><p><strong>注意：</strong>如果一个函数的定义在调用之后，那再调用前要出现函数的原型声明。例如：</p><div class="code-wrap" id="code-15" data-lines="8"><div class="code-head"><span class="lang">c++</span><span class="code-lines">8 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-15">复制</button></span></div><pre class="code"><code>int max(int a,int b);    //函数的原型声明
 int main(){
 ......
 int m=max(a,b);         //函数的调用
 }
 int max(int a,int b){   //函数的定义
 ......
-}</code></pre></div><p>其中，函数的原型声明也可以写成<mark>(<strong>注意：</strong>函数原型要分号结尾)</mark></p><div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int max(int,int);</code></pre></div></blockquote>
+}</code></pre></div><p>其中，函数的原型声明也可以写成<mark>(<strong>注意：</strong>函数原型要分号结尾)</mark></p><div class="code-wrap" id="code-16" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-16">复制</button></span></div><pre class="code"><code>int max(int,int);</code></pre></div></blockquote>
 <h5 id="3.引用作为函数的参数">3.引用作为函数的参数<a class="anchor" href="#3.引用作为函数的参数" aria-label="本节链接">#</a></h5>
 <p><strong>引用</strong>时c++中一种特殊的变量，系统不为引用变量再次分配内存空间，而是规定<strong>引用变量和与其相关联的变量使用同一个内存空间。</strong></p>
 <p>定义引用变量的格式是：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int i;
+<div class="code-wrap" id="code-17" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-17">复制</button></span></div><pre class="code"><code>int i;
 int &amp;t=i;</code></pre></div>
 <blockquote><p><strong>定义一个引用时，必须同时对它进行初始化，使它指向一个已存在的<mark>变量</mark>。</strong>并且<strong>一旦一个引用被初始化后，就不能改为指向其它对象</strong>。</p><p><mark>如果载定义一个引用时使用了<code>const</code>呢说明禁止通过引用来修改它所引用的变量的值。</mark><strong>但是</strong>变量的值可以通过变量本身来改变。</p></blockquote>
 <p>例如下：</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>#include &lt;iostream&gt;
+<div class="code-wrap" id="code-18" data-lines="17"><div class="code-head"><span class="lang">c++</span><span class="code-lines">17 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-18">复制</button></span></div><pre class="code"><code>#include &lt;iostream&gt;
 using namespace std;
 void swap(float &amp;x , float &amp;y )
 {   
@@ -199,7 +201,7 @@ int main()
 <h4 id="4.4函数的递归调用">4.4函数的递归调用<a class="anchor" href="#4.4函数的递归调用" aria-label="本节链接">#</a></h4>
 <p>当一个函数在他的函数体内直接或者间接调用它自身时称为递归调用，这种函数叫做递归函数。<figure class="fig"><img src="../assets/img/cpp-notes-2/2.jpg" alt="a8144a72e37f653e2169f7e9db64f115" loading="lazy"><figcaption>a8144a72e37f653e2169f7e9db64f115</figcaption></figure></p>
 <p>例如：（求阶乘）</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int factorial(int n) {
+<div class="code-wrap" id="code-19" data-lines="7"><div class="code-head"><span class="lang">c++</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-19">复制</button></span></div><pre class="code"><code>int factorial(int n) {
     if (n &lt;= 1) {
         return 1;           // 递归基（出口）
     } else {
@@ -209,7 +211,7 @@ int main()
 <blockquote><p>递归函数的执行过程比较复杂，存在<strong>连续递归调用和回归</strong>的过程，每次递归就进入新的一层，直至递归终止。终止后就开始回归，一直回归到第一次调用。</p></blockquote>
 <h4 id="4.5内联函数不推荐">4.5内联函数（不推荐）<a class="anchor" href="#4.5内联函数不推荐" aria-label="本节链接">#</a></h4>
 <p>定义一个内联函数，只需要在定义函数时，在函数的类型前加一个关键字<code>inline</code>就可以，例如</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>int inline max(int a,int b){
+<div class="code-wrap" id="code-20" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-20">复制</button></span></div><pre class="code"><code>int inline max(int a,int b){
 ......
 }</code></pre></div>
 <blockquote><p>1，除了函数体带有循环，switch语句和复杂if嵌套语句外，所有的函数都可以定义为内联函数<mark>（内联函数里<strong>不能有静态变量</strong>，也<strong>不能是递归函数</strong>）</mark></p><p>2，内联函数也遵循定义在前，调用在后的原则，形参和实参必须是一一对应。</p><p>3，内联函数是用空间换取时间的方法，内联函数会将函数代码直接插入调用处。</p></blockquote>
@@ -266,18 +268,18 @@ int main()
 <h4 id="5.1宏定义">5.1宏定义<a class="anchor" href="#5.1宏定义" aria-label="本节链接">#</a></h4>
 <h5 id="1.不带参数的宏定义">1.不带参数的宏定义<a class="anchor" href="#1.不带参数的宏定义" aria-label="本节链接">#</a></h5>
 <p>宏定义是用一个指定的标识符来代表指定的内容（这个指定内容被看作字符串），这个标识符叫做宏名。格式为</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code># define 宏名 字符串</code></pre></div>
+<div class="code-wrap" id="code-21" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-21">复制</button></span></div><pre class="code"><code># define 宏名 字符串</code></pre></div>
 <blockquote><p>为了和变量名区分，宏名一般用大写</p></blockquote>
 <p>宏命令后，凡是出现宏名的地方都会用对应的字符串替换，替换的过程叫做<strong>宏展开</strong>。</p>
 <p>要注意的是</p>
 <blockquote><p>1.宏定义的作用域是定义点到文件的结束。并且在同一作用域内宏不能同名。</p><p>2.可以用<code>#undef 宏名</code>来终止宏定义的执行</p><p>3.宏展开只是一个简单的<strong>机械替换</strong>，不做语法的检查。</p><p>4.对于程序中用双引号括起来的字符串内容，即使和宏名相同，也不进行替换。</p><p>5，可以利用已经有的宏来定义新的宏。</p></blockquote>
 <h5 id="2.带参的宏">2.带参的宏<a class="anchor" href="#2.带参的宏" aria-label="本节链接">#</a></h5>
 <p>宏名可以带参数定义，并且支持参数替换，其格式是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">text</span></div><pre class="code"><code>#define 宏名（形参表） 宏替换体</code></pre></div>
+<div class="code-wrap" id="code-22" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-22">复制</button></span></div><pre class="code"><code>#define 宏名（形参表） 宏替换体</code></pre></div>
 <p><mark><strong>注意：</strong>宏替换体里面可以有分号，宏名和形参表之间不能有空格。</mark>实参可以是常量也可以是变量和表达式。</p>
 <h4 id="5.2文件包含">5.2文件包含<a class="anchor" href="#5.2文件包含" aria-label="本节链接">#</a></h4>
 <p>文件包含用<code>#include</code>指令，预处理后将将指令中指明的源程序文件嵌入到当前源文件的指令位置处，格式是</p>
-<div class="code-wrap"><div class="code-head"><span class="lang">c++</span></div><pre class="code"><code>#include &lt;文件名&gt;    //方法1
+<div class="code-wrap" id="code-23" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-23">复制</button></span></div><pre class="code"><code>#include &lt;文件名&gt;    //方法1
 或者
 #include &quot;文件名&quot;    //方法2</code></pre></div>
 <p>这两种方法的区别是：方法一直接去系统文件夹找，方法二是现在当前文件夹里找，再去系统指定文件夹里找。</p>
@@ -295,6 +297,7 @@ int main()
     <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#三，基本流程输入">三，基本流程输入</a></li><li class="lvl-3"><a href="#四，函数">四，函数</a></li><li class="lvl-3"><a href="#五，编译预处理">五，编译预处理</a></li></ul></nav>
   </div>
 </article>
+
 
 </main>
 <footer class="footer">
