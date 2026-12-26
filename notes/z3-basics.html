@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Z3 求解代码速查 · 逆向笔记站</title>
-<meta name="description" content="安装、变量类型、线性方程组模板与位向量常见坑。">
+<meta name="description" content="Re 与 Crypto 两向的完整模板：通用 make_flag、异或链、移位混淆、查表/S 盒、VM、CRC32、变表 Base64、LCG、MT19937、LFSR。">
 <meta name="color-scheme" content="dark light">
 <link rel="stylesheet" href="../assets/style.css">
 
@@ -30,7 +30,7 @@
 <article class="doc">
   <header class="doc-head">
     <h1>Z3 求解代码速查</h1>
-    <p class="lede">安装、变量类型、线性方程组模板与位向量常见坑。</p>
+    <p class="lede">Re 与 Crypto 两向的完整模板：通用 make_flag、异或链、移位混淆、查表/S 盒、VM、CRC32、变表 Base64、LCG、MT19937、LFSR。</p>
     
 <div class="meta-row">
   <span class="chip">工具与命令</span>
@@ -40,23 +40,48 @@
   
 </div>
     <ul class="tags"><li><a href="../search.html?tag=Z3">#Z3</a></li><li><a href="../search.html?tag=%E7%BA%A6%E6%9D%9F%E6%B1%82%E8%A7%A3">#约束求解</a></li></ul>
-    <p class="muted small">来源：《Z3 求解代码速查》的公开选编</p>
+    <p class="muted small">来源：知识库《z3求解代码速查》完整版</p>
   </header>
   
   <div class="doc-layout">
     <div class="doc-body">
+<h2 id="Re-方向">Re 方向<a class="anchor" href="#Re-方向" aria-label="本节链接">#</a></h2>
 <h3 id="1.-安装与基本流程">1. 安装与基本流程<a class="anchor" href="#1.-安装与基本流程" aria-label="本节链接">#</a></h3>
 <div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">bash</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>pip install z3-solver      # 注意：包名不是 z3</code></pre></div>
 <p>流程：<strong>声明变量 → 添加约束 → <code>check()</code> → 取 <code>model()</code></strong></p>
 <div class="table-wrap"><table><thead><tr><th>类型</th><th>写法</th><th>适用场景</th></tr></thead><tbody><tr><td>位向量</td><td><code>BitVec('x', 32)</code></td><td>逆向、密码题（绝大多数情况）</td></tr><tr><td>整数</td><td><code>Int('x')</code></td><td>不溢出的方程组</td></tr><tr><td>布尔</td><td><code>Bool('b')</code></td><td>逻辑谜题</td></tr><tr><td>数组</td><td><code>Array('a', BitVecSort(8), BitVecSort(8))</code></td><td>符号下标查表</td></tr></tbody></table></div>
-<h3 id="2.-线性方程组校验">2. 线性方程组校验<a class="anchor" href="#2.-线性方程组校验" aria-label="本节链接">#</a></h3>
+<h3 id="2.-通用模板先复制这个">2. 通用模板（先复制这个）<a class="anchor" href="#2.-通用模板先复制这个" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：符合所有约束的 flag 字节串。</p>
+<p><strong>什么时候用</strong>：flag 长度已知，需要逐字节求解。本节只是公共函数，单独运行没有输出。</p>
+<p><strong>怎么用</strong>：<code>make_flag(长度)</code> 得到求解器和变量 → 用 <code>s.add(...)</code> 加题目约束 → <code>solve_flag(s, flag)</code> 取结果。前后缀不同时传 <code>prefix=b&quot;ctf{&quot;</code>。</p>
+<p>所有后续代码默认带有这段开头。运行方式：把本节代码和某一节代码放进同一个 <code>solve.py</code>，执行 <code>python solve.py</code>。</p>
+<div class="code-wrap" id="code-2" data-lines="19"><div class="code-head"><span class="lang">python</span><span class="code-lines">19 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>from z3 import *
+
+def make_flag(n, prefix=b&quot;flag{&quot;, suffix=b&quot;}&quot;):
+    flag = [BitVec(f&quot;f{i}&quot;, 8) for i in range(n)]
+    s = Solver()
+    for c in flag:
+        s.add(c &gt;= 0x20, c &lt;= 0x7e)          # 可打印字符
+    for i, c in enumerate(prefix):
+        s.add(flag[i] == c)
+    for i, c in enumerate(suffix):
+        s.add(flag[n - len(suffix) + i] == c)
+    return s, flag
+
+def solve_flag(s, flag):
+    r = s.check()
+    if r != sat:
+        raise ValueError(f&quot;求解失败: {r}&quot;)   # unsat 或 unknown
+    m = s.model()
+    return bytes(m.eval(c, model_completion=True).as_long() for c in flag)</code></pre></div>
+<h3 id="3.-线性方程组校验">3. 线性方程组校验<a class="anchor" href="#3.-线性方程组校验" aria-label="本节链接">#</a></h3>
 <p><strong>求什么</strong>：让题目判断成立的输入。</p>
 <p><strong>什么时候用</strong>：反编译看到“字符做加减乘，结果等于某个数”。</p>
 <h4 id="题目">题目<a class="anchor" href="#题目" aria-label="本节链接">#</a></h4>
-<div class="code-wrap" id="code-2" data-lines="2"><div class="code-head"><span class="lang">c</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>if (input[5] + input[6] == 218 &amp;&amp; input[5] * 2 + input[6] == 329)
+<div class="code-wrap" id="code-3" data-lines="2"><div class="code-head"><span class="lang">c</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>if (input[5] + input[6] == 218 &amp;&amp; input[5] * 2 + input[6] == 329)
     puts(&quot;right&quot;);</code></pre></div>
 <h4 id="脚本完整，可单独保存为-solve.py-运行">脚本（完整，可单独保存为 solve.py 运行）<a class="anchor" href="#脚本完整，可单独保存为-solve.py-运行" aria-label="本节链接">#</a></h4>
-<div class="code-wrap" id="code-3" data-lines="12"><div class="code-head"><span class="lang">python</span><span class="code-lines">12 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>from z3 import *
+<div class="code-wrap" id="code-4" data-lines="12"><div class="code-head"><span class="lang">python</span><span class="code-lines">12 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>from z3 import *
 
 a = Int(&quot;a&quot;)              # a 代表 input[5]
 b = Int(&quot;b&quot;)              # b 代表 input[6]
@@ -71,7 +96,7 @@ print(chr(m[a].as_long()) + chr(m[b].as_long()))   # ok</code></pre></div>
 <p>换一道题时：有几个未知字符就建几个变量，有几个条件就写几行 <code>s.add</code>。</p>
 <h4 id="通用模板条件很多时用">通用模板（条件很多时用）<a class="anchor" href="#通用模板条件很多时用" aria-label="本节链接">#</a></h4>
 <p>和上面是<strong>同一道题</strong>，只是把系数和结果放进列表，用循环添加条件。</p>
-<div class="code-wrap" id="code-4" data-lines="14"><div class="code-head"><span class="lang">python</span><span class="code-lines">14 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>from z3 import *
+<div class="code-wrap" id="code-5" data-lines="14"><div class="code-head"><span class="lang">python</span><span class="code-lines">14 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>from z3 import *
 
 coef   = [[1, 1],         # 【改】每行是一个条件里各字符的系数
           [2, 1]]
@@ -86,10 +111,260 @@ assert s.check() == sat
 m = s.model()
 print(&quot;&quot;.join(chr(m[v].as_long()) for v in x))    # ok</code></pre></div>
 <p><strong>注意</strong>：如果题目依赖 8 位溢出，要改用 <code>BitVec</code>。</p>
-<h3 id="3.-常见坑">3. 常见坑<a class="anchor" href="#3.-常见坑" aria-label="本节链接">#</a></h3>
+<h3 id="4.-异或链-逐字节混淆">4. 异或链 / 逐字节混淆<a class="anchor" href="#4.-异或链-逐字节混淆" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：异或混淆前的原始 flag。</p>
+<p><strong>什么时候用</strong>：密文由相邻字节异或、加下标等简单运算得到。</p>
+<p><strong>怎么用</strong>：<code>enc</code> 换成题目密文数组，<code>n = len(enc)</code>，循环里的表达式改成题目的运算；删掉 <code>secret</code>。</p>
+<p>题型：<code>enc[i] = ((f[i] ^ f[i+1]) + i) &amp; 0xff</code></p>
+<div class="code-wrap" id="code-6" data-lines="8"><div class="code-head"><span class="lang">python</span><span class="code-lines">8 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>secret = b&quot;flag{xor_chain}&quot;    # 【删】测试数据
+n = len(secret)    # 【改】写成 len(enc)
+enc = [((secret[i] ^ secret[(i + 1) % n]) + i) &amp; 0xff for i in range(n)]    # 【改】题目密文数组
+
+s, flag = make_flag(n)
+for i in range(n):
+    s.add((flag[i] ^ flag[(i + 1) % n]) + i == enc[i])    # 【改】题目的运算式
+print(solve_flag(s, flag))</code></pre></div>
+<h4 id="例子">例子<a class="anchor" href="#例子" aria-label="本节链接">#</a></h4>
+<p>题目：</p>
+<div class="code-wrap" id="code-7" data-lines="3"><div class="code-head"><span class="lang">c</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>for (i = 0; i &lt; 14; i++)
+    if ((unsigned char)((input[i] ^ 0x23) + i) != enc[i]) return 0;
+// enc = {69, 80, 68, 71, 92, 75, 72, 87, 98, 133, 101, 87, 93, 107}</code></pre></div>
+<p>脚本（接在第 2 节模板后面）：</p>
+<div class="code-wrap" id="code-8" data-lines="5"><div class="code-head"><span class="lang">python</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>enc = [69, 80, 68, 71, 92, 75, 72, 87, 98, 133, 101, 87, 93, 107]
+s, flag = make_flag(len(enc))
+for i in range(len(enc)):
+    s.add((flag[i] ^ 0x23) + i == enc[i])
+print(solve_flag(s, flag))     # b'flag{easy_xor}'</code></pre></div>
+<h3 id="5.-移位异或xorshift-类逆向">5. 移位异或（xorshift 类）逆向<a class="anchor" href="#5.-移位异或xorshift-类逆向" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：混淆函数的输入（这里是一个 32 位整数）。</p>
+<p><strong>什么时候用</strong>：一个数经过多次移位、异或、与运算后和常量比较。</p>
+<p><strong>怎么用</strong>：<code>mix</code> 改成题目的运算，<code>enc</code> 填比较常量（删掉 <code>0xdeadbeef</code> 那次计算）。结果直接打印为十六进制。</p>
+<div class="code-wrap" id="code-9" data-lines="13"><div class="code-head"><span class="lang">python</span><span class="code-lines">13 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>def mix(x, shr):
+    x ^= shr(x, 13)    # 【改】mix 函数体换成题目运算
+    x ^= (x &lt;&lt; 7) &amp; 0x9d2c5680
+    x ^= shr(x, 17)
+    return x
+
+enc = mix(0xdeadbeef, lambda a, b: a &gt;&gt; b) &amp; 0xffffffff    # 【改】直接写 enc = 题目的比较常量
+
+x = BitVec(&quot;x&quot;, 32)
+s = Solver()
+s.add(mix(x, LShR) == enc)          # 逻辑右移必须用 LShR
+assert s.check() == sat
+print(hex(s.model()[x].as_long()))</code></pre></div>
+<h4 id="例子-2">例子<a class="anchor" href="#例子-2" aria-label="本节链接">#</a></h4>
+<p>题目：</p>
+<div class="code-wrap" id="code-10" data-lines="4"><div class="code-head"><span class="lang">c</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>unsigned int x = input;
+x ^= x &gt;&gt; 16;
+x ^= x &lt;&lt; 5;
+if (x == 0x75cdaec9) puts(&quot;right&quot;);</code></pre></div>
+<p>脚本：</p>
+<div class="code-wrap" id="code-11" data-lines="9"><div class="code-head"><span class="lang">python</span><span class="code-lines">9 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>from z3 import *
+
+v = BitVec(&quot;v&quot;, 32)
+x = v ^ LShR(v, 16)
+x ^= x &lt;&lt; 5
+s = Solver()
+s.add(x == 0x75cdaec9)
+assert s.check() == sat
+print(hex(s.model()[v].as_long()))     # 0x1337c0de</code></pre></div>
+<h3 id="6.-查表-S-盒">6. 查表 / S 盒<a class="anchor" href="#6.-查表-S-盒" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：查表加密前的原始输入。</p>
+<p><strong>什么时候用</strong>：程序里有 256 字节的表，用输入当下标。</p>
+<p><strong>怎么用</strong>：<code>sbox</code> 填题目的表，<code>enc</code> 填密文，<code>make_flag(len(enc))</code>。</p>
+<p>下标是符号值时，不能写 <code>sbox[x]</code>，要用 z3 数组（或 <code>If</code> 链）。</p>
+<div class="code-wrap" id="code-12" data-lines="11"><div class="code-head"><span class="lang">python</span><span class="code-lines">11 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>sbox = [(i * 167 + 13) &amp; 0xff for i in range(256)]    # 【改】题目的 256 字节表
+secret = b&quot;flag{sbox}&quot;    # 【删】测试数据
+enc = [sbox[c] for c in secret]    # 【改】题目密文
+
+s, flag = make_flag(len(secret))    # 【改】写成 make_flag(len(enc))
+T = Array(&quot;T&quot;, BitVecSort(8), BitVecSort(8))
+for i, v in enumerate(sbox):
+    s.add(T[i] == v)
+for c, e in zip(flag, enc):
+    s.add(Select(T, c) == e)
+print(solve_flag(s, flag))</code></pre></div>
+<p>如果 S 盒是置换且逐字节独立，直接求逆表更快，不需要 z3。</p>
+<h3 id="7.-虚拟机VM题：符号执行解释器">7. 虚拟机（VM）题：符号执行解释器<a class="anchor" href="#7.-虚拟机VM题：符号执行解释器" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：能让虚拟机所有比较通过的输入。</p>
+<p><strong>什么时候用</strong>：题目自定义了字节码和解释器。</p>
+<p><strong>怎么用</strong>：把提取的字节码整理成 <code>code</code> 列表，在 <code>run_vm</code> 里按题目逻辑实现每条指令，<code>inp</code> 长度改成输入长度。</p>
+<p>把题目的解释器用 Python 照抄一遍，寄存器里放符号值即可。</p>
+<div class="code-wrap" id="code-13" data-lines="17"><div class="code-head"><span class="lang">python</span><span class="code-lines">17 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button></span></div><pre class="code"><code>def run_vm(code, inp):
+    reg = [BitVecVal(0, 8)] * 4
+    for op, a, b in code:
+        if   op == &quot;load&quot;: reg[a] = inp[b]    # 【改】按题目实现每条指令
+        elif op == &quot;add&quot;:  reg[a] = reg[a] + reg[b]
+        elif op == &quot;xor&quot;:  reg[a] = reg[a] ^ b
+        elif op == &quot;rol&quot;:  reg[a] = RotateLeft(reg[a], b)
+        elif op == &quot;cmp&quot;:  yield reg[a] == b
+
+code = [(&quot;load&quot;, 0, 0), (&quot;xor&quot;, 0, 0x5a), (&quot;rol&quot;, 0, 3), (&quot;cmp&quot;, 0, 0x10),    # 【改】题目的字节码
+        (&quot;load&quot;, 1, 1), (&quot;add&quot;, 1, 0), (&quot;cmp&quot;, 1, 0x77)]
+
+inp = [BitVec(f&quot;i{k}&quot;, 8) for k in range(2)]    # 【改】range 里写输入长度
+s = Solver()
+s.add(*run_vm(code, inp))
+assert s.check() == sat
+print([s.model()[v].as_long() for v in inp])</code></pre></div>
+<p><strong>注意</strong>：如果跳转条件依赖输入，需要分叉路径（或改用 angr）。</p>
+<h3 id="8.-CRC32-约束">8. CRC32 约束<a class="anchor" href="#8.-CRC32-约束" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：CRC32 值等于给定值的未知字节。</p>
+<p><strong>什么时候用</strong>：程序用 CRC32 校验 flag 或其中一段。</p>
+<p><strong>怎么用</strong>：把 <code>zlib.crc32(secret)</code> 换成题目常量，<code>make_flag</code> 里填长度；未知部分最好不超过 4 字节。</p>
+<div class="code-wrap" id="code-14" data-lines="14"><div class="code-head"><span class="lang">python</span><span class="code-lines">14 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code>import zlib
+
+def crc32_sym(data):
+    crc = BitVecVal(0xffffffff, 32)
+    for b in data:
+        crc ^= ZeroExt(24, b)
+        for _ in range(8):
+            crc = If(crc &amp; 1 == 1, LShR(crc, 1) ^ 0xedb88320, LShR(crc, 1))
+    return crc ^ 0xffffffff
+
+secret = b&quot;flag{crc!}&quot;    # 【删】测试数据
+s, flag = make_flag(len(secret))    # 【改】填 flag 长度
+s.add(crc32_sym(flag) == zlib.crc32(secret))    # 【改】右边换成题目的 CRC 值
+print(solve_flag(s, flag))</code></pre></div>
+<p><strong>注意</strong>：CRC32 只有 32 位信息，未知超过 4 字节会出现多解，需要分段 CRC 或字符集约束。</p>
+<h3 id="9.-变表-Base64">9. 变表 Base64<a class="anchor" href="#9.-变表-Base64" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：编码前的 flag。<strong>什么时候用</strong>：程序用自定义字母表做 Base64，尤其是编码中还夹了异或等运算。接在第 2 节模板后面运行。</p>
+<div class="code-wrap" id="code-15" data-lines="11"><div class="code-head"><span class="lang">python</span><span class="code-lines">11 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-15">复制</button></span></div><pre class="code"><code>table = &quot;ZYXWVUTSRQPONMLKJIHGFEDCBAzyxwvutsrqponmlkjihgfedcba9876543210+/&quot;   # 【改】题目的表
+enc = &quot;AncsA6grMqIuy7g0&quot;      # 【改】题目密文
+n = len(enc) // 4 * 3       # 有 = 填充时需单独处理
+
+s, flag = make_flag(n)
+for i in range(n // 3):
+    w = Concat(flag[3*i], flag[3*i+1], flag[3*i+2])          # 24 位
+    for j in range(4):
+        idx = Extract(23 - 6*j, 18 - 6*j, w)
+        s.add(idx == table.index(enc[4*i + j]))              # 【改】有额外运算就加在这里
+print(solve_flag(s, flag))      # b'flag{b64_ok}'</code></pre></div>
+<h3 id="10.-前后依赖的累加-自定义哈希">10. 前后依赖的累加 / 自定义哈希<a class="anchor" href="#10.-前后依赖的累加-自定义哈希" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：逐步参与运算的每个字符。<strong>什么时候用</strong>：当前结果依赖前面所有字符，且中间值都有比较。接在第 2 节模板后面运行。</p>
+<div class="code-wrap" id="code-16" data-lines="8"><div class="code-head"><span class="lang">python</span><span class="code-lines">8 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-16">复制</button></span></div><pre class="code"><code>enc = [102, 13470, 1764667, 231171480, 218692931, 2878970289, 3482953204, 1000336463, 2195057877, 4084740476]      # 【改】每一步的比较值
+
+s, flag = make_flag(len(enc))
+h = BitVecVal(0, 32)                        # 【改】初始值
+for c, e in zip(flag, enc):
+    h = h * 131 + ZeroExt(24, c)            # 【改】题目的运算
+    s.add(h == e)
+print(solve_flag(s, flag))      # b'flag{hash}'</code></pre></div>
+<p>只给最终一个哈希值时，未知字符一多就会有大量多解。</p>
+<h3 id="11.-常见坑">11. 常见坑<a class="anchor" href="#11.-常见坑" aria-label="本节链接">#</a></h3>
 <div class="table-wrap"><table><thead><tr><th>问题</th><th>说明</th></tr></thead><tbody><tr><td><code>&gt;&gt;</code></td><td>位向量上是<strong>算术</strong>右移，无符号数用 <code>LShR</code></td></tr><tr><td><code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code></td><td>默认<strong>有符号</strong>，无符号用 <code>ULT/UGT/ULE/UGE</code></td></tr><tr><td><code>/</code> <code>%</code></td><td>默认有符号，无符号用 <code>UDiv</code> / <code>URem</code></td></tr><tr><td><code>and</code> <code>or</code> <code>not</code></td><td>必须用 <code>And</code> / <code>Or</code> / <code>Not</code></td></tr><tr><td><code>0x20 &lt;= c &lt;= 0x7e</code></td><td>不支持链式比较，要拆成两条</td></tr><tr><td>位宽</td><td>参与运算的两个位向量位宽必须一致（<code>ZeroExt</code> / <code>SignExt</code> / <code>Extract</code>）</td></tr><tr><td><code>Extract(hi, lo, x)</code></td><td>高位在前，两端都包含</td></tr><tr><td><code>Concat(a, b)</code></td><td><code>a</code> 是高位；小端拼 4 字节为 <code>Concat(f[3], f[2], f[1], f[0])</code></td></tr><tr><td><code>Int</code></td><td>不支持异或、移位等位运算</td></tr><tr><td><code>if</code></td><td>符号条件不能用 Python 的 <code>if</code>，要用 <code>If(cond, a, b)</code></td></tr></tbody></table></div>
+<hr>
+<h2 id="Crypto-方向">Crypto 方向<a class="anchor" href="#Crypto-方向" aria-label="本节链接">#</a></h2>
+<h3 id="12.-LCG：只泄露高位">12. LCG：只泄露高位<a class="anchor" href="#12.-LCG：只泄露高位" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：LCG 的内部状态（种子），之后可预测后续输出。</p>
+<p><strong>什么时候用</strong>：知道 <code>a</code>、<code>c</code>、模数，但每次只给出状态的一部分。</p>
+<p><strong>怎么用</strong>：填入题目的 <code>a</code>、<code>c</code>，<code>out</code> 换成泄露的高 16 位列表；删掉生成 <code>out</code> 的循环。输出位置不同就改 <code>Extract</code> 的范围。</p>
+<p>题型：<code>state = (a*state + c) mod 2^32</code>，每次输出高 16 位。</p>
+<div class="code-wrap" id="code-17" data-lines="13"><div class="code-head"><span class="lang">python</span><span class="code-lines">13 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-17">复制</button></span></div><pre class="code"><code>a, c, st = 1103515245, 12345, 0x13371337    # 【改】a、c 用题目的值，st 删掉
+out = []    # 【改】直接写 out = [泄露值]
+for _ in range(6):    # 【删】测试数据（连同下面两行）
+    st = (a * st + c) &amp; 0xffffffff
+    out.append(st &gt;&gt; 16)
+
+seed = BitVec(&quot;seed&quot;, 32)
+x, s = seed, Solver()
+for o in out:
+    x = a * x + c    # 【改】题目的递推式
+    s.add(Extract(31, 16, x) == o)    # 【改】按泄露的位修改范围
+assert s.check() == sat
+print(hex(s.model()[seed].as_long()))  # 可能与原种子不同但输出一致</code></pre></div>
+<p>模数不是 2 的幂时，需扩展位宽后用 <code>URem</code>，通常很慢，优先考虑格方法（LLL）。</p>
+<h4 id="例子-3">例子<a class="anchor" href="#例子-3" aria-label="本节链接">#</a></h4>
+<p>题目：<code>state = state * 1664525 + 1013904223</code>（32 位），每次输出 <code>state &gt;&gt; 16</code>，已知前 6 个输出。求初始种子并预测第 7 个。</p>
+<div class="code-wrap" id="code-18" data-lines="13"><div class="code-head"><span class="lang">python</span><span class="code-lines">13 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-18">复制</button></span></div><pre class="code"><code>from z3 import *
+
+out = [18004, 49189, 3465, 29072, 9879, 28047]
+seed = BitVec(&quot;seed&quot;, 32)
+x, s = seed, Solver()
+for o in out:
+    x = x * 1664525 + 1013904223
+    s.add(LShR(x, 16) == o)
+assert s.check() == sat
+st = s.model()[seed].as_long()
+for _ in range(7):
+    st = (st * 1664525 + 1013904223) &amp; 0xffffffff
+print(st &gt;&gt; 16)                        # 第 7 个输出</code></pre></div>
+<h3 id="13.-xorshift128+-状态恢复">13. xorshift128+ 状态恢复<a class="anchor" href="#13.-xorshift128+-状态恢复" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：两个 64 位初始状态 <code>s0</code>、<code>s1</code>。</p>
+<p><strong>什么时候用</strong>：生成器是 xorshift128+，且只泄露部分输出位。</p>
+<p><strong>怎么用</strong>：<code>out</code> 换成题目给的高 32 位（按生成顺序），删掉生成数据的部分，保留 <code>M</code> 和 <code>step</code>。移位参数不同时改 <code>step</code>。</p>
+<div class="code-wrap code-long" id="code-19" data-lines="23" data-collapsed="1"><div class="code-head"><span class="lang">python</span><span class="code-lines">23 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-19">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-19" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>M = (1 &lt;&lt; 64) - 1
+
+def step(s0, s1, shr):
+    t, u = s0, s1
+    t ^= (t &lt;&lt; 23) &amp; M    # 【改】移位参数按题目
+    t ^= shr(t, 17)
+    t ^= u ^ shr(u, 26)
+    return u, t
+
+a, b, out = 0x0123456789abcdef, 0xfedcba9876543210, []    # 【删】测试数据
+for _ in range(5):    # 【删】测试数据（连同下面三行），另写 out = [泄露值]
+    a, b = step(a, b, lambda v, n: v &gt;&gt; n)
+    a, b = a &amp; M, b &amp; M
+    out.append(((a + b) &amp; M) &gt;&gt; 32)    # 只泄露高 32 位
+
+x, y = BitVecs(&quot;s0 s1&quot;, 64)
+p, q, s = x, y, Solver()
+for o in out:
+    p, q = step(p, q, LShR)
+    s.add(Extract(63, 32, p + q) == o)    # 【改】按泄露的位修改范围
+assert s.check() == sat
+m = s.model()
+print(hex(m[x].as_long()), hex(m[y].as_long()))</code></pre></div>
+<p>浏览器的 <code>Math.random()</code> 移位参数相同，但输出转换方式和取数顺序（缓存倒序）不同，需按目标版本调整。</p>
+<h3 id="14.-Python-randomMT19937untemper">14. Python random（MT19937）untemper<a class="anchor" href="#14.-Python-randomMT19937untemper" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：Python <code>random</code> 的内部状态，用来预测下一个随机数。</p>
+<p><strong>什么时候用</strong>：题目泄露了至少 624 个连续的 <code>getrandbits(32)</code> 结果。</p>
+<p><strong>怎么用</strong>：<code>outs</code> 换成题目的前 624 个输出，删掉 <code>rng</code> 相关行，之后调用 <code>clone.getrandbits(32)</code> 即为预测值。</p>
+<p>拿到连续 624 个完整的 32 位输出即可预测后续随机数。</p>
+<div class="code-wrap" id="code-20" data-lines="19"><div class="code-head"><span class="lang">python</span><span class="code-lines">19 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-20">复制</button></span></div><pre class="code"><code>import random
+
+def untemper(o):
+    y = BitVec(&quot;y&quot;, 32)
+    t = y ^ LShR(y, 11)
+    t ^= (t &lt;&lt; 7) &amp; 0x9d2c5680
+    t ^= (t &lt;&lt; 15) &amp; 0xefc60000
+    t ^= LShR(t, 18)
+    s = Solver()
+    s.add(t == o)
+    assert s.check() == sat
+    return s.model()[y].as_long()
+
+rng = random.Random(1234)    # 【删】测试数据
+outs = [rng.getrandbits(32) for _ in range(624)]    # 【改】题目给的 624 个输出
+clone = random.Random()
+clone.setstate((3, tuple(untemper(o) for o in outs) + (624,), None))
+assert clone.getrandbits(32) == rng.getrandbits(32)    # 【改】换成 print(clone.getrandbits(32))
+print(&quot;MT19937 clone ok&quot;)    # 【删】测试数据</code></pre></div>
+<p>输出不完整（例如每次只给高 8 位）时，需要对整个状态做符号化或用 GF(2) 线性代数，后者快得多。</p>
+<h3 id="15.-LFSR-初始状态恢复">15. LFSR 初始状态恢复<a class="anchor" href="#15.-LFSR-初始状态恢复" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：LFSR 的初始状态（常常就是 key 或 flag）。<strong>什么时候用</strong>：知道反馈掩码和一段输出比特。</p>
+<div class="code-wrap" id="code-21" data-lines="19"><div class="code-head"><span class="lang">python</span><span class="code-lines">19 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-21">复制</button></span></div><pre class="code"><code>from z3 import *
+
+mask = 0x80200003                  # 【改】题目的反馈掩码
+out = &quot;0000000011001111101001001011111011111110101001110001001010110000&quot;    # 【改】输出比特
+
+def parity(v):
+    r = Extract(0, 0, v)
+    for i in range(1, 32):         # 【改】寄存器位数
+        r ^= Extract(i, i, v)
+    return r
+
+init = BitVec(&quot;init&quot;, 32)
+st, s = init, Solver()
+for o in out:
+    bit = parity(st &amp; mask)
+    st = (st &lt;&lt; 1) | ZeroExt(31, bit)   # 【改】按题目的移位方向
+    s.add(bit == int(o))
+assert s.check() == sat
+print(hex(s.model()[init].as_long()))   # 0x1234abcd</code></pre></div>
     </div>
-    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#1.-安装与基本流程">1. 安装与基本流程</a></li><li class="lvl-3"><a href="#2.-线性方程组校验">2. 线性方程组校验</a></li><li class="lvl-3"><a href="#3.-常见坑">3. 常见坑</a></li></ul></nav>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-2"><a href="#Re-方向">Re 方向</a></li><li class="lvl-3"><a href="#1.-安装与基本流程">1. 安装与基本流程</a></li><li class="lvl-3"><a href="#2.-通用模板先复制这个">2. 通用模板（先复制这个）</a></li><li class="lvl-3"><a href="#3.-线性方程组校验">3. 线性方程组校验</a></li><li class="lvl-3"><a href="#4.-异或链-逐字节混淆">4. 异或链 / 逐字节混淆</a></li><li class="lvl-3"><a href="#5.-移位异或xorshift-类逆向">5. 移位异或（xorshift 类）逆向</a></li><li class="lvl-3"><a href="#6.-查表-S-盒">6. 查表 / S 盒</a></li><li class="lvl-3"><a href="#7.-虚拟机VM题：符号执行解释器">7. 虚拟机（VM）题：符号执行解释器</a></li><li class="lvl-3"><a href="#8.-CRC32-约束">8. CRC32 约束</a></li><li class="lvl-3"><a href="#9.-变表-Base64">9. 变表 Base64</a></li><li class="lvl-3"><a href="#10.-前后依赖的累加-自定义哈希">10. 前后依赖的累加 / 自定义哈希</a></li><li class="lvl-3"><a href="#11.-常见坑">11. 常见坑</a></li><li class="lvl-2"><a href="#Crypto-方向">Crypto 方向</a></li><li class="lvl-3"><a href="#12.-LCG：只泄露高位">12. LCG：只泄露高位</a></li><li class="lvl-3"><a href="#13.-xorshift128+-状态恢复">13. xorshift128+ 状态恢复</a></li><li class="lvl-3"><a href="#14.-Python-randomMT19937untemper">14. Python random（MT19937）untemper</a></li><li class="lvl-3"><a href="#15.-LFSR-初始状态恢复">15. LFSR 初始状态恢复</a></li></ul></nav>
   </div>
 </article>
 
