@@ -145,7 +145,7 @@ add rsp, 8</code></pre></div>
 <h6 id="13.popfpopfdpopfq">13.popf/popfd/popfq<a class="anchor" href="#13.popfpopfdpopfq" aria-label="本节链接">#</a></h6>
 <p><strong>功能：</strong>从堆栈恢复标志寄存器</p>
 <blockquote><p>从栈顶弹出一个值，写回标志寄存器。</p></blockquote>
-<p><strong>注意：</strong>64 位下正确写法是 <code>popfq</code>。</p>
+<aside class="callout c-note"><p class="callout-title">64 位下的标志寄存器指令</p><div class="callout-body"><p><strong>注意：</strong>64 位下正确写法是 <code>popfq</code>。</p></div></aside>
 <h6 id="14.xlatxlatb">14.xlat/xlatb<a class="anchor" href="#14.xlatxlatb" aria-label="本节链接">#</a></h6>
 <p><strong>功能：</strong>查表翻译指令，将 AL 中的索引值对应内存字节送入 AL，BX/EBX 指向表基址</p>
 <blockquote><p>查表替换。把 <code>AL</code> 当作索引（下标），以 <code>RBX</code> 为表的基地址，查出来的结果放回 <code>AL</code>。相当于 C 语言的 <code>AL = table[AL]</code>。</p></blockquote>

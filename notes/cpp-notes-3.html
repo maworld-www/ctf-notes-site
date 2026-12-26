@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ 笔记（三） · 逆向笔记站</title>
+<meta name="description" content="数组、指针、结构体、共用体与类。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reference.html">离线参考资料</a><span>/</span><span class="cur">C++ 笔记（三）</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>C++ 笔记（三）</h1>
+    <p class="lede">数组、指针、结构体、共用体与类。</p>
+    
+<div class="meta-row">
+  <span class="chip">离线参考资料</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=C%2B%2B">#C++</a></li></ul>
+    <p class="muted small">来源：知识库笔记</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<h3 id="六，数组">六，数组<a class="anchor" href="#六，数组" aria-label="本节链接">#</a></h3>
+<h4 id="6.1数组的定义和引用">6.1数组的定义和引用<a class="anchor" href="#6.1数组的定义和引用" aria-label="本节链接">#</a></h4>
+<p>数组是一组具有相同类型的有序变量的集合</p>
+<h5 id="1.一维数组的定义">1.一维数组的定义<a class="anchor" href="#1.一维数组的定义" aria-label="本节链接">#</a></h5>
+<p>一维数组的定义方式是</p>
+<div class="code-wrap" id="code-1" data-lines="4"><div class="code-head"><span class="lang">c++</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>类型说明符 数组名[常量表达式];
+
+例如：
+int a[5];</code></pre></div>
+<blockquote><p>数组名和变量名相同，遵循标识符命名规则</p><p>常量表达式中可以包括整型常量和符号常量，但是不能包含变量，即c++不允许对数组的大小做动态定义，哪怕是</p><div class="code-wrap" id="code-2" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>int n=3;
+int a[n];</code></pre></div><p>也不可以。</p></blockquote>
+<p><strong>数组的存储特点是：</strong>数组元素在内存中按顺序连续存放，数组名代表数组的首地址。</p>
+<aside class="callout c-important"><p class="callout-title">重要</p><div class="callout-body"><p><strong>数组的存储特点是：</strong>数组元素在内存中按顺序连续存放，数组名代表数组的首地址。</p></div></aside>
+<h5 id="2.一维数组的引用">2.一维数组的引用<a class="anchor" href="#2.一维数组的引用" aria-label="本节链接">#</a></h5>
+<p>数组元素的引用是通过下标来进行的，所使用的下标可以是常量，也可以是变量或则表达式，但是他的值必须是整数，比如说我要取数组中下标是3的数据</p>
+<div class="code-wrap" id="code-3" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>a[3]      //就是取了数据</code></pre></div>
+<h5 id="3.一维数组的初始化">3.一维数组的初始化<a class="anchor" href="#3.一维数组的初始化" aria-label="本节链接">#</a></h5>
+<p>我们可以在定义数组时，给数组元素指定初值，称为数组的初始化。我们可以</p>
+<p>（1）对数组中所有元素赋值</p>
+<div class="code-wrap" id="code-4" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>int a[10]={0,1,2,3,4,5,6,7,8,9}</code></pre></div>
+<p>（2）对数组的部分元素赋值</p>
+<div class="code-wrap" id="code-5" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>int a[10]={0,1,2,3,4}</code></pre></div>
+<p>（3）在定义数组时，如果给出了数组的所有元素初值，可以不指定数组大小，例如</p>
+<div class="code-wrap" id="code-6" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>int a[]={0,1,2,3,4,5,6,7,8,9}</code></pre></div>
+<p><strong>（4）如果把数组定义为了<mark>全局变量或者静态局部变量</mark>，c++编译器会自动将所有元素的初值都设置为0</strong></p>
+<h4 id="6.2二维数组的定义和引用">6.2二维数组的定义和引用<a class="anchor" href="#6.2二维数组的定义和引用" aria-label="本节链接">#</a></h4>
+<h5 id="1.二维数组的定义">1.二维数组的定义<a class="anchor" href="#1.二维数组的定义" aria-label="本节链接">#</a></h5>
+<p>二维数组的定义形式是</p>
+<div class="code-wrap" id="code-7" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>类型说明符 数组名 [常量表达式][常量表达式];
+
+int a[3][4];</code></pre></div>
+<blockquote><p>二维数组在内存中是按行存放的，也就是先按顺序存放第一行的所有元素，接着存放第二行的所有元素，直至存完最后一行的元素</p></blockquote>
+<p><figure class="fig"><img src="../assets/img/cpp-notes-3/1.jpg" alt="435423d3906756674af620595c290fa5" loading="lazy"><figcaption>435423d3906756674af620595c290fa5</figcaption></figure></p>
+<h5 id="2.二位数组的引用">2.二位数组的引用<a class="anchor" href="#2.二位数组的引用" aria-label="本节链接">#</a></h5>
+<p>引用二维数组的某一元素的格式是</p>
+<div class="code-wrap" id="code-8" data-lines="1"><div class="code-head"><span class="lang">c+</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>数组名[下标][下标];</code></pre></div>
+<p>其中，两个下标表达式均为一般表达式，和一维数组的要求一样</p>
+<h5 id="3.二位数组的初始化">3.二位数组的初始化<a class="anchor" href="#3.二位数组的初始化" aria-label="本节链接">#</a></h5>
+<p>在定义数组的同时给数组元素赋初值</p>
+<p>（1）分行给二位数组初始化，例如。</p>
+<div class="code-wrap" id="code-9" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>int a[3][4]={{1,2,3,4},{5,6,7,8},{9,10,11,12}};</code></pre></div>
+<p>（2）按数组元素的排列顺序，依次列出各个元素的值，并且只用一个花括号括起来。例如：</p>
+<div class="code-wrap" id="code-10" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>int a[3][4]={1,2,3,4,5,6,7,8,9,10,11,12};</code></pre></div>
+<p>（3）可以部分数组元素赋值，例如：</p>
+<div class="code-wrap" id="code-11" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>int a[3][4]={{1,2},{3,4},{5,6}};</code></pre></div>
+<p>其中没被赋值的元素自动赋值为0</p>
+<blockquote><p>定义数组分行或者全部赋值时，可以省略行数，不能省略列数。</p></blockquote>
+<hr>
+<h4 id="6.3数组作为函数的参数">6.3数组作为函数的参数<a class="anchor" href="#6.3数组作为函数的参数" aria-label="本节链接">#</a></h4>
+<h5 id="1.数组元素作为函数的实参">1.数组元素作为函数的实参<a class="anchor" href="#1.数组元素作为函数的实参" aria-label="本节链接">#</a></h5>
+<p>数组元素本身就是普通的变量，因此在调用函数时，数组元素可以作为函数的实参。和用变量做实参一样，是单向的值传递。</p>
+<div class="code-wrap code-long" id="code-12" data-lines="27" data-collapsed="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">27 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-12" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+// 形参 num 接收的是值的一份拷贝
+void changeValue(int num) {
+    cout &lt;&lt; &quot;--- 进入函数内部 ---&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;修改前，num 的值: &quot; &lt;&lt; num &lt;&lt; endl;
+    
+    num = 100; // 尝试修改形参
+    
+    cout &lt;&lt; &quot;修改后，num 的值: &quot; &lt;&lt; num &lt;&lt; endl;
+    cout &lt;&lt; &quot;--- 离开函数 ---&quot; &lt;&lt; endl &lt;&lt; endl;
+}
+
+int main() {
+    int arr[3] = {10, 20, 30};
+    
+    cout &lt;&lt; &quot;调用函数前，arr[0] 的值: &quot; &lt;&lt; arr[0] &lt;&lt; endl;
+    
+    // 将数组元素 arr[0] 作为实参传入
+    changeValue(arr[0]);
+    
+    // 再次打印，验证原数组是否被改变
+    cout &lt;&lt; &quot;调用函数后，arr[0] 的值: &quot; &lt;&lt; arr[0] &lt;&lt; endl;
+    
+    return 0;
+}</code></pre></div>
+<p>他的运行结果是</p>
+<div class="code-wrap" id="code-13" data-lines="7"><div class="code-head"><span class="lang">text</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button></span></div><pre class="code"><code>调用函数前，arr[0] 的值: 10
+--- 进入函数内部 ---
+修改前，num 的值: 10
+修改后，num 的值: 100
+--- 离开函数 ---
+
+调用函数后，arr[0] 的值: 10</code></pre></div>
+<h5 id="2.数组名作为函数的实参">2.数组名作为函数的实参<a class="anchor" href="#2.数组名作为函数的实参" aria-label="本节链接">#</a></h5>
+<p>在c++中，数组名被认为是数组在内存中的首地址，用它作为函数的参数时，传递的是数组的首地址，因此形参名也应该是数组名，并且有相同的类型。此外<strong>，形参数组的大小可以不指定。</strong></p>
+<blockquote><p>由于传送的是地址，所以对于形参数组发生的变化会同步到实参。</p></blockquote>
+<h5 id="3.二维数组作为函数的参数">3.二维数组作为函数的参数<a class="anchor" href="#3.二维数组作为函数的参数" aria-label="本节链接">#</a></h5>
+<p>同上，二维数组做函数的参数的用法与一维数组相同，可以不指定行数，但是一定要指定列数。</p>
+<hr>
+<h4 id="6.4字符数组他就是c风格的字符串"><strong>6.4字符数组</strong>（他就是c风格的字符串）<a class="anchor" href="#6.4字符数组他就是c风格的字符串" aria-label="本节链接">#</a></h4>
+<p><span class="pending" title="该锚点在本页不存在"><strong>跳转到锚点</strong><span class="pending-tag">锚点缺失</span></span></p>
+<h5 id="1.字符数组的定义">1.字符数组的定义<a class="anchor" href="#1.字符数组的定义" aria-label="本节链接">#</a></h5>
+<p>字符数组的定义方式与前面介绍的数组一样。不过在c++语言中，可以将字符的值作为整数处理，整数也可以作为字符来处理（整数的值要在0~255）。</p>
+<hr>
+<h5 id="2.字符数组的初始化">2.字符数组的初始化<a class="anchor" href="#2.字符数组的初始化" aria-label="本节链接">#</a></h5>
+<p>（1）与数值数组的初始化类似，取出其相应字符的<code>ASCII</code>码。例如：</p>
+<div class="code-wrap" id="code-14" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code>char str[5]={'C','H','I','N','A'};</code></pre></div>
+<p>在内存中就是<figure class="fig"><img src="../assets/img/cpp-notes-3/2.jpg" alt="8d2095b2a2204cafc9d6450753d3466e" loading="lazy"><figcaption>8d2095b2a2204cafc9d6450753d3466e</figcaption></figure></p>
+<p>（2）如果字符个数大于数组长度，做错误处理；如果字符个数小于数组长度，后面都是<code>\0</code></p>
+<p>（3）如果省略数组长度，字符数就是数组长度</p>
+<hr>
+<h5 id="3.字符串">3.字符串<a class="anchor" href="#3.字符串" aria-label="本节链接">#</a></h5>
+<p>c++允许将字符串作为字符数组来处理（其实就是当作c风格字符串），约定用<code>\0</code>来作为字符串的结束标志，它站内存空间，但是不计入字符串的长度。</p>
+<p>c++允许用字符串来给字符数组初始化赋值，并且自动加<code>\0</code></p>
+<div class="code-wrap" id="code-15" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-15">复制</button></span></div><pre class="code"><code>char a[10]=&quot;china&quot;;
+char a[10]={&quot;china&quot;};</code></pre></div>
+<h5 id="4.字符数组的输入输出">4.字符数组的输入输出<a class="anchor" href="#4.字符数组的输入输出" aria-label="本节链接">#</a></h5>
+<p>（1）逐个字符的输入输出：</p>
+<p>这种方法通常是使用循环语句来实现的。例如：</p>
+<div class="code-wrap" id="code-16" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-16">复制</button></span></div><pre class="code"><code>char a[10];
+for(int i=0;i&lt;10;i++)
+    cin&gt;&gt;a[i];</code></pre></div>
+<p>（2）把字符数组作为字符串输入输出。</p>
+<p>对于一维字符数组的输入，在<code>cin</code>中只给出数组名，输出时也一样。<mark>c++在处理c风格字符串的输出时，如果cout的是字符串的首地址，会一直向后输出，直到遇到<code>\0</code></mark></p>
+<p>注意：</p>
+<blockquote><p>1.如果用<code>cin</code>格式输入字符串，空格和回车均作为字符串的输入输出结束符。</p><p>2.用<code>cout</code>格式整体输出字符串时，从数组的首地址开始输出字符，直到遇到字符<code>\0</code>时，结束输出。</p><p>3.如果要把包括空格的一整行字符作为一个字符串输入字符数组的话，可以使用函数<code>cin.getline</code>，用法是：</p><div class="code-wrap" id="code-17" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-17">复制</button></span></div><pre class="code"><code>cin.getline(数组名，数组最大字符个数（输入个数），结束符)</code></pre></div><blockquote><p>如果不写结束符，默认是<code>\0</code>。</p></blockquote><p>或者使用<code>cin.get</code>，格式和上面一样。不同的是：<mark><code>cin.get</code>不读结束符不存结束符；<code>cin.getline</code>读结束符但是不存结束符</mark></p><p>（这两个函数都会自动加<code>\0</code>，但是<code>cin</code>不会）</p></blockquote>
+<h5 id="5.字符处理函数">5.字符处理函数<a class="anchor" href="#5.字符处理函数" aria-label="本节链接">#</a></h5>
+<p>可以见c++笔记（一）的附录有。</p>
+<h3 id="七，指针">七，指针<a class="anchor" href="#七，指针" aria-label="本节链接">#</a></h3>
+<p>指针是c++里面很常用的一个数据类型</p>
+<h4 id="7.1指针和地址">7.1指针和地址<a class="anchor" href="#7.1指针和地址" aria-label="本节链接">#</a></h4>
+<h5 id="1.指针变量的定义">1.指针变量的定义<a class="anchor" href="#1.指针变量的定义" aria-label="本节链接">#</a></h5>
+<p>指针变量的类型可以用它指向的变量类型来区分。定义格式是;</p>
+<div class="code-wrap" id="code-18" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-18">复制</button></span></div><pre class="code"><code>类型 *指针变量名；
+int *p；</code></pre></div>
+<p><strong>c++语言提供了两个和指针有关的专门运算符</strong></p>
+<blockquote><p><code>*</code>是间接引用运算符，用于取该指针所指向内存中的值</p><p><code>&amp;</code>是取地址运算符，用于取得一个可寻址数据在内存的存储地址</p></blockquote>
+<p>注意的是：</p>
+<blockquote><p>1.定义时的<code>*</code>只是表示类型是指针类型</p><p>2.指针变量如果没有赋值，它指向的位置是不确定的，是“野指针”，因此指针变量必须被赋值后才能进行指向操作</p><p>3.可以给指针变量赋空值0（或者NULL），是指针不指向任何变量</p><p>4.指针变量只能接受相同类型的变量的地址。</p><p>5.C++<strong>允许声明指向 </strong>void类型的指针。该指针可以被赋予<strong>任何类型</strong>对象的地址</p></blockquote>
+<h5 id="2.指针变量的算数运算">2.指针变量的算数运算<a class="anchor" href="#2.指针变量的算数运算" aria-label="本节链接">#</a></h5>
+<p><font color="red"><strong>1>指针与整数的加减运算( p+n )</strong></font></p>
+<blockquote><p>指针 p 加上（或减去 ）n，其意义是指针当前指向位置的后方（或前方)第 n 个数据的地址。</p><p><strong>实际位置：</strong>p+n*sizeof(指针类型 )</p></blockquote>
+<p><font color="red"><strong>2>指针加一，减一运算 p++或 p-- )</strong></font></p>
+<blockquote><p><strong>指向下一个或前一个数据。</strong></p><p><strong>注意优先级与结合性： </strong>例：y =*px++</p><blockquote><p>相当于y=*(px++)</p><p>(*和++优先级相同，自右向左运算)</p></blockquote></blockquote>
+<p><font color="red"><strong>3>两个同类型指针相减运算（p1-p2）</strong></font></p>
+<blockquote><p>两个同类型指针相减结果是这两个指针所指地址之间间隔多少个数据。</p><p><strong>实际位置：</strong>（p1所指地址-p2所指地址/sizeof(指针类型)</p></blockquote>
+<h5 id="3.指针变量的关系运算">3.指针变量的关系运算<a class="anchor" href="#3.指针变量的关系运算" aria-label="本节链接">#</a></h5>
+<p>指向相同类型数据的指针之间可以进行各种关系运算。指针也可以和0之间进行等于和不等于的运算，意思是指针和空指针的判断</p>
+<h5 id="4.指针变量作为函数的参数">4.指针变量作为函数的参数<a class="anchor" href="#4.指针变量作为函数的参数" aria-label="本节链接">#</a></h5>
+<p>函数的参数不仅可以是实型，字符型，整型，也可以是指针，他的作用是吧一个变量的地址传到一个函数中，要求实参和形参的数据类型一致。</p>
+<h4 id="7.2指针与一维数组">7.2指针与一维数组<a class="anchor" href="#7.2指针与一维数组" aria-label="本节链接">#</a></h4>
+<h5 id="1.通过指针引用一维数组中的元素">1.通过指针引用一维数组中的元素<a class="anchor" href="#1.通过指针引用一维数组中的元素" aria-label="本节链接">#</a></h5>
+<p>数组表示在内存中顺序存放的相同类型的若干数据，数组名字就代表该数组在内存中的起始地址，所以也可以定义一个指针变量，存放数组的起始地址，进而通过这个指针变量来引用数组元素，比如</p>
+<div class="code-wrap" id="code-19" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-19">复制</button></span></div><pre class="code"><code>int a[10]={0};
+int *p=a;</code></pre></div>
+<p>此时，取数组a中下标为5的数据可以表示为：（p与数组名字等价）</p>
+<div class="code-wrap" id="code-20" data-lines="4"><div class="code-head"><span class="lang">c++</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-20">复制</button></span></div><pre class="code"><code>a[5];
+p[5];
+*(a+5);
+*(p+5);</code></pre></div>
+<blockquote><p>1.指向同一数组的两个指针变量可以比较大小，实际比较的是其指向数据的地址大小。</p><p>2.每个数组的<code>[]</code>都可以表示为<code>*( )</code></p><p>3.<strong>两个指针变量只能相减不能相加</strong></p></blockquote>
+<h5 id="2.通过指针在函数间传递一维数组">2.通过指针在函数间传递一维数组<a class="anchor" href="#2.通过指针在函数间传递一维数组" aria-label="本节链接">#</a></h5>
+<p>数组名代表数组的首地址，用数组名作为实参，调用函数时把数组的首地址传递给形参，而不是把数组的值传递给形参。实际上，c++编译系统都是把形参数组名作为指针变量来处理的。</p>
+<p><strong>注意：</strong><mark>使用指针的时候一定要注意边界值指针会不会越界，或者成为野指针。</mark></p>
+<h4 id="7.3字符指针与字符串">7.3字符指针与字符串<a class="anchor" href="#7.3字符指针与字符串" aria-label="本节链接">#</a></h4>
+<p>emm这个好像没什么要补充的，在字符数组那里基本都有了相关内容，因为是等价的嘛。</p>
+<h4 id="7.4指针与函数">7.4指针与函数<a class="anchor" href="#7.4指针与函数" aria-label="本节链接">#</a></h4>
+<h5 id="1.函数指针变量">1.函数指针变量<a class="anchor" href="#1.函数指针变量" aria-label="本节链接">#</a></h5>
+<p>在c++中，一个函数总是占用一段连续的内存区域，c++语言规定，函数名就是该函数所占内存的首地址，因此我们可以将这个函数的首地址（入口地址）赋给一个指针，通过这个指针变量简介引用改函数。这种指向函数的指针叫做<strong>指针函数变量</strong></p>
+<p>定义指针函数变量的一般形式是：</p>
+<div class="code-wrap" id="code-21" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-21">复制</button></span></div><pre class="code"><code>类型表示符 (*指针变量名)(参数类型说明表)；</code></pre></div>
+<blockquote><p>类型标识符为函数返回值的类型，参数类型说明列表为函数的参数类型说明。</p></blockquote>
+<p><mark><strong>注意的是：</strong>函数指针不进行不能进行算数运算。</mark></p>
+<h5 id="2.指针型函数">2.指针型函数<a class="anchor" href="#2.指针型函数" aria-label="本节链接">#</a></h5>
+<p>函数的类型是指函数返回值的类型。函数的返回值可以是整型，字符型，实型值等，<strong>也可以是一个地址（指针）</strong>，这种返回指针值的函数称为指针型函数。一般定义形式是：</p>
+<div class="code-wrap" id="code-22" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-22">复制</button></span></div><pre class="code"><code>类型说明符 *函数名(参数表){
+......
+}</code></pre></div>
+<p><strong>注意：</strong></p>
+<blockquote><p>指针型函数返回的变量地址一定要是静态的。</p></blockquote>
+<h4 id="7.5指针与二维数组">7.5指针与二维数组<a class="anchor" href="#7.5指针与二维数组" aria-label="本节链接">#</a></h4>
+<h5 id="1.行指针">1.行指针<a class="anchor" href="#1.行指针" aria-label="本节链接">#</a></h5>
+<p>行指针是指向一个一维数组的指针，定义方式是</p>
+<div class="code-wrap" id="code-23" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-23">复制</button></span></div><pre class="code"><code>例如：int (*p)[m]；</code></pre></div>
+<p>指向一个含有m个数据的数组的指针。</p>
+<h5 id="2.通过指针引用二维数组中的元素">2.通过指针引用二维数组中的元素<a class="anchor" href="#2.通过指针引用二维数组中的元素" aria-label="本节链接">#</a></h5>
+<p>例如一个二维数组<code>a[3][4]</code>，他的数组名<code>a</code>可以看作一个行指针（或者说退化成指向一个一维数组的行指针）。所以说执行<code>a+1</code>的操作时，<strong>是从第1行跳到了第2行，而不是从第1个数据跳到了第2个数据</strong>。</p>
+<p>而<code>a[i]</code>可以看作指向一维数组首地址的指针，所以<code>a[0]+1</code>是指向了第一个元素。</p>
+<h4 id="7.6指针数组与指向指针的指针">7.6指针数组与指向指针的指针<a class="anchor" href="#7.6指针数组与指向指针的指针" aria-label="本节链接">#</a></h4>
+<h5 id="1.指针数组">1.指针数组<a class="anchor" href="#1.指针数组" aria-label="本节链接">#</a></h5>
+<p>数组中如果存储的数据是指针型，也就是存储的是内存地址，这种数组叫做指针数组。一维指针数组的定义形式是：</p>
+<div class="code-wrap" id="code-24" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-24">复制</button></span></div><pre class="code"><code>类型名 *数组名[数组长度]；</code></pre></div>
+<blockquote><p>1.一定要和行指针的定义区分开。</p><p>2.指针数组可以做函数形参，<strong>相应的实参是另一个指针数组或二维数组名</strong></p></blockquote>
+<h5 id="2.指针的指针">2.指针的指针<a class="anchor" href="#2.指针的指针" aria-label="本节链接">#</a></h5>
+<p>一个指针可以指向另一个指针，称为指针的指针，定义方法是</p>
+<div class="code-wrap" id="code-25" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-25">复制</button></span></div><pre class="code"><code>int **p;</code></pre></div>
+<blockquote><p>此为二级间址。C＋＋允许更多级间址，但三级以上很少使用</p></blockquote>
+<h4 id="7.7const指针">7.7const指针<a class="anchor" href="#7.7const指针" aria-label="本节链接">#</a></h4>
+<p>指针也是变量，可以把<code>const</code>用于指针，将指针变量视为常量，</p>
+<h5 id="1.指针常量">1.指针常量<a class="anchor" href="#1.指针常量" aria-label="本节链接">#</a></h5>
+<p>指针变量内存放的地址是常量，不能修改，但是可以修改指针所指所指向的数据</p>
+<div class="code-wrap" id="code-26" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-26">复制</button></span></div><pre class="code"><code>类型名 *const 指针变量名</code></pre></div>
+<h5 id="2.指向常量的指针变量">2.指向常量的指针变量<a class="anchor" href="#2.指向常量的指针变量" aria-label="本节链接">#</a></h5>
+<p>指针指向的数据为常量，不能修改，但是可以修改指针变量的指向</p>
+<div class="code-wrap" id="code-27" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-27">复制</button></span></div><pre class="code"><code>const 类型名 *指针变量名</code></pre></div>
+<h5 id="3.指向常量的常指针">3.指向常量的常指针<a class="anchor" href="#3.指向常量的常指针" aria-label="本节链接">#</a></h5>
+<p>指针内存中存放的地址是常量，不能修改。同时指针指向的数据也是常量，不能被重新赋值</p>
+<div class="code-wrap" id="code-28" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-28">复制</button></span></div><pre class="code"><code>const 类型名 *const 指针变量名</code></pre></div>
+<h4 id="7.8动态内存分配">7.8动态内存分配<a class="anchor" href="#7.8动态内存分配" aria-label="本节链接">#</a></h4>
+<p>一般情况下程序使用数据空间均为固定大小，生存期由系统决定。但是c++提供了动态内存分配功能：使用<code>new</code>申请动态内存，使用<code>delete</code>释放动态内存。格式是：</p>
+<p>（1）分配一个空间</p>
+<div class="code-wrap" id="code-29" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-29">复制</button></span></div><pre class="code"><code>指针变量名=new 类型名(初始化值)</code></pre></div>
+<blockquote><p>1.初始化值可以不填</p><p>2.new运算符分配完空间后，返回这个空间的首地址</p></blockquote>
+<p>（2）分配连续的空间</p>
+<div class="code-wrap" id="code-30" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-30">复制</button></span></div><pre class="code"><code>指针变量名=new 类型名[元素个数]</code></pre></div>
+<blockquote><p>1.n是要分配的变量空间的个数。</p><p>2.由于内存的资源是有限的，所以有时候new出的是一个空指针。所以在程序中常常在分配空间后判断这个返回值，防止出现异常。</p></blockquote>
+<p>（3）释放存储空间</p>
+<div class="code-wrap" id="code-31" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-31">复制</button></span></div><pre class="code"><code>delete 指针名；
+delete []指针名；</code></pre></div>
+<h3 id="八，结构体和共用体">八，结构体和共用体<a class="anchor" href="#八，结构体和共用体" aria-label="本节链接">#</a></h3>
+<h4 id="8.1结构体">8.1结构体<a class="anchor" href="#8.1结构体" aria-label="本节链接">#</a></h4>
+<blockquote><p>c++允许用户将不同类型的数据组合成一个整体，称为结构体，这是根据用户需要定义的一种新的数据类型。</p></blockquote>
+<h5 id="1.结构体与结构体类型的声明">1.结构体与结构体类型的声明<a class="anchor" href="#1.结构体与结构体类型的声明" aria-label="本节链接">#</a></h5>
+<p>C++ 中 <code>struct</code> 与 <code>class</code> 的唯一本质区别是默认访问权限：<code>struct</code> 成员默认为 <code>public</code>。结构体的声明类似于下面：</p>
+<div class="code-wrap" id="code-32" data-lines="6"><div class="code-head"><span class="lang">c++</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-32">复制</button></span></div><pre class="code"><code>struct Student {
+    int num;
+    char name[20];
+    char sex;
+    int age;
+};  // 分号不能省略</code></pre></div>
+<p><strong>关键限制</strong>：成员可以是基本类型、数组、指针或其他结构体，但<mark>不能是该结构体自身（会造成无限递归）。</mark></p>
+<blockquote><p><code>struct</code>是结构体类型声明的关键字，结构体的名字必须是C++的关键字，并且<strong>这个结构体类型声明只是描述了一个数据类型，其本身不会占用内存</strong></p><p><strong>类型说明位置：</strong>main函数内外均可</p><p>内存字节数大于等于所有成员字节总和，可以用<code>sizeof</code>求出具体值</p><blockquote><p>计算机对内存的管理是以“字”为单位的，一个字是四个字节/如果在一个字中只存放了一个字节，其他的三个字节不会存放下一个类型的数据</p></blockquote></blockquote>
+<h5 id="2.结构体类型变量">2.结构体类型变量<a class="anchor" href="#2.结构体类型变量" aria-label="本节链接">#</a></h5>
+<p><strong><font color="red">1>定义结构体类型变量</font></strong></p>
+<p>有以下三种方法定义结构体类型变量</p>
+<p>（1）先声明结构体类型再定义变量</p>
+<div class="code-wrap" id="code-33" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-33">复制</button></span></div><pre class="code"><code>student stu1;</code></pre></div>
+<p>（2）在声明结构体类型的同时定义变量</p>
+<div class="code-wrap" id="code-34" data-lines="6"><div class="code-head"><span class="lang">text</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-34">复制</button></span></div><pre class="code"><code>struct Student {
+    int num;
+    char name[20];
+    char sex;
+    int age;
+}stu1，stu2; </code></pre></div>
+<p>（3）直接定义结构体类型的变量（这种形式声明的结构体类型没类型名，不能再定义新的变量）</p>
+<div class="code-wrap" id="code-35" data-lines="6"><div class="code-head"><span class="lang">c++</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-35">复制</button></span></div><pre class="code"><code>struct {
+    int num;
+    char name[20];
+    char sex;
+    int age;
+}stu1; </code></pre></div>
+<p><strong>说明：</strong></p>
+<blockquote><p>1.结构体变量的成员也可以是一个结构体变量</p><p>2.结构体变量可以在定义的时候初始化</p><p>3.与数组的初始化一样，如果是不完全的初始化其他成员为0</p></blockquote>
+<p><strong><font color="red">2>结构体变量的引用</font></strong></p>
+<p>由于结构体变量是多种标准数据类型的组合，所以不能以变量的形式整体进行赋值或者运算。参加运算的操作数一般只能是结构体变量的各个成员。应用结构体变量成员是形式是：</p>
+<div class="code-wrap" id="code-36" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-36">复制</button></span></div><pre class="code"><code>结构体变量名.成员名</code></pre></div>
+<blockquote><p>小数点<code>.</code>是成员名运算符，在所有运算符中和括号优先级一样</p></blockquote>
+<p><strong><mark>两个相同类型的结构体变量可以相互赋值，等于对应的成员之间意义赋值</mark></strong>，结构体变量可以作为函数的参数</p>
+<h5 id="3.结构体数组和指针">3.结构体数组和指针<a class="anchor" href="#3.结构体数组和指针" aria-label="本节链接">#</a></h5>
+<p>多个结构体变量也可以构成数组，定义方法和平常的数组类似。</p>
+<p>结构体变量的指针就是结构体变量的地址，定义方法和平常指针一样，这里就不作过多解释。但是通过结构体指针访问成员有两种等价写法，<strong>推荐使用 <code>-&gt;</code> 运算符</strong>：</p>
+<div class="code-wrap" id="code-37" data-lines="8"><div class="code-head"><span class="lang">c++</span><span class="code-lines">8 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-37">复制</button></span></div><pre class="code"><code>Student stu1;
+Student *p1 = &amp;stu1;
+
+// 方式一（不推荐）：(*指针名).成员名
+(*p1).num = 990110;
+
+// 方式二（推荐）：指针名-&gt;成员名
+p1-&gt;num = 990110;</code></pre></div>
+<blockquote><p>->运算符的优先级也是最高的</p></blockquote>
+<h4 id="8.2链表">8.2链表<a class="anchor" href="#8.2链表" aria-label="本节链接">#</a></h4>
+<p>链表由节点通过指针串联而成。每个节点包含<strong>数据域</strong>和<strong>指针域</strong>。书中将链表分为 <strong>8.2.1 正向链表</strong>（头插/尾插建立）与 <strong>8.2.2 建立反向链表</strong>（逆置）。</p>
+<h5 id="1.-节点结构定义">1. 节点结构定义<a class="anchor" href="#1.-节点结构定义" aria-label="本节链接">#</a></h5>
+<div class="code-wrap" id="code-38" data-lines="4"><div class="code-head"><span class="lang">c++</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-38">复制</button></span></div><pre class="code"><code>struct Node {
+    int data;       // 数据域
+    Node *next;     // 指针域，指向下一个同类型节点
+};</code></pre></div>
+<p>这是链表一切操作的基础。C++ 中结构体内部的 <code>Node*</code> 指针是合法的，因为此时 <code>Node</code> 类型尚未完全定义，指针本身的大小是确定的。</p>
+<h5 id="2.-正向建立链表尾插法">2. 正向建立链表（尾插法）<a class="anchor" href="#2.-正向建立链表尾插法" aria-label="本节链接">#</a></h5>
+<p>尾插法保持节点顺序与输入顺序一致，需要维护一个<strong>尾指针</strong>。</p>
+<blockquote><p>我习惯于p当前指针，q当后指针</p></blockquote>
+<div class="code-wrap" id="code-39" data-lines="17"><div class="code-head"><span class="lang">c++</span><span class="code-lines">17 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-39">复制</button></span></div><pre class="code"><code>Node* createList(int arr[], int n) {
+    Node *head = nullptr, *p = nullptr;
+    Node *q;
+    for (int i = 0; i &lt; n; i++) {
+        q = new Node;           // q 指向新节点
+        q-&gt;data = arr[i];
+        q-&gt;next = nullptr;
+
+        if (head == nullptr) {
+            head = p = q;       // 第一个节点，头尾都是 q
+        } else {
+            p-&gt;next = q;        // p 在前（尾部），连接后面的 q
+            p = q;              // p 移动到新的尾部
+        }
+    }
+    return head;
+}</code></pre></div>
+<p>是构建链表最常用的方式。</p>
+<h5 id="3.-链表遍历">3. 链表遍历<a class="anchor" href="#3.-链表遍历" aria-label="本节链接">#</a></h5>
+<p>遍历是链表所有操作（查找、打印、统计）的骨架：</p>
+<div class="code-wrap" id="code-40" data-lines="7"><div class="code-head"><span class="lang">c++</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-40">复制</button></span></div><pre class="code"><code>void printList(Node *head) {
+    Node *p = head;
+    while (p != nullptr) {
+        cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;;
+        p = p-&gt;next;            // p 持续向前移动
+    }
+}</code></pre></div>
+<p><strong>注意</strong>：循环条件必须是 <code>p != nullptr</code>，不能用 <code>p-&gt;next != nullptr</code>，否则会遗漏最后一个节点。</p>
+<h5 id="4.-在指定位置插入节点">4. 在指定位置插入节点<a class="anchor" href="#4.-在指定位置插入节点" aria-label="本节链接">#</a></h5>
+<p><code>p</code> 在前方寻找前驱节点，<code>q</code> 在后方等待被插入。</p>
+<div class="code-wrap" id="code-41" data-lines="15"><div class="code-head"><span class="lang">c++</span><span class="code-lines">15 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-41">复制</button></span></div><pre class="code"><code>bool insertNode(Node *head, int pos, int value) {
+    if (pos &lt; 1) return false;
+
+    Node *p = head;             // p 作为前驱指针在前探路
+    for (int i = 1; i &lt; pos - 1 &amp;&amp; p != nullptr; i++) {
+        p = p-&gt;next;            // p 向前移动，找到第 pos-1 个节点
+    }
+    if (p == nullptr) return false;  // pos 超出范围
+
+    Node *q = new Node;         // q 是新节点，跟在 p 后面
+    q-&gt;data = value;
+    q-&gt;next = p-&gt;next;          // ① q 接管 p 后面的节点
+    p-&gt;next = q;                // ② p 指向 q（顺序绝不能反）
+    return true;
+}</code></pre></div>
+<p><strong>指针操作顺序</strong>：先让新节点指向后继，再让前驱指向新节点。若顺序颠倒，会丢失后继链。</p>
+<h5 id="5.-删除指定值的节点">5. 删除指定值的节点<a class="anchor" href="#5.-删除指定值的节点" aria-label="本节链接">#</a></h5>
+<p><code>p</code> 在前探路，始终作为前驱；<code>q</code> 跟在后面，指向待删除的节点。</p>
+<div class="code-wrap code-long" id="code-42" data-lines="24" data-collapsed="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">24 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-42">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-42" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>Node* deleteNode(Node *head, int value) {
+    Node *p = head;             // p 作为前驱指针
+    Node *q = nullptr;
+
+    // 特殊情况：如果头节点就是要删除的
+    if (p != nullptr &amp;&amp; p-&gt;data == value) {
+        head = p-&gt;next;
+        delete p;
+        return head;
+    }
+
+    // 寻找前驱节点 p，q 紧跟在 p 后面
+    while (p != nullptr &amp;&amp; p-&gt;next != nullptr &amp;&amp; p-&gt;next-&gt;data != value) {
+        p = p-&gt;next;            // p 向前走
+    }
+
+    // 如果找到了（此时 p 在前，q 在 p 的后面）
+    if (p != nullptr &amp;&amp; p-&gt;next != nullptr) {
+        q = p-&gt;next;            // q 指向待删除节点
+        p-&gt;next = q-&gt;next;      // p 跨过 q，直连 q 的后继
+        delete q;               // 释放 q
+    }
+    return head;
+}</code></pre></div>
+<p>删除操作的关键在于<strong>分类处理头节点</strong>，并记得 <code>delete</code> 防止内存泄漏。</p>
+<h5 id="6.-建立反向链表链表逆置">6. 建立反向链表（链表逆置）<a class="anchor" href="#6.-建立反向链表链表逆置" aria-label="本节链接">#</a></h5>
+<p>这是链表的核心算法，本质是<strong>头插法</strong>：遍历原链表，将每个节点依次插入新链表的头部。</p>
+<div class="code-wrap" id="code-43" data-lines="11"><div class="code-head"><span class="lang">c++</span><span class="code-lines">11 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-43">复制</button></span></div><pre class="code"><code>Node* reverseList(Node *head) {
+    Node *newHead = nullptr;
+    Node *p = head;
+    while (p != nullptr) {
+        Node *next = p-&gt;next;      // 暂存后继，防止断链
+        p-&gt;next = newHead;         // 当前节点指向新链表头部
+        newHead = p;               // 新链表头指针前移
+        p = next;                  // 继续处理原链表下一个
+    }
+    return newHead;
+}</code></pre></div>
+<p>时间复杂度 O(n)，空间复杂度 O(1)。<strong>必须先用 <code>next</code> 保存 <code>p-&gt;next</code></strong>，否则反转指针后将无法继续遍历。</p>
+<h4 id="8.3共用体">8.3共用体<a class="anchor" href="#8.3共用体" aria-label="本节链接">#</a></h4>
+<p><strong>核心特征</strong>：几个不同类型的变量<strong>共用同一段内存</strong>，同一时刻只有一个成员有效，后存入的成员会覆盖先前的成员。</p>
+<p><strong>定义语法</strong>：</p>
+<div class="code-wrap" id="code-44" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-44">复制</button></span></div><pre class="code"><code>union 共用体名 {
+    成员表列;
+} 变量列表;</code></pre></div>
+<p>共用体变量所占内存大小等于<strong>最长成员</strong>的长度，所有成员的首地址相同。</p>
+<p><strong><mark>共用体变量的定义方法和结构体一样</mark></strong></p>
+<blockquote><p>1.共用体的内容是最后一次赋值的成员内容</p><p>2.不能对共用体变量名赋值，也不能再共用体变量定义的时候对其初始化</p><p>3.不能把共用体变量作为函数的参数，但是可以使用指向共用体变量的指针</p></blockquote>
+<h4 id="8.4枚举">8.4枚举<a class="anchor" href="#8.4枚举" aria-label="本节链接">#</a></h4>
+<h5 id="1.-枚举的引入与定义">1. 枚举的引入与定义<a class="anchor" href="#1.-枚举的引入与定义" aria-label="本节链接">#</a></h5>
+<p>在实际问题中，有些变量的取值被限定在一个有限的集合内（如：星期一到星期日、性别男和女、颜色红黄蓝等）。C++ 提供了 <code>enum</code> 来解决这类问题。</p>
+<p><strong>定义语法</strong>：</p>
+<div class="code-wrap" id="code-45" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-45">复制</button></span></div><pre class="code"><code>enum 枚举类型名 { 枚举常量表 };</code></pre></div>
+<p><strong>例如</strong>，定义表示星期的枚举类型：</p>
+<div class="code-wrap" id="code-46" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-46">复制</button></span></div><pre class="code"><code>enum Weekday { sun, mon, tue, wed, thu, fri, sat };</code></pre></div>
+<h5 id="2.-枚举的特性书中重点">2. 枚举的特性（书中重点）<a class="anchor" href="#2.-枚举的特性书中重点" aria-label="本节链接">#</a></h5>
+<ol><li><strong>枚举元素是常量</strong>：它们不能进行赋值操作。例如 <code>sun = 0;</code> 是<strong>错误</strong>的。</li></ol>
+<ol><li><strong>默认值</strong>：枚举元素默认从 <code>0</code> 开始，依次递增 <code>1</code>。即 <code>sun=0, mon=1, tue=2...</code>。</li></ol>
+<ol><li><strong>显式指定值</strong>：可以在定义时手动指定枚举元素的值：</li></ol>
+<p>   ``<code>c++    enum Weekday { sun = 7, mon = 1, tue, wed, thu, fri, sat };    // 此时 mon=1, tue=2, ... sat=6，因为 tue 没有指定，默认比前一个元素大 1    </code>``</p>
+<ol><li><strong>枚举变量赋值限制</strong>：枚举变量只能赋枚举表中的元素，<strong>不能直接赋整数</strong>（会引发类型不匹配错误）。如果非要使用整数，需要进行强制类型转换：<code>Weekday d = (Weekday)1;</code>。</li></ol>
+<p><strong>例如：</strong>口袋中有红、黄、蓝、白、黑五种颜色的球，每次取出三个不同颜色的球，输出所有可能的取法。</p>
+<div class="code-wrap code-long" id="code-47" data-lines="32" data-collapsed="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">32 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-47">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-47" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+enum Color { red, yellow, blue, white, black }; // 声明枚举类型
+
+int main() {
+    Color color;
+    int i, j, k, count = 0;
+
+    // 通过三层循环穷举所有组合
+    for (i = red; i &lt;= black; i++) {
+        for (j = i + 1; j &lt;= black; j++) { // 保证每次取出的球颜色不同且不重复
+            for (k = j + 1; k &lt;= black; k++) {
+                count++;
+                // 输出颜色名称
+                cout &lt;&lt; &quot;取法 &quot; &lt;&lt; count &lt;&lt; &quot;: &quot;;
+                for (int loop = 0; loop &lt; 3; loop++) {
+                    switch (loop == 0 ? i : (loop == 1 ? j : k)) {
+                        case red:    cout &lt;&lt; &quot;red &quot;;    break;
+                        case yellow: cout &lt;&lt; &quot;yellow &quot;; break;
+                        case blue:   cout &lt;&lt; &quot;blue &quot;;   break;
+                        case white:  cout &lt;&lt; &quot;white &quot;;  break;
+                        case black:  cout &lt;&lt; &quot;black &quot;;  break;
+                    }
+                }
+                cout &lt;&lt; endl;
+            }
+        }
+    }
+    cout &lt;&lt; &quot;总共有 &quot; &lt;&lt; count &lt;&lt; &quot; 种取法。&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p><em>注：这个例子展示了枚举常量的一个核心特点——它们本质上可以作为整数参与循环或比较。</em></p>
+<h4 id="8.5用typedef声明类型">8.5用typedef声明类型<a class="anchor" href="#8.5用typedef声明类型" aria-label="本节链接">#</a></h4>
+<p><code>typedef</code> 用于为已有的数据类型起一个<strong>别名（同义词）</strong>。它的主要目的是提高代码的可读性和可移植性。它<strong>不是</strong>创建新的数据类型。</p>
+<p><strong>语法</strong>：</p>
+<div class="code-wrap" id="code-48" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-48">复制</button></span></div><pre class="code"><code>typedef 已有类型名 新类型名;</code></pre></div>
+<blockquote><p>1.typedef只可以声明类型，但是不能定义变量</p><p>2.typedef只能对已经存在的类型名重新定义，不能创建一个新的类型名</p></blockquote>
+<p> 用typedef声明一个新的类型名的具体步骤如下：</p>
+<p>（1）先按定义变量的方法写出定义体：<code>char s[81];</code>。 （2）把变量名换成新类型名：<code>char STRING[81];</code>。 （3）在前面加 typedef：<code>typedef char STRING[81];</code>。 （4）再用新类型名定义变量：<code>STRING s;</code>。</p>
+<hr>
+<h3 id="九，类与对象">九，类与对象<a class="anchor" href="#九，类与对象" aria-label="本节链接">#</a></h3>
+<h4 id="9.1面向对象程序设计概述">9.1面向对象程序设计概述<a class="anchor" href="#9.1面向对象程序设计概述" aria-label="本节链接">#</a></h4>
+<blockquote><p>面向过程程序设计以<strong>函数</strong>为中心，数据与操作分离，程序被分解为一系列步骤；面向对象程序设计则以<strong>对象</strong>为中心，把数据和对数据的操作封装在一起，程序被分解为相互协作的对象。</p></blockquote>
+<h5 id="1.面向对象的主要概念">1.面向对象的主要概念<a class="anchor" href="#1.面向对象的主要概念" aria-label="本节链接">#</a></h5>
+<p><strong>1>对象：</strong>对象是现实世界中一个客观存在的事务</p>
+<p><strong>2>对象的属性和行为：</strong>任何一个对象都有属性和行为这两个要素。<strong>属性</strong>是描述对象的静态特征的一组数据，例如三角形的三边长度。<strong>行为</strong>是描述对象动态特征的一个操作序列，用于改变对象的状态，也可以是对象自己和外界联系的操作。</p>
+<p><strong>3>类：</strong>类是对象抽象的结果，即对具有相同属性和行为的一个或者一组相似的对象，关注于这些对象的本质特征，从而确定对象的共性，得出一个<mark><strong>抽象的概念。</strong></mark></p>
+<p><strong>4>封装：</strong>封装就是把<strong>对象的属性和行为结合成一个独立的系统单元</strong>，并且尽可能<strong>隐藏对象的内部细节</strong></p>
+<p><strong>5>继承：</strong>继承是指一个类可以使用另一个类的属性和行为，这是类之间的一种关系。</p>
+<p><strong>6>多态：</strong>多态性是指相同的操作或者函数，过程可以用于多种类型的对象上并且取得不同的结果。</p>
+<h5 id="2.面向对象的三个基本特性">2.面向对象的三个基本特性<a class="anchor" href="#2.面向对象的三个基本特性" aria-label="本节链接">#</a></h5>
+<div class="table-wrap"><table><thead><tr><th>特性</th><th>在C++中的体现</th><th>说明</th></tr></thead><tbody><tr><td><strong>封装</strong></td><td>访问控制（public/private/protected）</td><td>把数据和操作捆绑在一起，对外隐藏实现细节，只暴露必要的接口</td></tr><tr><td><strong>继承</strong></td><td>派生类</td><td>在已有类的基础上扩展新类，实现代码复用，后续章节展开</td></tr><tr><td><strong>多态性</strong></td><td>函数重载、虚函数</td><td>同一接口在不同情境下表现出不同行为；本章的成员函数重载是局部体现</td></tr></tbody></table></div>
+<h4 id="9.2类的声明和对象的定义">9.2类的声明和对象的定义<a class="anchor" href="#9.2类的声明和对象的定义" aria-label="本节链接">#</a></h4>
+<h5 id="1.类的声明">1.类的声明<a class="anchor" href="#1.类的声明" aria-label="本节链接">#</a></h5>
+<p>类是一种用户自定义数据类型，声明的一般形式为：</p>
+<div class="code-wrap" id="code-49" data-lines="8"><div class="code-head"><span class="lang">c++</span><span class="code-lines">8 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-49">复制</button></span></div><pre class="code"><code>class 类名 {
+public:
+    // 公有成员：外部接口
+private:
+    // 私有成员：仅本类成员函数可访问
+protected:
+    // 保护成员：本类及派生类可访问
+};</code></pre></div>
+<blockquote><p><strong>访问权限说明</strong>：</p><ul><li><strong>public</strong>：成员在整个程序内可被访问，构成类的对外接口。</li><li><strong>private</strong>：成员只能被本类的成员函数访问，类外代码不可直接访问；<mark>若紧跟在类名后声明成员而未加访问说明符，默认即为 private。</mark></li><li><strong>protected</strong>：对外部而言等同于 private，但允许派生类访问，其完整意义在继承章节展开。</li></ul></blockquote>
+<p>使用 <code>class</code> 与使用 <code>struct</code> 定义类的区别仅在于<strong>默认访问权限</strong>：<code>class</code> 默认 private，<code>struct</code> 默认 public；当所有成员都希望公开时，用 struct 更简洁。</p>
+<p><strong>成员函数的类外定义</strong>：成员函数可以在类内声明、类外定义，格式为 <code>返回类型 类名::成员函数名(参数列表) { … }</code>，其中 <code>类名::</code> 称为作用域解析运算符，表明该函数属于哪个类。在类的作用域内，<mark>成员函数可以直接访问同类的数据成员，无需通过对象名。</mark></p>
+<h5 id="2.对象的定义">2.对象的定义<a class="anchor" href="#2.对象的定义" aria-label="本节链接">#</a></h5>
+<p>对象必须先定义后使用。常用的定义方式有以下几种：（类名前可以加存储类型）</p>
+<p><strong>（1）先声明类，后定义对象（最常用）</strong></p>
+<div class="code-wrap" id="code-50" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-50">复制</button></span></div><pre class="code"><code>class Student { /* ... */ };
+Student s1;                 // 调用无参构造函数
+Student s2(&quot;2024001&quot;);     // 调用有参构造函数</code></pre></div>
+<p>类名相当于类型，对象名相当于变量名。</p>
+<p><strong>（2）在声明类的同时直接定义对象</strong></p>
+<div class="code-wrap" id="code-51" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-51">复制</button></span></div><pre class="code"><code>class Student { /* ... */ } s1, s2;</code></pre></div>
+<p>这种方式较少使用，因为类定义通常需要在多个地方复用，一次性定义对象会限制灵活性。</p>
+<p><strong>（3）使用 new 动态创建对象</strong></p>
+<div class="code-wrap" id="code-52" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-52">复制</button></span></div><pre class="code"><code>Student *p = new Student(&quot;2024001&quot;);</code></pre></div>
+<p><code>p</code> 是指向对象的指针，对象在堆区分配，需要配合 <code>delete</code> 释放。</p>
+<p><strong>（4）定义对象数组</strong></p>
+<div class="code-wrap" id="code-53" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-53">复制</button></span></div><pre class="code"><code>Student arr[3];             // 3个对象，依次调用默认构造函数</code></pre></div>
+<p>无论哪种方式，创建对象时系统都会自动调用相应的构造函数；如果类中没有定义任何构造函数，则调用编译器提供的缺省无参构造函数。</p>
+<h5 id="3.-对象成员的访问">3. 对象成员的访问<a class="anchor" href="#3.-对象成员的访问" aria-label="本节链接">#</a></h5>
+<p>对象定义后，对其成员的访问受到访问权限的约束：<strong>只能通过“.”或“->”访问公有成员</strong>，私有成员和保护成员不能从类外直接访问。</p>
+<div class="code-wrap" id="code-54" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-54">复制</button></span></div><pre class="code"><code>对象名 . 成员名：s1.setName(&quot;张三&quot;);
+对象指针 -&gt; 成员名：p-&gt;setName(&quot;张三&quot;);</code></pre></div>
+<blockquote><p>若需要读取私有数据成员的值，必须通过类提供的公有成员函数间接完成。</p></blockquote>
+<h4 id="9.3重载类的成员函数">9.3重载类的成员函数<a class="anchor" href="#9.3重载类的成员函数" aria-label="本节链接">#</a></h4>
+<h5 id="1.重载类的成员函数">1.重载类的成员函数<a class="anchor" href="#1.重载类的成员函数" aria-label="本节链接">#</a></h5>
+<p>类的成员函数同样可以重载，规则与普通函数一致。重载在类中最典型的应用是<strong>构造函数重载</strong>：同一个类可以有多个构造函数，参数列表不同，从而支持多种初始化方式。例如：</p>
+<div class="code-wrap" id="code-55" data-lines="6"><div class="code-head"><span class="lang">c++</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-55">复制</button></span></div><pre class="code"><code>class Student {
+public:
+    Student();                              // 无参
+    Student(string name);                   // 一个参数
+    Student(string name, int age);          // 两个参数
+};</code></pre></div>
+<p>调用时根据实参自动选择匹配的构造函数。<mark>构造函数重载与默认参数构造函数可能产生冲突——如果两个版本在调用形式上无法区分，会导致编译错误。</mark></p>
+<h5 id="2.默认参数的类的成员函数">2.默认参数的类的成员函数<a class="anchor" href="#2.默认参数的类的成员函数" aria-label="本节链接">#</a></h5>
+<p>成员函数也可以为形参指定默认值。调用时若省略相应实参，编译器自动使用默认值。</p>
+<p><strong>关键规则</strong>：默认参数的指定必须<strong>从参数列表的最右端开始，连续向左</strong>，不能出现“右边无默认值而左边有默认值”的情况。例如：</p>
+<div class="code-wrap" id="code-56" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-56">复制</button></span></div><pre class="code"><code>void set(int a, int b = 0, int c = 0);   // 正确
+void set(int a = 0, int b, int c = 0);   // 错误：b 无默认值却在 a 之后</code></pre></div>
+<h4 id="9.4this指针">9.4<code>this</code>指针<a class="anchor" href="#9.4this指针" aria-label="本节链接">#</a></h4>
+<h5 id="1.-this-指针的本质">1. this 指针的本质<a class="anchor" href="#1.-this-指针的本质" aria-label="本节链接">#</a></h5>
+<p><code>this</code> 是C++为每一个<strong>非静态成员函数</strong>自动提供的一个隐含指针，它指向<strong>当前正在调用该成员函数的对象</strong>，其值是当前对象的起始地址。当一个对象调用成员函数时，编译器在传递原有实参的同时，还会隐含地把该对象的地址作为 <code>this</code> 参数传给函数。</p>
+<p><code>this</code> 指针只能在类的成员函数中使用，它始终指向调用该函数的那个对象。<code>this</code> 是一个<strong>指针常量</strong>（<code>类名 * const this</code>），其指向不可改变。</p>
+<h5 id="2.-隐式使用：成员访问的幕后机制">2. 隐式使用：成员访问的幕后机制<a class="anchor" href="#2.-隐式使用：成员访问的幕后机制" aria-label="本节链接">#</a></h5>
+<p>在成员函数中直接访问数据成员时，实际上隐式地使用了 <code>this</code>。例如在 <code>Student</code> 类的成员函数中写 <code>age = a;</code>，其真实含义是 <code>this-&gt;age = a;</code>，即把形参 <code>a</code> 的值赋给当前对象的 <code>age</code> 成员。代码中的成员名前面“实际上是有 this 指针的，只不过没有显式写出”。</p>
+<h5 id="3.-显式使用：解决命名冲突与返回当前对象">3. 显式使用：解决命名冲突与返回当前对象<a class="anchor" href="#3.-显式使用：解决命名冲突与返回当前对象" aria-label="本节链接">#</a></h5>
+<p><strong>（1）区分同名的形参与数据成员</strong></p>
+<p>当成员函数的形参名与数据成员名相同时，不加限定的名字会优先匹配形参，此时必须用 <code>this-&gt;</code> 显式指明数据成员：</p>
+<div class="code-wrap" id="code-57" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-57">复制</button></span></div><pre class="code"><code>void setAge(int age) {
+    this-&gt;age = age;   // this-&gt;age 是数据成员，右侧 age 是形参
+}</code></pre></div>
+<p><strong>（2）在成员函数中返回当前对象</strong></p>
+<p>当成员函数需要把调用对象作为整体返回时（例如实现链式调用），必须显式使用 <code>*this</code>，它代表当前对象本身。</p>
+<h5 id="4.-使用注意">4. 使用注意<a class="anchor" href="#4.-使用注意" aria-label="本节链接">#</a></h5>
+<ul><li><code>this</code> 指针由系统自动传递，用户<strong>不需要也不能</strong>在成员函数的形参列表中手动声明它。</li><li>静态成员函数不属于任何具体对象，因此<strong>没有 this 指针</strong>，也不能访问非静态数据成员。</li><li>在成员函数中，<code>this</code> 的类型是 <code>类名 * const</code>，不能对其赋值（如 <code>this = &amp;other</code> 是错误的），但可以通过它修改所指对象的数据成员。</li></ul>
+<h2 id="附录">附录<a class="anchor" href="#附录" aria-label="本节链接">#</a></h2>
+<h3 id="一，c++中对c风格字符串的处理">一，c++中对c风格字符串的处理<a class="anchor" href="#一，c++中对c风格字符串的处理" aria-label="本节链接">#</a></h3>
+<p><a name="字符串">锚点</a></p>
+<p>C 风格字符串本质上是以空字符 <code>\0</code> 结尾的 <code>char</code> 数组。在 C++ 中处理它们通常需要借助 <code>&lt;cstring&gt;</code>（即 C 语言中的 <code>&lt;string.h&gt;</code>）库中的函数：</p>
+<ul><li><strong>常用函数</strong>：<code>strlen()</code> 求长度，<code>strcpy()</code> / <code>strncpy()</code> 复制，<code>strcat()</code> / <code>strncat()</code> 拼接，<code>strcmp()</code> 比较。</li><li><strong>安全隐患</strong>：由于 C 风格字符串没有内置的长度信息，很多函数（如 <code>strcpy</code>）容易导致<strong>缓冲区溢出</strong>，引发安全问题。建议使用带 <code>n</code> 的安全版本，或者优先使用 C++ 的 <code>std::string</code>。</li><li><strong>C++ 的替代</strong>：在 C++ 中，通常推荐使用 <code>std::string</code>，它会自动管理内存，更加安全和方便。</li></ul>
+<h3 id="二，c++中数组的退化">二，c++中数组的退化<a class="anchor" href="#二，c++中数组的退化" aria-label="本节链接">#</a></h3>
+<h4 id="1.-什么是数组退化？">1. 什么是数组退化？<a class="anchor" href="#1.-什么是数组退化？" aria-label="本节链接">#</a></h4>
+<p>当你声明一个数组 <code>int arr[10];</code> 时，<code>arr</code> 的类型是 <code>int[10]</code>。 但是，在绝大多数表达式中，编译器会把 <code>arr</code> 转换为 <code>int*</code>（指向第一个元素的指针）。这个转换过程就是“数组退化”。</p>
+<p><strong>背后的原因：</strong> 早期 C 语言为了提高效率，不希望把整个数组按值拷贝给函数，因此规定数组名在传递时只传递首地址。C++ 为了兼容 C，也继承了这一特性。</p>
+<hr>
+<h4 id="2.-常见的数组退化场景">2. 常见的数组退化场景<a class="anchor" href="#2.-常见的数组退化场景" aria-label="本节链接">#</a></h4>
+<p><strong>1>作为函数参数传递（最常见）</strong> 无论是哪种形式的数组参数，编译器都会将其视为指针。</p>
+<ul><li><strong>形式 1</strong>：<code>void func(int arr[])</code> -> 实际退化为 <code>int* arr</code></li><li><strong>形式 2</strong>：<code>void func(int arr[10])</code> -> 实际退化为 <code>int* arr</code>（数字 10 会被编译器直接忽略）</li><li><strong>形式 3</strong>：<code>void func(int* arr)</code> -> 直接是指针</li></ul>
+<div class="code-wrap" id="code-58" data-lines="5"><div class="code-head"><span class="lang">c++</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-58">复制</button></span></div><pre class="code"><code>void test(int arr[]) {
+    // 这里的 arr 已经退化为指针，sizeof 得到的是指针大小 (如 8 字节)
+    // 而不是原数组大小 (如 40 字节)
+    std::cout &lt;&lt; sizeof(arr) &lt;&lt; std::endl; 
+}</code></pre></div>
+<p><strong>2>赋值给指针变量</strong> 当把数组名赋值给指针时，数组名会退化为指针。</p>
+<div class="code-wrap" id="code-59" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-59">复制</button></span></div><pre class="code"><code>int arr[5] = {1, 2, 3, 4, 5};
+int* p = arr; // arr 退化为 &amp;arr[0]</code></pre></div>
+<p><strong>3>参与指针算术运算</strong> 当数组名参与加法、减法等指针运算时，它会退化为指针。</p>
+<div class="code-wrap" id="code-60" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-60">复制</button></span></div><pre class="code"><code>int arr[5];
+int* p = arr + 1; // arr 退化为指针，然后加 1（指向 arr[1]）
+int x = *(arr + 2); // arr 退化为指针，等价于 arr[2]</code></pre></div>
+<p><em>注意：<code>arr++</code> 是<strong>错误</strong>的，<mark>因为数组名虽然退化，但它本身不是可修改的左值（可以理解为常量指针）。</mark></em></p>
+<p><strong>4>用作条件判断（布尔上下文）</strong> 在 <code>if</code>、<code>while</code> 或三元运算符中，数组名会退化为指针，并进一步转换为 <code>bool</code> 值（判断是否为空指针）。</p>
+<div class="code-wrap" id="code-61" data-lines="4"><div class="code-head"><span class="lang">c++</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-61">复制</button></span></div><pre class="code"><code>int arr[5];
+if (arr) { 
+    // arr 退化为指针，因为非空，所以条件为 true
+}</code></pre></div>
+<p><strong>5>转换为 <code>void\*</code></strong> 当需要将数组传递给接受泛型指针的函数时（如 <code>memcpy</code>、<code>memset</code>）。</p>
+<div class="code-wrap" id="code-62" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-62">复制</button></span></div><pre class="code"><code>int arr[5];
+memset(arr, 0, sizeof(arr)); // arr 在此处退化为 void*</code></pre></div>
+<p><strong>6>二维数组的特殊退化（极易错点）</strong> 二维数组的退化规则与一维不同。<code>int arr[2][3]</code> 会退化为指向<strong>第一行</strong>的指针，即 <code>int (*)[3]</code>，而不是 <code>int**</code>。</p>
+<div class="code-wrap" id="code-63" data-lines="4"><div class="code-head"><span class="lang">c++</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-63">复制</button></span></div><pre class="code"><code>void func(int arr[][3]) { 
+    // 实际上参数类型是 int (*arr)[3]
+}
+// 如果用 void func(int** arr) 接收 int arr[2][3] 会报错！</code></pre></div>
+<p><strong>7>字符串字面量（特殊数组）</strong> 字符串字面量本质上是一个 <code>const char</code> 数组。当它被赋值给指针时，也会发生退化。</p>
+<div class="code-wrap" id="code-64" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-64">复制</button></span></div><pre class="code"><code>const char* str = &quot;hello&quot;; // &quot;hello&quot; 这个数组退化为指针</code></pre></div>
+<hr>
+<h4 id="3.-什么时候不会发生退化？">3. 什么时候不会发生退化？<a class="anchor" href="#3.-什么时候不会发生退化？" aria-label="本节链接">#</a></h4>
+<p><mark>了解不退化的情况同样重要，这也是常考点：</mark></p>
+<ul><li><strong><code>sizeof(arr)</code></strong>：获取的是整个数组占用的字节数，而不是指针的大小。</li><li><strong><code>&amp;arr</code></strong>：获取的是整个数组的地址（类型是 <code>int (*)[10]</code>，即指向包含10个int的数组的指针），而不是首元素的地址（虽然它们的数值一样）。</li><li><strong>绑定到数组引用</strong>：<code>int (&amp;ref)[10] = arr;</code>（C++特有，避免了退化）。</li><li><strong><code>decltype(arr)</code></strong>：推导出的类型依然是原数组类型（如 <code>int[10]</code>）。</li><li><strong><code>typeid(arr)</code></strong>：获取的类型信息是数组类型。</li><li><strong>用字符串字面量初始化数组</strong>：如 <code>char str[] = &quot;hello&quot;;</code> 此时是拷贝内容，不退化。</li></ul>
+<hr>
+<h4 id="4.-数组退化带来的“坑”与后果">4. 数组退化带来的“坑”与后果<a class="anchor" href="#4.-数组退化带来的“坑”与后果" aria-label="本节链接">#</a></h4>
+<p><strong>坑 1：<code>sizeof</code> 失效（获取不到真实长度）</strong> <mark>在函数内部，参数已经退化为指针，无法通过 <code>sizeof</code> 获取数组长度。</mark></p>
+<div class="code-wrap" id="code-65" data-lines="8"><div class="code-head"><span class="lang">c++</span><span class="code-lines">8 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-65">复制</button></span></div><pre class="code"><code>void printSize(int arr[]) {
+    std::cout &lt;&lt; sizeof(arr) &lt;&lt; std::endl; // 输出指针大小，而非 40
+}
+int main() {
+    int myArr[10];
+    std::cout &lt;&lt; sizeof(myArr) &lt;&lt; std::endl; // 输出 40 (10 * 4字节)
+    printSize(myArr);
+}</code></pre></div>
+<p><strong>坑 2：丢失长度信息（引发越界）</strong> 由于函数只拿到了首地址，它完全不知道数组有多长，极易导致缓冲区溢出或越界读取。因此通常必须额外传递一个 <code>size</code> 参数。</p>
+<p><strong>坑 3：二维数组退化的陷阱</strong> 如上文所述，<code>int arr[2][3]</code> 退化为 <code>int (*)[3]</code> 而非 <code>int**</code>。如果不理解这一点，按 <code>int**</code> 去传参会导致编译错误或运行时崩溃。</p>
+<p><strong>坑 4：无法按值传递</strong> 数组不能作为函数参数按值传递。因为退化为指针后，你在函数内对数组的修改，实际上是对原数组的修改（传递的是地址）。</p>
+<hr>
+<h4 id="5.-如何解决避免数组退化？现代-C++-最佳实践">5. 如何解决/避免数组退化？（现代 C++ 最佳实践）<a class="anchor" href="#5.-如何解决避免数组退化？现代-C++-最佳实践" aria-label="本节链接">#</a></h4>
+<p>为了防止数组退化带来的安全问题，C++ 提供了多种优雅的解决方案：</p>
+<p><strong>方案 A：传递指针 + 显式长度（C 风格）</strong></p>
+<div class="code-wrap" id="code-66" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-66">复制</button></span></div><pre class="code"><code>void func(int* arr, size_t size) { /* ... */ }</code></pre></div>
+<p><strong>方案 B：使用数组引用（保留类型信息，但长度必须固定）</strong></p>
+<div class="code-wrap" id="code-67" data-lines="4"><div class="code-head"><span class="lang">c++</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-67">复制</button></span></div><pre class="code"><code>template &lt;size_t N&gt;
+void func(int (&amp;arr)[N]) {
+    std::cout &lt;&lt; sizeof(arr) &lt;&lt; std::endl; // 正确输出 40
+}</code></pre></div>
+<p><em>缺点：只能接受长度固定的原生数组。</em></p>
+<p><strong>方案 C：使用迭代器区间（C++ 标准库风格）</strong></p>
+<div class="code-wrap" id="code-68" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-68">复制</button></span></div><pre class="code"><code>void func(int* begin, int* end) { /* ... */ }
+// 调用：func(std::begin(arr), std::end(arr));</code></pre></div>
+<p><strong>方案 D：使用 <code>std::array</code>（C++11 强烈推荐）</strong> <code>std::array</code> 是一个封装了原生数组的容器，它<strong>不会发生退化</strong>，支持拷贝，且自带 <code>size()</code> 方法。</p>
+<div class="code-wrap" id="code-69" data-lines="4"><div class="code-head"><span class="lang">c++</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-69">复制</button></span></div><pre class="code"><code>#include &lt;array&gt;
+void func(const std::array&lt;int, 10&gt;&amp; arr) {
+    std::cout &lt;&lt; arr.size() &lt;&lt; std::endl; // 安全获取长度
+}</code></pre></div>
+<p><strong>方案 E：使用 <code>std::vector</code>（动态数组首选）</strong> 如果是动态大小或日常开发，直接使用 <code>std::vector</code>，按引用传递，彻底告别数组退化问题。</p>
+<div class="code-wrap" id="code-70" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-70">复制</button></span></div><pre class="code"><code>#include &lt;vector&gt;
+void func(const std::vector&lt;int&gt;&amp; vec) { /* ... */ }</code></pre></div>
+<hr>
+<h4 id="6.-总结">6. 总结<a class="anchor" href="#6.-总结" aria-label="本节链接">#</a></h4>
+<p>数组退化是 C/C++ 为了函数传参效率而遗留的历史设计。现代 C++ 开发中，<strong>应尽量避免使用裸的原生数组传参</strong>，优先使用 <code>std::vector</code> 或 <code>std::array</code>。</p>
+<aside class="callout c-tip"><p class="callout-title">数组退化</p><div class="callout-body"><p><strong>记忆口诀</strong>：除了 <code>sizeof</code>、<code>&amp;</code>、<code>decltype</code> 和绑定引用等少数情况外，<strong>“数组名一用，就变指针”</strong>。一旦退化，数组的长度信息就彻底丢失了。</p></div></aside>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#六，数组">六，数组</a></li><li class="lvl-3"><a href="#七，指针">七，指针</a></li><li class="lvl-3"><a href="#八，结构体和共用体">八，结构体和共用体</a></li><li class="lvl-3"><a href="#九，类与对象">九，类与对象</a></li><li class="lvl-2"><a href="#附录">附录</a></li><li class="lvl-3"><a href="#一，c++中对c风格字符串的处理">一，c++中对c风格字符串的处理</a></li><li class="lvl-3"><a href="#二，c++中数组的退化">二，c++中数组的退化</a></li></ul></nav>
+  </div>
+</article>
+
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

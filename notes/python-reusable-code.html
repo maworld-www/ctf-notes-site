@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>题解里能复用的 Python 代码逻辑 · 逆向笔记站</title>
+<meta name="description" content="位运算、字节转换与题解原代码。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reference.html">离线参考资料</a><span>/</span><span class="cur">题解里能复用的 Python 代码逻辑</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>题解里能复用的 Python 代码逻辑</h1>
+    <p class="lede">位运算、字节转换与题解原代码。</p>
+    
+<div class="meta-row">
+  <span class="chip">离线参考资料</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=Python">#Python</a></li></ul>
+    <p class="muted small">来源：知识库笔记</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>把题目里的常量换成函数参数，把结果用 return 交出来。下面用自造数据演示，换题时可以先验证函数本身，再接入题目数据。</p>
+<h3 id="先看你的原写法">先看你的原写法<a class="anchor" href="#先看你的原写法" aria-label="本节链接">#</a></h3>
+<p>下面保留题解里的变量名和关键语句。输入换成两三个好数的字节，方便你在 Python 里直接跟着看输出。后面的通用函数可以等用到再看。</p>
+<h4 id="提瓦特四：循环左移">提瓦特四：循环左移<a class="anchor" href="#提瓦特四：循环左移" aria-label="本节链接">#</a></h4>
+<div class="code-wrap" id="code-1" data-lines="5"><div class="code-head"><span class="lang">python</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>def ROL(x, n):
+    x &amp;= 0xFFFFFFFF          # 只保留低 32 位防止溢出
+    return ((x &lt;&lt; n) | (x &gt;&gt; (32 - n))) &amp; 0xFFFFFFFF
+
+print(hex(ROL(0x80000001, 1)))  # 0x3</code></pre></div>
+<ul><li><code>x</code> 是原来的数，<code>n</code> 是向左转几位。这个题解原函数按 32 位写，传入 <code>0</code> 到 <code>31</code>。</li><li><code>x &lt;&lt; n</code> 往左移，<code>x &gt;&gt; (32 - n)</code> 把原来在最左边的几位搬到最右边。<code>|</code> 把两半拼起来。</li><li>可以先改 <code>print</code> 这一行里的输入，函数本身不用动。</li></ul>
+<h4 id="bbxor：逐个字节做异或">bbxor：逐个字节做异或<a class="anchor" href="#bbxor：逐个字节做异或" aria-label="本节链接">#</a></h4>
+<div class="code-wrap" id="code-2" data-lines="3"><div class="code-head"><span class="lang">python</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>cipher = [0x2E, 0x0F]
+key = 0x66
+print(&quot;&quot;.join([chr(c ^ key) for c in cipher]))  # Hi</code></pre></div>
+<p><code>for c in cipher</code> 每次取一个数字，<code>c ^ key</code> 计算异或，<code>chr(...)</code> 再把结果转换成一个字符。最后 <code>&quot;&quot;.join(...)</code> 把这些字符连起来。换数据时先改 <code>cipher</code> 和 <code>key</code>。如果结果是图片等二进制数据，见下方返回 <code>bytes</code> 的写法。</p>
+<h4 id="银河一：先把-Base64-解成字节">银河一：先把 Base64 解成字节<a class="anchor" href="#银河一：先把-Base64-解成字节" aria-label="本节链接">#</a></h4>
+<div class="code-wrap" id="code-3" data-lines="5"><div class="code-head"><span class="lang">python</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>import base64
+
+t = &quot;SGk=&quot;
+c = base64.b64decode(t)                  # Base64 解码
+print(c)                                # b'Hi'</code></pre></div>
+<p><code>t</code> 是输入字符串，<code>c</code> 是解码后的字节。看到 <code>b'Hi'</code> 前面的 <code>b</code>，就知道 Python 现在拿的是字节。后续要做异或，直接用这些字节；确定是文本时，再用 <code>.decode(...)</code>。</p>
+<h4 id="提瓦特二：RC4">提瓦特二：RC4<a class="anchor" href="#提瓦特二：RC4" aria-label="本节链接">#</a></h4>
+<p>下面是你题解里的 RC4 函数。调用示例换成了自造的 16 字节密钥和 24 字节数据。</p>
+<div class="code-wrap code-long" id="code-4" data-lines="25" data-collapsed="1"><div class="code-head"><span class="lang">python</span><span class="code-lines">25 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-4" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>def RC4(key, data):          #下面步骤是对伪代码的仿写
+    S=list(range(256))       #初始化S盒子（产生一个0~255的数组，将他们变成列表存进S盒中）
+    v9=0
+    for i in range(256):
+        v9=(S[i]+v9+key[i%16]) &amp; 0xFF
+        v6=S[i]
+        S[i]=S[v9]
+        S[v9]=v6
+    out=[0]*24       
+    v9=0
+    i=0
+    for j in range (24):
+        i=(i+1) &amp; 0xFF
+        v9=(S[i]+v9) &amp; 0xFF
+        v7=S[i]
+        S[i]=S[v9]
+        S[v9]=v7
+        out[j]=data[j]^S[(S[i]+S[v9]) &amp; 0xFF]
+    return out
+
+key = list(range(16))
+data = list(b&quot;abcdefghijklmnopqrstuvwx&quot;)
+out = RC4(key, data)
+assert RC4(key, out) == data
+print(bytes(RC4(key, out)).decode(&quot;ascii&quot;))</code></pre></div>
+<p><strong>人话解释：</strong></p>
+<ol><li><code>S=list(range(256))</code> 先排出 0 到 255。第一个循环用密钥把这张表重新排列。这里的 <code>v9</code> 是交换位置，<code>v6</code> 是交换时临时存起来的值。</li><li>第二个循环每次处理一个字节。它先更新位置、交换表中的两个数，再从表里取一个字节与 <code>data[j]</code> 异或，结果放进 <code>out[j]</code>。</li><li>输出是整数列表。想保留原始字节可以用 <code>bytes(out)</code>。示例先用同一密钥把输出再算一次，恢复明文后才用 <code>.decode(&quot;ascii&quot;)</code> 打印。</li></ol>
+<aside class="callout c-tip"><p class="callout-title">换题时先看两个数字</p><div class="callout-body"><p>原代码里的 <code>16</code> 是这道题的密钥长度，<code>24</code> 是数据长度。换数据时，<code>i%16</code> 对应改成 <code>i % len(key)</code>，<code>out=[0]*24</code> 和 <code>range(24)</code> 中的 24 都对应改成 <code>len(data)</code>。密钥至少要有一个字节。RC4 是历史算法，这里用于理解题解。</p></div></aside>
+<h3 id="通用写法">通用写法<a class="anchor" href="#通用写法" aria-label="本节链接">#</a></h3>
+<h3 id="固定位宽的循环移位">固定位宽的循环移位<a class="anchor" href="#固定位宽的循环移位" aria-label="本节链接">#</a></h3>
+<p>来源：《提瓦特委托局·四》的 ROL。</p>
+<p><strong>这个可以用来干什么？</strong> 看到伪代码里对一个 32 位数循环左移时，用它在 Python 里复现同样的位宽。Python 的整数不会自动截成 32 位，所以移位前后都要按位宽保留低位。</p>
+<div class="code-wrap" id="code-5" data-lines="12"><div class="code-head"><span class="lang">python</span><span class="code-lines">12 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>def rol(value: int, count: int, width: int = 32) -&gt; int:
+    if width &lt;= 0:
+        raise ValueError(&quot;位宽必须大于 0&quot;)
+    mask = (1 &lt;&lt; width) - 1
+    value &amp;= mask
+    count %= width
+    return ((value &lt;&lt; count) | (value &gt;&gt; (width - count))) &amp; mask
+
+
+assert rol(0b1001, 1, 4) == 0b0011
+assert rol(0b1001, 5, 4) == 0b0011
+assert rol(0x100000001, 0) == 1</code></pre></div>
+<aside class="callout c-tip"><p class="callout-title">人话解释</p><div class="callout-body"><p>左边被挤出去的位绕回右边。想往右转，可以传负数，例如 rol(0b1001, -1, 4) 得到 0b1100。</p></div></aside>
+<h3 id="十六进制文本、字节和整数">十六进制文本、字节和整数<a class="anchor" href="#十六进制文本、字节和整数" aria-label="本节链接">#</a></h3>
+<p>来源：《Assembly》与《银河一》的字节处理思路。</p>
+<p><strong>这个可以用来干什么？</strong> 从题解或工具里抄到十六进制字节后，先还原成 bytes，再按需要读成整数或文本。三种表示不要混算。</p>
+<div class="code-wrap" id="code-6" data-lines="4"><div class="code-head"><span class="lang">python</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>raw = bytes.fromhex(&quot;78 56 34 12&quot;)
+assert int.from_bytes(raw, &quot;little&quot;) == 0x12345678
+assert int.from_bytes(raw, &quot;big&quot;) == 0x78563412
+assert (0x12345678).to_bytes(4, &quot;little&quot;) == raw</code></pre></div>
+<p>如果数据是一段 Base64，先解回字节。只有确定结果是某种文字编码时，再做文本解码。</p>
+<div class="code-wrap" id="code-7" data-lines="5"><div class="code-head"><span class="lang">python</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>import base64
+
+raw = base64.b64decode(&quot;SGk=&quot;, validate=True)
+assert raw == b&quot;Hi&quot;
+assert raw.decode(&quot;ascii&quot;) == &quot;Hi&quot;</code></pre></div>
+<h3 id="逐字节异或">逐字节异或<a class="anchor" href="#逐字节异或" aria-label="本节链接">#</a></h3>
+<p>来源：《bbxor》和《Assembly》的异或逻辑。</p>
+<p><strong>这个可以用来干什么？</strong> 当笔记明确说明「每个字节都和同一个值异或」时，直接复用这个函数。函数只做转换，输入从哪里来、结果怎么使用，由调用方决定。</p>
+<div class="code-wrap" id="code-8" data-lines="9"><div class="code-head"><span class="lang">python</span><span class="code-lines">9 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>def xor_byte(data: bytes, value: int) -&gt; bytes:
+    if not 0 &lt;= value &lt;= 255:
+        raise ValueError(&quot;异或值必须是一个字节&quot;)
+    return bytes(byte ^ value for byte in data)
+
+
+assert xor_byte(b&quot;A&quot;, 0x2A) == b&quot;k&quot;
+assert xor_byte(xor_byte(b&quot;ABC&quot;, 0x2A), 0x2A) == b&quot;ABC&quot;
+assert xor_byte(b&quot;&quot;, 0x2A) == b&quot;&quot;</code></pre></div>
+<p>这里的异或只演示可逆的字节运算。看到程序里有 XOR，仍要结合上下文判断它在做什么。</p>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#先看你的原写法">先看你的原写法</a></li><li class="lvl-3"><a href="#通用写法">通用写法</a></li><li class="lvl-3"><a href="#固定位宽的循环移位">固定位宽的循环移位</a></li><li class="lvl-3"><a href="#十六进制文本、字节和整数">十六进制文本、字节和整数</a></li><li class="lvl-3"><a href="#逐字节异或">逐字节异或</a></li></ul></nav>
+  </div>
+</article>
+
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

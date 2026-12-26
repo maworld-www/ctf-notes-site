@@ -173,6 +173,7 @@ cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;      // 输入：10 20 30（用空格或�
 <blockquote><p>在计算机中，内存有一定量的存储单元，每个存储单元可以存放一个字节<strong>（一字节=8个二进制位）。</strong>一个字节是<strong>一比特（B)</strong>，往上还有<strong>KB,MB,GB,TB</strong>，他们之间的换算都是<strong>1024倍</strong>。</p></blockquote>
 <p><strong>在C++中，数据类型分为两大类:</strong><mark>基本数据类型和导出数据类型</mark>，<strong>基本数据类型</strong>是C++中中预定义的数据类型，<mark>包括布尔型（bool），字符型（char），整型（int），实型（float），双精度浮点型（double）和无值型（void）</mark>。<strong>导入型数据类型</strong>是用户根据程序设计的需要，按照C++的语法规则，由基本数据类型构造的数据类型，包括<mark>数组，指针，结构体，共同体，枚举和类</mark>等。下面是C++中的基本数据类型</p>
 <div class="table-wrap"><table><thead><tr><th>类型</th><th>名称</th><th>占用字节数</th><th>取值范围</th></tr></thead><tbody><tr><td><code>bool</code></td><td>布尔型</td><td>1</td><td><code>true</code> 或 <code>false</code></td></tr><tr><td><code>char</code></td><td>有符号字符型</td><td>1</td><td>-128～127</td></tr><tr><td><code>unsigned char</code></td><td>无符号字符型</td><td>1</td><td>0～255</td></tr><tr><td><code>short int</code></td><td>有符号短整型</td><td>2</td><td>-32 768～32 767</td></tr><tr><td><code>unsigned short int</code></td><td>无符号短整型</td><td>2</td><td>0～65 535</td></tr><tr><td><code>int</code></td><td>有符号整型</td><td>4</td><td>−231∼(231−1)−231∼(231−1)</td></tr><tr><td><code>unsigned int</code></td><td>无符号整型</td><td>4</td><td>0∼(232−1)0∼(232−1)</td></tr><tr><td><code>long int</code></td><td>有符号长整型</td><td>4</td><td>−231∼(231−1)−231∼(231−1)</td></tr><tr><td><code>unsigned long int</code></td><td>无符号长整型</td><td>4</td><td>0∼(232−1)0∼(232−1)</td></tr><tr><td><code>float</code></td><td>实型(单精度型)</td><td>4</td><td>±10−38∼±1038±10−38∼±1038</td></tr><tr><td><code>double</code></td><td>双精度型</td><td>8</td><td>±10−308∼±10308±10−308∼±10308</td></tr><tr><td><code>long double</code></td><td>长双精度型</td><td>16</td><td>±10−4931∼±104932±10−4931∼±104932</td></tr></tbody></table></div>
+<blockquote><div class="table-wrap"><table><thead><tr><th>后缀</th><th>含义</th><th>示例</th></tr></thead><tbody><tr><td><code>u</code> 或 <code>U</code></td><td>unsigned int</td><td><code>10u</code></td></tr><tr><td><code>l</code> 或 <code>L</code></td><td>long</td><td><code>10L</code></td></tr><tr><td><code>ll</code> 或 <code>LL</code></td><td>long long</td><td><code>10LL</code></td></tr><tr><td><code>ul</code> 或 <code>UL</code></td><td>unsigned long</td><td><code>10UL</code></td></tr><tr><td><code>ull</code> 或 <code>ULL</code></td><td>unsigned long long</td><td><code>10ULL</code></td></tr></tbody></table></div><p><strong>注意：</strong></p><ul><li><code>u</code> 和 <code>U</code> 没有区别。</li><li><code>u</code> 是数字常量的后缀，不是变量类型声明。</li></ul></blockquote>
 <h4 id="2.2常量与变量">2.2常量与变量<a class="anchor" href="#2.2常量与变量" aria-label="本节链接">#</a></h4>
 <h5 id="1.常量">1.常量<a class="anchor" href="#1.常量" aria-label="本节链接">#</a></h5>
 <p>常量是指程序在运行过程中其值始终不变的量，其中直接表示的量为<strong>直接常量</strong>，用符号表示的量称为<strong>符号常量</strong>。</p>
@@ -468,6 +469,7 @@ MyLib::v2::func(); </code></pre></div>
 <ul><li><code>cin.good()</code>：检查流状态是否正常（无错误）。</li><li><code>cin.eof()</code>：检查是否已到达文件末尾（End of File）。</li><li><code>cin.fail()</code>：检查最近的 I/O 操作是否失败（如类型不匹配）。</li><li><code>cin.clear()</code>：清除流的错误状态标志。</li></ul>
 <h4 id="：格式化输出"><code>&lt;iomanip&gt;</code>：格式化输出<a class="anchor" href="#：格式化输出" aria-label="本节链接">#</a></h4>
 <p><code>&lt;iomanip&gt;</code> 提供了各种流操纵符，用于格式化输出内容。<strong><mark>注意：大部分操纵符（如 fixed, left, hex）一旦设置便会持续生效，直到被修改；但 setw(n) 例外，它是一次性的，只对紧接着的下一次输出有效。</mark></strong></p>
+<blockquote><p>他们的使用方法都是</p><div class="code-wrap" id="code-12" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>cout&gt;&gt;操纵符&gt;&gt;.......</code></pre></div></blockquote>
 <p><strong>宽度与对齐</strong></p>
 <ul><li><code>setw(n)</code>：设置<strong>下一次</strong>输出的字段宽度为 <code>n</code> 个字符。</li><li><code>left</code> / <code>right</code> / <code>internal</code>：设置输出内容左对齐、右对齐或内部对齐（符号在左，数值在右）。</li><li><code>setfill(c)</code>：设置空白处的填充字符为 <code>c</code>（默认为空格）。</li></ul>
 <p><strong>浮点数精度</strong></p>
@@ -477,6 +479,46 @@ MyLib::v2::func(); </code></pre></div>
 <p><strong>布尔值格式</strong></p>
 <ul><li><code>boolalpha</code>：将布尔值输出为 <code>true</code> 或 <code>false</code>。</li><li><code>noboolalpha</code>：将布尔值输出为 <code>1</code> 或 <code>0</code>（默认）。</li></ul>
 <h4 id="c形式的字符串处理"><code>&lt;cstring&gt;</code>:c形式的字符串处理<a class="anchor" href="#c形式的字符串处理" aria-label="本节链接">#</a></h4>
+<blockquote><p><code>&lt;cstring&gt;</code> 包含 C 风格字符串（以 <code>'\0'</code> 结尾的字符数组）和内存操作函数。<strong>注意：绝大多数函数不检查目标缓冲区的大小，极易导致缓冲区溢出（Buffer Overflow）。现代 C++ 中，处理字符串强烈建议使用 <code>std::string</code>，处理动态内存建议使用 <code>std::vector</code>。</strong></p></blockquote>
+<p><strong>字符串长度与比较</strong></p>
+<ul><li><strong><code>strlen(s)</code></strong>：计算字符串 <code>s</code> 的长度，直到遇到第一个 <code>'\0'</code>。</li></ul>
+<p>  - <strong>使用方法</strong>：<code>size_t len = strlen(&quot;hello&quot;); // 得到 5</code>   - <strong>注意事项</strong>：<strong>不包含</strong>末尾的 <code>'\0'</code>。返回值类型是无符号整数 <code>size_t</code>。如果字符串没有以 <code>'\0'</code> 结尾，会导致越界访问，结果不可预知。不要用 <code>strlen(s) - 1 &gt;= 0</code> 作为判断条件（无符号数相减为负数时会变成极大值）。</p>
+<ul><li><strong><code>strcmp(a, b)</code></strong>：按字典序（ASCII 码）比较两个字符串（就是a-b）</li></ul>
+<p>  - <strong>使用方法</strong>：<code>if (strcmp(a, b) == 0) { /* 相等 */ }</code>   - <strong>注意事项</strong>：相等返回 <code>0</code>；<code>a &gt; b</code> 返回正数；<code>a &lt; b</code> 返回负数。判断相等<strong>必须</strong>用 <code>== 0</code>，不能直接用 <code>if (strcmp(a, b))</code>，因为非零即为真，这会把“不相等”判断为 <code>true</code>。</p>
+<ul><li><strong><code>strncmp(a, b, n)</code></strong>：比较两个字符串的前 <code>n</code> 个字符。</li></ul>
+<p>  - <strong>使用方法</strong>：常用于判断前缀，<code>if (strncmp(s, &quot;http&quot;, 4) == 0)</code>   - <strong>注意事项</strong>：如果前 <code>n</code> 个字符中遇到了 <code>'\0'</code>，比较会提前结束。</p>
+<p><strong>字符串复制与拼接</strong></p>
+<ul><li><strong><code>strcpy(dst, src)</code></strong>：将 <code>src</code>（包括 <code>\0</code>）复制到 <code>dst</code>。</li></ul>
+<p>  - <strong>使用方法</strong>：<code>char dst[20]; strcpy(dst, &quot;hello&quot;);</code>   - <strong>注意事项</strong>：<strong>极其危险，已被视为不安全函数</strong>。它不检查 <code>dst</code> 的大小，如果 <code>src</code> 的长度大于 <code>dst</code> 的容量，会发生缓冲区溢出。<code>dst</code> 必须有足够的空间容纳 <code>src</code> 及其结尾的 <code>'\0'</code>。</p>
+<ul><li><strong><code>strncpy(dst, src, n)</code></strong>：最多复制 <code>n</code> 个字符。<mark>(src是被复制的)</mark></li></ul>
+<p>  - <strong>使用方法</strong>：<code>strncpy(dst, src, sizeof(dst) - 1); dst[sizeof(dst) - 1] = '\0';</code>   - <strong>注意事项</strong>：<strong>不会自动补 <code>\0</code>！</strong> 如果 <code>src</code> 的长度大于等于 <code>n</code>，<code>dst</code> 将不会以 <code>'\0'</code> 结尾，后续使用 <code>strlen</code> 或打印时会越界。如果 <code>src</code> 较短，它会把 <code>dst</code> 剩下的空间全用 <code>'\0'</code> 填满（效率较低）。</p>
+<ul><li><strong><code>strcat(dst, src)</code></strong>：将 <code>src</code> 拼接到 <code>dst</code> 的末尾。</li></ul>
+<p>  - <strong>使用方法</strong>：<code>char dst[20] = &quot;hello&quot;; strcat(dst, &quot; world&quot;);</code>   - <strong>注意事项</strong>：<strong>不安全</strong>。<code>dst</code> 必须有足够的剩余空间。拼接前 <code>dst</code> 必须已经是一个以 <code>'\0'</code> 结尾的合法字符串。</p>
+<ul><li><strong><code>strncat(dst, src, n)</code></strong>：将 <code>src</code> 的前 <code>n</code> 个字符拼接到 <code>dst</code> 末尾。</li></ul>
+<p>  - <strong>使用方法</strong>：<code>strncat(dst, src, sizeof(dst) - strlen(dst) - 1);</code>   - <strong>注意事项</strong>：它会自动在拼接后的末尾添加 <code>'\0'</code>。<mark>注意它的 <code>n</code> 是指<strong>最多追加的字符数</strong>，而不是 <code>dst</code> 的总容量，空间计算极易出错。</mark></p>
+<p><strong>字符串查找</strong></p>
+<ul><li><strong><code>strchr(s, c)</code> / <code>strrchr(s, c)</code></strong>：查找字符 <code>c</code> 在字符串 <code>s</code> 中首次/最后一次出现的位置。</li></ul>
+<p>  - <strong>使用方法</strong>：<code>char* p = strchr(&quot;hello&quot;, 'l'); // 指向第一个 'l'</code>   - <strong>注意事项</strong>：找不到时返回 <code>nullptr</code>。查找的是<strong>字符</strong>，必须用单引号 <code>'c'</code>，不能用双引号 <code>&quot;c&quot;</code>。<code>strchr</code> 也可以用来查找 <code>'\0'</code>。</p>
+<ul><li><strong><code>strstr(s, sub)</code></strong>：查找子串 <code>sub</code> 在字符串 <code>s</code> 中第一次出现的位置。</li></ul>
+<p>  - <strong>使用方法</strong>：<code>char* p = strstr(&quot;hello world&quot;, &quot;world&quot;);</code>   - <strong>注意事项</strong>：找不到返回 <code>nullptr</code>。返回的是指向 <code>s</code> 中子串起始位置的指针。区分大小写。</p>
+<ul><li><strong><code>strpbrk(s, accept)</code></strong>：查找 <code>s</code> 中<strong>第一个</strong>属于 <code>accept</code> 字符集合的字符。</li></ul>
+<p>  - <strong>使用方法</strong>：<code>char* p = strpbrk(&quot;hello, world&quot;, &quot;,!&quot;); // 找到逗号</code>   - <strong>注意事项</strong>：不是查找整个字符串 <code>accept</code>，而是查找 <code>accept</code> 中包含的<strong>任意一个字符</strong>。</p>
+<p><strong>字符串分割</strong></p>
+<ul><li><strong><code>strtok(s, delim)</code></strong>：根据分隔符 <code>delim</code> 将字符串 <code>s</code> 分割成多个片段（Token）。</li></ul>
+<p>  - <strong>使用方法</strong>：首次传入 <code>s</code>，后续传入 <code>nullptr</code>。</p>
+<p>    ``<code>c++     char str[] = &quot;a,b,c&quot;;     char* token = strtok(str, &quot;,&quot;);     while (token != nullptr) {         // 处理 token         token = strtok(nullptr, &quot;,&quot;);     }     </code>``</p>
+<p>  - <strong>注意事项</strong>：<strong>它会破坏性地修改原字符串</strong>（把遇到的分隔符替换为 <code>'\0'</code>）。<strong>非线程安全</strong>（内部使用静态变量保存状态），在多线程环境下应使用 <code>strtok_r</code> 或 C++ 的 <code>std::stringstream</code>。</p>
+<p><strong>内存操作（字节级别）</strong></p>
+<ul><li><strong><code>memset(p, value, n)</code></strong>：将内存前 <code>n</code> 个<strong>字节</strong>设置为 <code>value</code>。</li></ul>
+<p>  - <strong>使用方法</strong>：<code>int arr[100]; memset(arr, 0, sizeof(arr)); // 数组清零</code>   - <strong>注意事项</strong>：<strong>按字节赋值！</strong> 只能用来清零或设置为全 <code>0xFF</code>（如 <code>-1</code>）。<strong>不能</strong>用来将 <code>int</code> 数组初始化为非零值（如 <code>memset(arr, 1, sizeof(arr))</code> 会得到 <code>0x01010101</code>，即 16843009）。</p>
+<ul><li><strong><code>memcpy(dst, src, n)</code></strong>：复制 <code>n</code> 个字节的内存。<mark>（src是被复制的）</mark></li></ul>
+<p>  - <strong>使用方法</strong>：<code>memcpy(dest_arr, src_arr, sizeof(src_arr));</code>   - <strong>注意事项</strong>：<strong>极度危险，不处理内存重叠</strong>。如果 <code>dst</code> 和 <code>src</code> 的内存区域有重叠，行为是未定义的（可能会覆盖数据）。</p>
+<ul><li><strong><code>memmove(dst, src, n)</code></strong>：复制 <code>n</code> 个字节的内存，<strong>处理内存重叠</strong>。</li></ul>
+<p>  - <strong>使用方法</strong>：处理数组内部元素移动，<code>memmove(arr + 1, arr, 5 * sizeof(int));</code>   - <strong>注意事项</strong>：如果确定内存不重叠，用 <code>memcpy</code>（更快）；如果不确定，用 <code>memmove</code>（更安全）。</p>
+<ul><li><strong><code>memcmp(a, b, n)</code></strong>：比较两块内存的前 <code>n</code> 个字节。</li></ul>
+<p>  - <strong>使用方法</strong>：<code>if (memcmp(a, b, 10) == 0) { /* 前10字节相同 */ }</code>   - <strong>注意事项</strong>：按字节比较（无符号字符）。不要用于比较包含虚函数表指针或填充字节的复杂结构体/类。</p>
+<ul><li><strong><code>memchr(p, c, n)</code></strong>：在内存的前 <code>n</code> 个字节中查找字符 <code>c</code>。</li></ul>
+<p>  - <strong>使用方法</strong>：<code>void* ptr = memchr(buf, 'A', 100);</code>   - <strong>注意事项</strong>：它不要求数据以 <code>\0</code> 结尾，是处理二进制数据的安全查找方式。</p>
 <h4 id="：c++里面的字符串处理"><code>&lt;string&gt;</code>：c++里面的字符串处理<a class="anchor" href="#：c++里面的字符串处理" aria-label="本节链接">#</a></h4>
     </div>
     <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#一，c++程序的基本要素">一，c++程序的基本要素</a></li><li class="lvl-3"><a href="#二，数据基本类型和表达式">二，数据基本类型和表达式</a></li><li class="lvl-2"><a href="#附录">附录</a></li><li class="lvl-3"><a href="#其他命名空间">其他命名空间</a></li><li class="lvl-3"><a href="#常见的乱码图谱">常见的乱码图谱</a></li><li class="lvl-3"><a href="#C++-的关键字部分">C++ 的关键字（部分）</a></li><li class="lvl-3"><a href="#其他头文件">其他头文件</a></li></ul></nav>

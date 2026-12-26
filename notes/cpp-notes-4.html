@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ 笔记（四） · 逆向笔记站</title>
+<meta name="description" content="构造、析构与继承。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reference.html">离线参考资料</a><span>/</span><span class="cur">C++ 笔记（四）</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>C++ 笔记（四）</h1>
+    <p class="lede">构造、析构与继承。</p>
+    
+<div class="meta-row">
+  <span class="chip">离线参考资料</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=C%2B%2B">#C++</a></li></ul>
+    <p class="muted small">来源：知识库笔记</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<h3 id="十，构造函数和析构函数">十，构造函数和析构函数<a class="anchor" href="#十，构造函数和析构函数" aria-label="本节链接">#</a></h3>
+<h4 id="10.1构造函数">10.1构造函数<a class="anchor" href="#10.1构造函数" aria-label="本节链接">#</a></h4>
+<h5 id="1.构造函数的作用">1.构造函数的作用<a class="anchor" href="#1.构造函数的作用" aria-label="本节链接">#</a></h5>
+<p><strong>构造函数</strong>是一种特殊的成员函数，用于在创建对象时由系统自动调用，完成对象数据成员的初始化以及动态内存等资源的申请。他的特殊性在于：</p>
+<blockquote><p>1.函数名和类名相同</p><p>2.没有函数类型说明</p><p>3.没有返回类型</p><p>4.在定义对象时由系统自动调用，程序中不能像普通函数那样显式调用<strong>（如 <code>s.Student()</code> 是错误的）</strong>。</p><p>5.不能被静态、虚、const 等修饰（虚构造函数不存在）。</p></blockquote>
+<p><strong>两种初始化方式</strong>：</p>
+<ol><li><strong>在构造函数体内赋值</strong>：先由系统隐式初始化，再在函数体赋值，属于“先构造后赋值”。</li></ol>
+<p>   ``<code>c++    在类内定义：    类名(&lt;形式参数&gt;){    函数体    }    在类外定义：    类名::类名(&lt;形式参数&gt;){    函数体    }    </code>``</p>
+<p>   > <code>&lt;&gt;</code>内的可以省略</p>
+<ol><li><strong>使用初始化列表</strong>：在构造函数头后面用冒号引导，直接初始化成员，效率更高，且 <code>const</code> 成员、引用成员、无默认构造的成员对象<strong>必须</strong>用初始化列表初始化。</li></ol>
+<div class="code-wrap" id="code-1" data-lines="14"><div class="code-head"><span class="lang">cPP</span><span class="code-lines">14 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>class Student {
+private:
+    string name;
+    int age;
+public:
+    // 构造函数体内赋值
+    Student(string n, int a) {
+        name = n;
+        age = a;
+    }
+    
+    // 初始化列表方式（更规范高效）
+    Student(string n, int a) : name(n), age(a) {}
+};</code></pre></div>
+<p><strong>注意</strong>：成员初始化列表的初始化顺序<strong>由成员在类中声明的顺序决定</strong>，与初始化列表的书写顺序无关。若两顺序不一致，可能引发难以察觉的依赖错误。</p>
+<p><mark><strong>在不定义构造函数时，系统会自动产生一个却省的构造函数（无参空函数）也就是：</strong></mark></p>
+<div class="code-wrap" id="code-2" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>student(){}</code></pre></div>
+<h5 id="2.构造函数重载">2.构造函数重载<a class="anchor" href="#2.构造函数重载" aria-label="本节链接">#</a></h5>
+<p>构造函数可以重载：同一个类中可以定义多个构造函数，它们<strong>函数名相同（都与类名相同），但参数列表不同</strong>（参数个数或类型不同）。创建对象时，系统根据实参的形式自动匹配调用哪一个构造函数。</p>
+<p><strong>典型应用</strong>：提供多种初始化方式。</p>
+<div class="code-wrap" id="code-3" data-lines="8"><div class="code-head"><span class="lang">cpp</span><span class="code-lines">8 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>class Point {
+private:
+    int x, y;
+public:
+    Point() { x = 0; y = 0; }                // 无参构造
+    Point(int a) { x = a; y = 0; }           // 一个参数
+    Point(int a, int b) { x = a; y = b; }    // 两个参数
+};</code></pre></div>
+<p><strong>与默认参数的结合</strong>： 可以为构造函数参数指定默认值，例如 <code>Point(int a = 0, int b = 0);</code>。但需警惕<strong>二义性</strong>：如果同时存在 <code>Point()</code> 和 <code>Point(int a = 0, int b = 0)</code>，则定义 <code>Point p;</code> 时编译器无法判断调用哪个，产生编译错误。设计重载时应避免重载版本的参数匹配范围与默认参数版本发生重叠。</p>
+<h5 id="3.默认的构造函数">3.默认的构造函数<a class="anchor" href="#3.默认的构造函数" aria-label="本节链接">#</a></h5>
+<p>默认的构造函数又称缺省的构造函数，有两种形式：</p>
+<p>（1）参数为默认值的构造函数：</p>
+<div class="code-wrap" id="code-4" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>Point(int a=1, int b=2) { x = a; y = b; } </code></pre></div>
+<p>（2）无参的构造函数：</p>
+<div class="code-wrap" id="code-5" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>Point(){}</code></pre></div>
+<h4 id="10.2析构函数">10.2析构函数<a class="anchor" href="#10.2析构函数" aria-label="本节链接">#</a></h4>
+<p><strong>析构函数</strong>是构造函数的逆过程，在对象生命期结束、对象被销毁前由系统自动调用，用于释放对象所占用的资源（如 <code>new</code> 申请的内存、打开的文件、锁等），并完成必要的清理工作。<mark><strong>他无参数，也不重载</strong></mark></p>
+<p>定义方式是：</p>
+<div class="code-wrap" id="code-6" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>~类名()
+{函数体}</code></pre></div>
+<blockquote><p>默认的析构函数函数体为空</p><p><mark><strong>析构函数的调用顺序和构造函数相反</strong></mark></p></blockquote>
+<p><strong>重要原则</strong>：若类中有指针成员指向动态分配的内存，必须自定义析构函数，并配套实现复制构造函数（深拷贝）与赋值运算符重载（三法则的雏形），否则会导致内存泄漏或重复释放。</p>
+<h4 id="10.3构造对象的顺序">10.3构造对象的顺序<a class="anchor" href="#10.3构造对象的顺序" aria-label="本节链接">#</a></h4>
+<blockquote><p>当程序中有多个对象（局部、全局、静态、数组成员、类内成员对象等）时，构造与析构的先后顺序遵循明确规则。</p></blockquote>
+<p><strong>总体原则</strong>：<strong>先构造的后析构，后构造的先析构</strong>（栈式后进先出 LIFO）。</p>
+<p><strong>分类顺序</strong>：</p>
+<ol><li><strong>全局对象</strong>：在 <code>main</code> 函数执行之前构造，程序结束时析构；多个全局对象按定义顺序构造，逆序析构。</li><li><strong>局部对象</strong>：进入作用域时按定义顺序构造，离开作用域时按逆序析构。</li><li><strong>静态局部对象</strong>：第一次执行到其定义语句时构造（仅一次），程序结束时析构。</li><li><strong>动态对象（new）</strong>：执行到 <code>new</code> 表达式时构造，执行 <code>delete</code> 时析构；构造顺序与动态创建顺序一致，析构顺序取决于 <code>delete</code> 顺序。</li><li><strong>对象数组</strong>：按元素下标从 <code>0</code> 到 <code>n-1</code> 依次构造，析构时按 <code>n-1</code> 到 <code>0</code> 逆序析构。</li><li><strong>类的成员对象（子对象）</strong>：</li></ol>
+<p>   - 构造一个类的对象时，先按成员在类中<strong>声明的顺序</strong>依次构造各个成员对象，再执行本类构造函数的函数体。    - 析构时顺序完全相反：先执行本类析构函数的函数体，再按成员声明顺序的逆序依次析构各个成员对象。    - <mark><strong>注意</strong>：成员对象的构造顺序只看类内声明顺序，与构造函数初始化列表的书写顺序无关。</mark></p>
+<p><strong>全局与局部的混合</strong>：全局对象先于 <code>main</code> 中的局部对象构造；全局对象晚于所有局部对象析构。</p>
+<div class="code-wrap" id="code-7" data-lines="16"><div class="code-head"><span class="lang">c++</span><span class="code-lines">16 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>class A {
+public:
+    A(int i) { cout &lt;&lt; &quot;A构造:&quot; &lt;&lt; i &lt;&lt; endl; }
+    ~A() { cout &lt;&lt; &quot;A析构&quot; &lt;&lt; endl; }
+};
+
+class B {
+private:
+    A a1, a2;   // 按声明顺序：先a1后a2
+public:
+    B() : a2(2), a1(1) {   // 初始化列表写反了也没用，实际先构造a1再a2
+        cout &lt;&lt; &quot;B构造&quot; &lt;&lt; endl;
+    }
+    ~B() { cout &lt;&lt; &quot;B析构&quot; &lt;&lt; endl; }
+};
+// 输出：A构造:1 -&gt; A构造:2 -&gt; B构造 -&gt; B析构 -&gt; A析构 -&gt; A析构</code></pre></div>
+<h4 id="10.4构造对象的动态建立和释放">10.4构造对象的动态建立和释放<a class="anchor" href="#10.4构造对象的动态建立和释放" aria-label="本节链接">#</a></h4>
+<p>使用 <code>new</code> 和 <code>delete</code> 在堆区动态创建和销毁对象，使对象的生命期不再受作用域限制，由程序员手动控制。</p>
+<p><strong>动态建立对象</strong>：</p>
+<p>cpp</p>
+<div class="code-wrap" id="code-8" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>类名 *p = new 类名(实参列表);    // 创建单个对象
+类名 *arr = new 类名[元素个数];   // 创建对象数组</code></pre></div>
+<p><code>new</code> 完成两件事：</p>
+<ol><li>在堆区分配足以容纳对象的内存；</li><li>自动调用相应的构造函数初始化该对象。</li></ol>
+<p><strong>动态释放对象</strong>：</p>
+<div class="code-wrap" id="code-9" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>delete p;      // 释放单个对象
+delete[] arr;  // 释放对象数组</code></pre></div>
+<p><code>delete</code> 完成两件事：</p>
+<ol><li>自动调用对象的析构函数；</li><li>归还堆内存。</li></ol>
+<p><strong>关键注意点</strong>：</p>
+<ul><li><code>new</code> 与 <code>delete</code> 必须配对；<code>new[]</code> 必须与 <code>delete[]</code> 配对。用 <code>delete</code> 释放 <code>new[]</code> 数组只会调用第一个元素的析构函数，其余元素的析构函数不会被调用，导致资源泄漏或未定义行为。</li><li>动态对象<strong>不会</strong>在离开作用域时自动销毁，必须显式 <code>delete</code>，否则造成内存泄漏。</li><li><mark><code>delete</code> 后的指针成为悬空指针，应置为 <code>nullptr</code>；不能对同一块内存重复 <code>delete</code>。</mark><strong>（犯过错）</strong></li><li><code>new</code> 创建对象数组时，若类没有默认构造函数（或无全默认参数构造），则无法直接创建，因为数组每个元素都需要默认构造；此时可用指针数组逐个 <code>new</code>，或为构造函数提供默认值。</li></ul>
+<h4 id="10.5复制构造函数">10.5复制构造函数<a class="anchor" href="#10.5复制构造函数" aria-label="本节链接">#</a></h4>
+<blockquote><p><strong>复制构造函数</strong>（拷贝构造函数）是用一个已经存在的同类型对象来初始化一个新对象时调用的特殊构造函数。</p></blockquote>
+<p>定义的方法是：</p>
+<div class="code-wrap" id="code-10" data-lines="1"><div class="code-head"><span class="lang">c++</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>类名(const 类名 &amp;对象引用);</code></pre></div>
+<blockquote><ul><li>只有一个参数，且是该类对象的<strong>引用</strong>（通常加 <code>const</code>，以便既能接收普通对象也能接收常对象，且防止误修改）。</li><li>若未自定义，编译器自动提供一个<strong>默认复制构造函数</strong>，执行<strong>浅拷贝</strong>：逐个成员进行赋值复制。</li></ul></blockquote>
+<p><font color= "red"><strong>复制构造函数的调用时机</strong>（三种典型情况）：</font></p>
+<ol><li><strong>用已有对象初始化新对象</strong>：</li></ol>
+<p>   ``<code>c++    Student s2(s1);      // 显式调用    Student s2 = s1;     // 初始化，也调用复制构造（不是赋值！）    </code>``</p>
+<ol><li><strong>对象作为函数参数按值传递</strong>：形参对象由实参对象复制构造而来。</li></ol>
+<ol><li><strong>函数返回值为类对象（按值返回）</strong>：用返回的局部对象复制构造一个临时对象作为返回值。</li></ol>
+<p><strong>总结就是</strong>：以对象为蓝本进行新对象初始化的时候调用</p>
+<p><strong>注意：</strong>对于一般的类，是否定义复制构造函数没有影响，但是对于类中的对象的成员数据空间需要动态建立时，必须要显示的定义复制构造函数，否则会出现内存释放错误（一个内存空间new出了两个数据空间）</p>
+<h4 id="10.6const成员与对象">10.6const成员与对象<a class="anchor" href="#10.6const成员与对象" aria-label="本节链接">#</a></h4>
+<p><code>const</code> 在类与对象中用于表达“只读”语义，保证数据不被意外修改。</p>
+<h5 id="1.-const成员">1. const成员<a class="anchor" href="#1.-const成员" aria-label="本节链接">#</a></h5>
+<p><strong>（1）常数据成员</strong></p>
+<ul><li>用 <code>const</code> 修饰的数据成员：<code>const int num;</code></li><li>常数据成员在对象创建后<strong>不能被修改</strong>，因此<strong>必须在构造函数初始化列表中进行初始化</strong>，不能在构造函数体内赋值。</li><li>每个对象的常数据成员在对象生存期内保持不变。</li></ul>
+<div class="code-wrap" id="code-11" data-lines="6"><div class="code-head"><span class="lang">text</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>class A {
+private:
+    const int x;
+public:
+    A(int a) : x(a) {}   // 必须用初始化列表
+};</code></pre></div>
+<p><strong>（2）常成员函数</strong></p>
+<ul><li>在成员函数参数列表之后、函数体之前加 <code>const</code>：</li></ul>
+<p>  ``<code>c++   返回类型 函数名(参数列表) const;   </code>``</p>
+<ul><li>常成员函数<strong>承诺不修改对象的数据成员</strong>（除非成员被 <code>mutable</code> 修饰），也不能调用非常成员函数。</li></ul>
+<ul><li>常成员函数可以读取普通数据成员和常数据成员。</li></ul>
+<ul><li><code>const</code> 是函数类型的一部分，常成员函数与同名的非常成员函数可以构成<strong>重载</strong>；调用时，常对象只能调用常版本，普通对象优先调用非常版本。</li></ul>
+<p><strong>（3）mutable 修饰</strong></p>
+<ul><li>用 <code>mutable</code> 修饰的数据成员，即使在常成员函数或常对象中也可以被修改，常用于缓存、计数器等“逻辑上不改变对象状态”的辅助变量。</li></ul>
+<h5 id="2.-常对象">2. 常对象<a class="anchor" href="#2.-常对象" aria-label="本节链接">#</a></h5>
+<p><strong>定义形式</strong>：</p>
+<div class="code-wrap" id="code-12" data-lines="2"><div class="code-head"><span class="lang">c++</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>const 类名 对象名(实参);
+类名 const 对象名(实参);</code></pre></div>
+<p>常对象必须在定义时初始化（由构造函数完成）。</p>
+<p><strong>常对象的使用限制</strong>：</p>
+<ul><li>常对象的数据成员在整个生命期内<strong>只能读、不能写</strong>。</li></ul>
+<ul><li>常对象<strong>只能调用常成员函数</strong>，不能调用普通（非常）成员函数，因为非常成员函数没有承诺不修改对象。</li></ul>
+<ul><li>常对象不能作为非常引用或非常指针的绑定对象，只能通过常引用、常指针访问：</li></ul>
+<p>  ``<code>c++   const Student s(&quot;张三&quot;);   s.show();          // 只能调用 const 成员函数   // s.setAge(20);   // 错误   </code>``</p>
+<p><strong>const 在传递与返回中的配合</strong>：</p>
+<ul><li>函数形参写成 <code>const 类名 &amp;</code>，既能避免复制开销，又能接收普通对象和常对象，且保证函数内部不修改实参。</li><li>常成员函数可以作为常对象的唯一对外接口；对于不修改对象状态的成员函数（如显示、读取），应尽量声明为 <code>const</code>。</li></ul>
+<hr>
+<h3 id="十一，继承与派生">十一，继承与派生<a class="anchor" href="#十一，继承与派生" aria-label="本节链接">#</a></h3>
+<h4 id="11.1继承与派生的概念">11.1继承与派生的概念<a class="anchor" href="#11.1继承与派生的概念" aria-label="本节链接">#</a></h4>
+<h5 id="1.-继承与派生的概念">1. 继承与派生的概念<a class="anchor" href="#1.-继承与派生的概念" aria-label="本节链接">#</a></h5>
+<p><strong>继承</strong>是面向对象程序设计的重要特性之一，指在已有类的基础上建立新类的机制</p>
+<ul><li><strong>基类（父类）</strong>：被继承的已有类，描述共性。</li><li><strong>派生类（子类）</strong>：由基类派生出的新类，在继承基类共性的基础上增加自己的特性。</li><li><strong>继承与派生的关系</strong>：从基类角度看是“派生”，从派生类角度看是“继承”。继承是自上而下的分类抽象，派生是自下而上的具体化扩展。</li><li><strong>继承的分类</strong>：</li></ul>
+<p>  - <strong>单继承</strong>：一个派生类只有一个直接基类。   - <strong>多继承</strong>：一个派生类有多个直接基类。</p>
+<p><strong>继承的作用</strong>：实现代码重用，减少冗余；使类之间形成层次结构，便于模拟现实世界的分类关系，也为后续多态（虚函数）奠定基础。</p>
+<p><strong>派生类的构成</strong>：派生类由两部分组成——<strong>从基类继承来的成员</strong>（包括数据成员和成员函数，但构造函数和析构函数不能被继承）加上<strong>派生类新增的成员</strong>。派生类对基类成员的访问能力受继承方式和成员原本访问权限的共同影响。</p>
+<h5 id="2.派生类的定义">2.派生类的定义<a class="anchor" href="#2.派生类的定义" aria-label="本节链接">#</a></h5>
+<p><strong>单继承派生类定义格式</strong>：</p>
+<div class="code-wrap" id="code-13" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button></span></div><pre class="code"><code>class 派生类名 : [继承方式] 基类名 {
+    // 派生类新增成员
+};</code></pre></div>
+<p><strong>多继承派生类定义格式</strong>：</p>
+<div class="code-wrap" id="code-14" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code>class 派生类名 : 继承方式1 基类名1, 继承方式2 基类名2, ... {
+    // 派生类新增成员
+};</code></pre></div>
+<blockquote><p>1.继承方式可以是 <code>public</code>、<code>protected</code>、<code>private</code> 三者之一；<strong>省略时默认继承方式取决于派生类声明关键字</strong>：用 <code>class</code> 声明默认 <code>private</code>，用 <code>struct</code> 声明默认 <code>public</code>。</p><p>2.<mark>派生类中可以定义与基类同名的成员，此时派生类成员会隐藏（支配）基类同名成员。</mark></p><p>3.派生类对象在内存中包含了基类子对象和派生类自身新增的数据成员。</p></blockquote>
+<h5 id="3.派生类的三种继承方式">3.派生类的三种继承方式<a class="anchor" href="#3.派生类的三种继承方式" aria-label="本节链接">#</a></h5>
+<p>继承方式决定了基类成员在派生类中的访问属性，以及派生类对象在类外对这些成员的访问权限。</p>
+<div class="table-wrap"><table><thead><tr><th>基类成员访问属性</th><th>public（公有继承）</th><th>protected（保护继承）</th><th>private（私有继承）</th></tr></thead><tbody><tr><td><strong>public 成员</strong></td><td>public</td><td>protected</td><td>private</td></tr><tr><td><strong>protected 成员</strong></td><td>protected</td><td>protected</td><td>private</td></tr><tr><td><strong>private 成员</strong></td><td>不可直接访问</td><td>不可直接访问</td><td>不可直接访问</td></tr></tbody></table></div>
+<p><strong>关键规则总结</strong>：</p>
+<ol><li><strong>基类的私有成员（private）</strong>：无论采用哪种继承方式，派生类的成员函数都不能直接访问基类的私有成员。若需访问，必须通过基类提供的公有或保护成员函数间接进行。</li><li><strong>公有继承（public）</strong>：最常用，体现“is-a”关系。基类的 public 和 protected 成员在派生类中保持原访问权限，派生类对象在类外可访问继承来的 public 成员。</li><li><strong>保护继承（protected）</strong>：基类的 public 和 protected 成员在派生类中都变成 protected，派生类对象在类外不能直接访问这些成员，但派生类的子类可以访问。</li><li><strong>私有继承（private）</strong>：基类的 public 和 protected 成员在派生类中都变成 private，既不能被类外访问，也不能被派生类的子类访问，仅本派生类成员函数可用。</li></ol>
+<h4 id="11.2派生类的构造函数和析构函数">11.2派生类的构造函数和析构函数<a class="anchor" href="#11.2派生类的构造函数和析构函数" aria-label="本节链接">#</a></h4>
+<blockquote><p>派生类的构造函数必须负责调用基类的构造函数来初始化基类子对象；若基类没有默认构造函数，则派生类构造函数必须<strong>显式</strong>在初始化列表中调用基类带参构造函数。</p></blockquote>
+<p><mark>构造顺序：<strong>先基类，后派生类</strong>；析构顺序：<strong>先派生类，后基类</strong>。</mark></p>
+<h5 id="1.单继承派生类的构造函数">1.单继承派生类的构造函数<a class="anchor" href="#1.单继承派生类的构造函数" aria-label="本节链接">#</a></h5>
+<p><strong>定义格式：</strong></p>
+<div class="code-wrap" id="code-15" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-15">复制</button></span></div><pre class="code"><code>派生类名(参数列表) : 基类名(基类实参列表) {
+    // 派生类自身成员的初始化
+}</code></pre></div>
+<blockquote><p><strong>初始化顺序</strong>（与初始化列表书写顺序无关，按固定规则）：</p><ol><li>调用基类构造函数（初始化基类子对象）；</li><li>初始化派生类自身的数据成员（按声明顺序）；</li><li>执行派生类构造函数体。</li></ol><p><strong>析构顺序</strong>：与构造顺序完全相反——先执行派生类析构函数体，再调用基类析构函数。</p></blockquote>
+<p><strong>说明</strong>：</p>
+<ul><li>若基类有无参默认构造函数，派生类构造函数可以省略对基类构造函数的显式调用，系统会自动调用基类默认构造函数。</li><li>若基类只有带参构造函数（无默认构造），派生类<strong>必须</strong>在初始化列表中显式给出基类构造函数及实参。</li></ul>
+<h5 id="2.多继承派生类的构造函数">2.多继承派生类的构造函数<a class="anchor" href="#2.多继承派生类的构造函数" aria-label="本节链接">#</a></h5>
+<p><strong>定义格式</strong>：</p>
+<div class="code-wrap" id="code-16" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-16">复制</button></span></div><pre class="code"><code>派生类名(参数列表) : 基类1(实参表1), 基类2(实参表2), ... {
+    // 派生类自身成员初始化
+}</code></pre></div>
+<blockquote><p><strong>构造顺序</strong>：严格按照<strong>基类在派生类定义中声明的先后顺序</strong>依次调用各基类构造函数，与初始化列表中的书写顺序无关；然后初始化派生类自身成员，最后执行函数体。</p><p><strong>析构顺序</strong>：与构造顺序完全相反，按基类声明顺序的逆序依次析构。</p></blockquote>
+<h5 id="3.有子对象的派生类的构造函数">3.有子对象的派生类的构造函数<a class="anchor" href="#3.有子对象的派生类的构造函数" aria-label="本节链接">#</a></h5>
+<blockquote><p><strong>子对象</strong>是指派生类中作为数据成员包含的另一个类的对象（即“类中有类”的成员对象）。</p></blockquote>
+<p><strong>初始化列表的完整构成</strong>：</p>
+<div class="code-wrap" id="code-17" data-lines="3"><div class="code-head"><span class="lang">c++</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-17">复制</button></span></div><pre class="code"><code>派生类名(参数表) : 基类名(实参), 子对象名(实参), ... {
+    // 派生类自身基本类型成员初始化
+}</code></pre></div>
+<blockquote><p><strong>构造顺序</strong>（重要，常考）：</p><ol><li>基类构造函数（按基类继承声明顺序）；</li><li>子对象（成员对象）构造函数（按子对象在派生类中的<strong>声明顺序</strong>）；</li><li>派生类自身基本类型成员的初始化；</li><li>执行派生类构造函数体。</li></ol><p><strong><mark>析构顺序</mark></strong>：与构造顺序完全相反：</p><ol><li>执行派生类析构函数体；</li><li>析构子对象（按声明顺序逆序）；</li><li>析构基类子对象（按基类声明顺序逆序</li></ol></blockquote>
+<p><strong>说明</strong>：若子对象所属的类没有默认构造函数，则该子对象必须在派生类构造函数的初始化列表中显式调用其带参构造函数。</p>
+<h4 id="11.3继承的冲突与支配">11.3继承的冲突与支配<a class="anchor" href="#11.3继承的冲突与支配" aria-label="本节链接">#</a></h4>
+<h5 id="1.-冲突">1. 冲突<a class="anchor" href="#1.-冲突" aria-label="本节链接">#</a></h5>
+<p><strong>冲突（二义性）产生的情形</strong>：</p>
+<ol><li><strong>多继承中不同基类有同名成员</strong>：派生类同时继承了两个基类，而两个基类中有同名的数据成员或成员函数；在派生类中直接访问该名称时，编译器无法确定访问哪一个基类的成员，产生二义性。</li><li><strong>菱形继承中的共同基类成员</strong>：类 D 继承 B 和 C，而 B、C 都继承自 A，则 D 中实际上包含两份 A 的子对象，访问 A 的成员时也会产生二义性（需用虚基类解决，见13.4）。</li></ol>
+<p><strong>解决方法</strong>：使用<strong>作用域解析运算符 <code>::</code></strong> 显式指明所属的基类：</p>
+<div class="code-wrap" id="code-18" data-lines="9"><div class="code-head"><span class="lang">c++</span><span class="code-lines">9 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-18">复制</button></span></div><pre class="code"><code>class B1 { public: int x; };
+class B2 { public: int x; };
+class D : public B1, public B2 {
+public:
+    void f() {
+        B1::x = 1;   // 明确指定 B1 的 x
+        B2::x = 2;   // 明确指定 B2 的 x
+    }
+};</code></pre></div>
+<p>在类外用对象访问时同样需要限定：<code>d.B1::x = 1;</code>。</p>
+<h5 id="2.支配">2.支配<a class="anchor" href="#2.支配" aria-label="本节链接">#</a></h5>
+<p><strong>支配（同名隐藏/覆盖规则）</strong>：当派生类中定义了与基类同名的成员时，派生类的同名成员<strong>支配（隐藏）</strong>基类的同名成员。通过派生类对象直接访问该名称时，默认访问的是派生类的成员，不会产生二义性。</p>
+<p><strong>要点</strong>：</p>
+<ul><li>支配规则对数据成员和成员函数都适用。</li><li>对于成员函数：即使基类函数与派生类函数的参数列表不同（本可构成重载），派生类的同名函数仍会隐藏基类的<strong>所有</strong>同名重载函数版本。若需在派生类中同时使用基类的同名函数，可使用 <code>using 基类名::函数名;</code> 引入。</li><li>若确实要访问被隐藏的基类成员，必须用 <code>基类名::成员名</code> 显式限定。</li></ul>
+<div class="code-wrap" id="code-19" data-lines="10"><div class="code-head"><span class="lang">c++</span><span class="code-lines">10 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-19">复制</button></span></div><pre class="code"><code>class Base {
+public:
+    void show() { cout &lt;&lt; &quot;Base&quot; &lt;&lt; endl; }
+};
+class Derived : public Base {
+public:
+    void show() { cout &lt;&lt; &quot;Derived&quot; &lt;&lt; endl; }  // 隐藏基类 show
+};
+// d.show() 调用 Derived::show
+// d.Base::show() 调用 Base::show</code></pre></div>
+<h5 id="3.-赋值兼容规则">3. 赋值兼容规则<a class="anchor" href="#3.-赋值兼容规则" aria-label="本节链接">#</a></h5>
+<p>赋值兼容规则是指在<strong>公有继承（public）</strong>的前提下，派生类对象可以被当作基类对象使用。这是多态性的重要基础。</p>
+<p><strong>三条具体规则</strong>：</p>
+<ol><li><strong>派生类对象可以赋值给基类对象</strong>：<code>Base b = d;</code> 或 <code>b = d;</code>。只把派生类中从基类继承来的那部分赋值给基类对象，派生类新增成员被丢弃（称为“对象切片”）。</li><li><strong>派生类对象可以初始化基类对象的引用</strong>：<code>Base &amp;r = d;</code>，引用只能通过基类接口访问派生类对象的基类部分。</li><li><strong>派生类对象的地址可以赋给指向基类的指针</strong>：<code>Base *p = &amp;d;</code>，指针同样只能访问基类部分成员，不能访问派生类新增成员。</li></ol>
+<p><strong>反向不成立</strong>：基类对象不能赋值给派生类对象，基类指针/引用不能直接指向基类对象后当作派生类使用。</p>
+<p><strong>注意</strong>：</p>
+<ul><li>赋值兼容规则仅对 <code>public</code> 继承有效；<code>protected</code> 和 <code>private</code> 继承不支持该规则。</li><li>通过基类指针或引用调用成员函数时，若函数不是虚函数，则调用的是基类版本（静态绑定）；要实现动态多态，需配合第14章虚函数。</li></ul>
+<h4 id="11.4虚基类">11.4虚基类<a class="anchor" href="#11.4虚基类" aria-label="本节链接">#</a></h4>
+<p>当出现如下继承结构时：</p>
+<p>text</p>
+<div class="code-wrap" id="code-20" data-lines="5"><div class="code-head"><span class="lang">text</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-20">复制</button></span></div><pre class="code"><code>       A（公共基类）
+      / \
+     B   C
+      \ /
+       D</code></pre></div>
+<p>若 B 和 C 都普通继承自 A，D 又同时继承 B 和 C，则 D 的对象中会包含<strong>两份 A 的子对象</strong>，造成：</p>
+<ol><li>数据冗余（同一份基类成员存了两份）；</li><li>访问 A 的成员时产生二义性（不知道访问经由 B 还是 C 的那一份）。</li></ol>
+<p><strong>解决办法</strong>：将 A 声明为 B 和 C 的<strong>虚基类</strong>，使 D 中只保留一份 A 的子对象。</p>
+<h4 id="13.4.1-虚基类的定义">13.4.1 虚基类的定义<a class="anchor" href="#13.4.1-虚基类的定义" aria-label="本节链接">#</a></h4>
+<p>在派生类继承基类时，在继承方式前加上关键字 <code>virtual</code>：</p>
+<p>cpp</p>
+<div class="code-wrap" id="code-21" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-21">复制</button></span></div><pre class="code"><code>class B : virtual public A { ... };
+class C : virtual public A { ... };
+class D : public B, public C { ... };</code></pre></div>
+<p><strong>说明</strong>：</p>
+<ul><li><code>virtual</code> 与继承方式的位置可以交换，如 <code>virtual public</code> 或 <code>public virtual</code>。</li><li>经虚继承后，D 的对象中只有一份 A 的数据成员，对 A 成员的访问不再有二义性，也消除了数据冗余。</li><li>虚基类必须在最初的共同基类处声明（即 B、C 继承 A 时声明 virtual），仅在 D 处声明无效。</li></ul>
+<h4 id="13.4.2-虚基类的初始化">13.4.2 虚基类的初始化<a class="anchor" href="#13.4.2-虚基类的初始化" aria-label="本节链接">#</a></h4>
+<p><strong>核心规则</strong>：在虚继承结构中，<strong>虚基类的构造函数由最终派生类（最底层的派生类，如上例中的 D）直接负责调用</strong>。</p>
+<p><strong>详细说明</strong>：</p>
+<ol><li>若最终派生类 D 的构造函数没有显式调用虚基类 A 的构造函数，则系统自动调用 A 的默认构造函数（因此若 A 没有默认构造函数，D 必须显式初始化 A）。</li><li>中间派生类 B、C 的构造函数中，即使初始化列表中写了调用 A 的构造函数，在用于构造 D 对象时，这些调用都会被编译器<strong>忽略</strong>，避免 A 被重复初始化。</li><li>若单独创建 B 或 C 的对象（不是作为 D 的一部分），则 B/C 自身仍需负责虚基类 A 的初始化。</li></ol>
+<p><strong>构造顺序</strong>（虚继承下）：</p>
+<ol><li>虚基类构造函数最先调用（若有多层虚基类，按继承层次从上到下）；</li><li>非虚基类构造函数（按声明顺序）；</li><li>子对象构造函数（按声明顺序）；</li><li>派生类自身成员初始化；</li><li>执行派生类构造函数体。</li></ol>
+<p><strong>析构顺序</strong>：与构造顺序完全相反。</p>
+<div class="code-wrap" id="code-22" data-lines="17"><div class="code-head"><span class="lang">c++</span><span class="code-lines">17 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-22">复制</button></span></div><pre class="code"><code>class A {
+public:
+    A(int x) { cout &lt;&lt; &quot;A:&quot; &lt;&lt; x &lt;&lt; endl; }
+};
+class B : virtual public A {
+public:
+    B(int x) : A(x) {}   // 单独构造B时有效；作为D的基类时会被忽略
+};
+class C : virtual public A {
+public:
+    C(int x) : A(x) {}
+};
+class D : public B, public C {
+public:
+    D(int x) : A(x), B(x), C(x) {}  // 由D直接初始化虚基类A
+};
+// 构造 D 对象时，A 的构造只执行一次（由D调用），B、C 中对 A 的调用被忽略</code></pre></div>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#十，构造函数和析构函数">十，构造函数和析构函数</a></li><li class="lvl-3"><a href="#十一，继承与派生">十一，继承与派生</a></li></ul></nav>
+  </div>
+</article>
+
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

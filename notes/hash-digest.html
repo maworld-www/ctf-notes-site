@@ -47,6 +47,7 @@
     <div class="doc-body">
 <p>来源：Spark 2026《不可逆算法》题解中的哈希解释。保留原文的「定长输出」与「鸽巢原理」，补上如何理解碰撞和原像。</p>
 <h3 id="哈希函数做什么">哈希函数做什么<a class="anchor" href="#哈希函数做什么" aria-label="本节链接">#</a></h3>
+<p><strong>摘要是什么？</strong> 把文件或字符串交给哈希函数，算出来的结果就是摘要。比如对 abc 算 SHA-256，得到 32 字节，常写成 64 个十六进制字符。SHA-256 是算法名，得到的那串值叫摘要。</p>
 <blockquote><p><strong>哈希函数</strong> = 把<strong>任意长度</strong>的一串数据，变成<strong>固定长度</strong>的一串数据的<strong>函数</strong>（也就是说，输入长度不影响输出的固定长度）</p></blockquote>
 <p><strong>这个可以用来干什么？</strong> 比如你手里有一个下载好的文件，想知道它和发布者提供的是不是同一份。先算文件的 SHA-256，再和发布者给出的摘要对照。只要摘要不同，两个文件的字节就一定不同。</p>
 <div class="table-wrap"><table><thead><tr><th>性质</th><th>人话解释</th></tr></thead><tbody><tr><td><strong>定长</strong></td><td>输入 1 个字还是 100 万字，输出<strong>永远一样多</strong>。SHA-256 永远输出 <strong>32 字节</strong></td></tr><tr><td><strong>确定性</strong></td><td>同样的输入，今天算和明天算，<strong>结果一模一样</strong></td></tr><tr><td><strong>雪崩效应</strong></td><td>输入只改<strong>一个比特</strong>，输出通常会有<strong>大约一半的比特</strong>发生变化</td></tr></tbody></table></div>
@@ -55,12 +56,39 @@
 <h3 id="「不可逆」的两层意思">「不可逆」的两层意思<a class="anchor" href="#「不可逆」的两层意思" aria-label="本节链接">#</a></h3>
 <p>原文用抽屉讲鸽巢原理。10 只鸽子放进 9 个抽屉，至少有一个抽屉有两只鸽子。把输入看成鸽子、摘要看成抽屉，只要可能的输入比输出多，就必然存在不同输入得到同一个摘要，这叫<strong>碰撞</strong>。所以一般无法仅凭摘要确定唯一原文。</p>
 <p>另一方面，碰撞必然存在，也不代表能轻松找到一对输入。给定某个摘要，想找任意一个能产生它的输入，这是<strong>寻找原像</strong>。如果候选空间很小，例如只可能是三个已知词之一，可以分别计算摘要再比较。这个过程利用的是候选范围小，和直接从摘要恢复原文是两回事。</p>
-<h3 id="看源码时如何判断">看源码时如何判断<a class="anchor" href="#看源码时如何判断" aria-label="本节链接">#</a></h3>
-<p>原文把加法、移位和异或视为线索。这些操作也出现在其他算法中。更可靠的办法是结合数据如何分块、初始状态、每轮如何更新状态以及输出长度，再和算法定义对照。</p>
-<h3 id="自查">自查<a class="anchor" href="#自查" aria-label="本节链接">#</a></h3>
-<ol><li>SHA-256 输出 64 个十六进制字符，等于多少字节？<strong>32 字节。</strong></li><li>不同输入算出相同摘要叫什么？<strong>碰撞。</strong> 给定摘要去找对应输入则是寻找原像。</li></ol>
+<h3 id="常见哈希算法">常见哈希算法<a class="anchor" href="#常见哈希算法" aria-label="本节链接">#</a></h3>
+<blockquote><p>不同的哈希算法最直观的区别在于<strong>输出长度</strong>和<strong>字符串格式</strong>，这是识别算法的首要线索。</p></blockquote>
+<h5 id="MD-系列Message-Digest">MD 系列（Message Digest）<a class="anchor" href="#MD-系列Message-Digest" aria-label="本节链接">#</a></h5>
+<p>由 Ron Rivest 设计，输出长度固定为128位。</p>
+<ul><li><strong>MD4 / MD5</strong>：最常见的32 个十六进制字符字符串。<strong>注意</strong>：32 个十六进制字符并不一定等于MD5，也可能是<strong>NTLM</strong>（本质是对密码的 UTF-16LE 字节计算 MD4）或MD4，需结合上下文判断。</li><li><strong>MD2</strong>：同样是32 个十六进制字符，但在CTF中远不如MD5常见。</li></ul>
+<h5 id="SHA系列Secure-Hash-Algorithm">SHA系列（Secure Hash Algorithm）<a class="anchor" href="#SHA系列Secure-Hash-Algorithm" aria-label="本节链接">#</a></h5>
+<p>由NIST发布，是CTF中最主流的哈希家族。</p>
+<div class="table-wrap"><table><thead><tr><th>算法</th><th>输出位数</th><th>十六进制长度</th><th>关键特征/备注</th></tr></thead><tbody><tr><td><strong>SHA-1</strong></td><td>160位</td><td><strong>40 字符</strong></td><td>已被成功碰撞攻击，考点常涉及碰撞利用</td></tr><tr><td><strong>SHA-224</strong></td><td>224位</td><td>56 字符</td><td>较少单独出现，常与SHA-512/224等并列作为候选</td></tr><tr><td><strong>SHA-256</strong></td><td>256 位</td><td><strong>64 字符</strong></td><td>最常用的现代哈希之一，<strong>易受长度扩展攻击</strong></td></tr><tr><td><strong>SHA-384</strong></td><td>384位</td><td>96 字符</td><td>属于SHA-2家族</td></tr><tr><td><strong>SHA-512</strong></td><td>512位</td><td><strong>128 字符</strong></td><td><strong>易受长度扩展攻击</strong>，也常以<code>$6$</code>开头的<code>sha512crypt</code>格式出现</td></tr><tr><td><strong>SHA-3</strong></td><td>224 / 256 / 384 / 512 位</td><td>56 / 64 / 96 / 128 字符</td><td>各型号输出固定；SHAKE 才能按需要指定输出长度</td></tr></tbody></table></div>
+<h5 id="其他特殊衍生算法">其他特殊/衍生算法<a class="anchor" href="#其他特殊衍生算法" aria-label="本节链接">#</a></h5>
+<p>这些算法常以特定格式出现，是识别题的关键。</p>
+<ul><li><strong>RIPEMD-160</strong>：输出<strong>40 字符</strong>十六进制，长度与SHA-1相同，是识别时的干扰项之一。</li><li><strong>CRC32</strong>：<strong>8 字符</strong>十六进制，严格来说是校验和，但常出现在需要“逆向”或“伪造”的场景中。</li><li><strong>NTLM</strong>：Windows系统密码哈希，<strong>32位</strong>十六进制，外观与MD5完全一致，是经典的识别陷阱。</li><li><strong>bcrypt / SHA-512-Crypt</strong>：通常带有明确前缀，如<code>$2a$</code>、<code>$2b$</code>（bcrypt）或<code>$6$</code>（sha512crypt），看到<code>$</code>符号应首先考虑这类<strong>密码哈希</strong>格式。</li><li><strong>FNV</strong>：非加密哈希，在CTF中可能出现在特定题目或逆向题中，需要根据题目上下文识别。</li></ul>
+<aside class="callout c-warning"><p class="callout-title">摘要长度只是线索</p><div class="callout-body"><p><strong>重要提醒</strong>：长度只是强线索，并非铁证。例如，64 个十六进制字符除了SHA-256，还可能是SHA3-256、SHA-512/256、BLAKE2s等。需要结合上下文或使用工具进一步确认。</p></div></aside>
+<hr>
+<h3 id="哈希算法的特点">哈希算法的特点<a class="anchor" href="#哈希算法的特点" aria-label="本节链接">#</a></h3>
+<p><strong>人话解释</strong>：同样的输入每次算出来都一样，输出长度由算法决定。只改一点输入，好的密码学哈希通常会让摘要很多位一起变化。</p>
+<h3 id="同样的文字，为什么摘要不一样？">同样的文字，为什么摘要不一样？<a class="anchor" href="#同样的文字，为什么摘要不一样？" aria-label="本节链接">#</a></h3>
+<p><strong>人话解释</strong>：哈希算的是<strong>字节</strong>。你眼睛看到的字一样，文件保存下来的字节可能不一样。</p>
+<div class="table-wrap"><table><thead><tr><th>文件实际存的内容</th><th>十六进制字节</th><th>区别</th></tr></thead><tbody><tr><td>abc</td><td>61 62 63</td><td>只有三个字母</td></tr><tr><td>abc 后面有一个 LF 换行</td><td>61 62 63 0A</td><td>多了一个换行字节</td></tr><tr><td>abc 后面有一个 CRLF 换行</td><td>61 62 63 0D 0A</td><td>多了两个换行字节</td></tr></tbody></table></div>
+<aside class="callout c-example"><p class="callout-title">这个可以用来干什么？</p><div class="callout-body"><p>你从一篇笔记里复制 abc，到文件里按了 Enter 再保存。如果它和参考摘要对不上，先检查有没有多一个换行、空格或 BOM，再检查编码和算法。需要对照下载文件时，直接对原文件算摘要，避免复制、重存时改变字节。</p></div></aside>
+<h3 id="看起来像同一种摘要，怎么区分？">看起来像同一种摘要，怎么区分？<a class="anchor" href="#看起来像同一种摘要，怎么区分？" aria-label="本节链接">#</a></h3>
+<p>先看<strong>完整格式</strong>。同样是 64 个十六进制字符，可能是 SHA-256，也可能是 SHA3-256。带有方案标识、盐和摘要的密码存储字符串，要按整个格式来读。比如表中提到的 SHA-512-Crypt 是一种密码哈希方案，和单独计算一次 SHA-512 是两回事。</p>
+<aside class="callout c-tip"><p class="callout-title">验文件和确认发布者是两件事</p><div class="callout-body"><p>同一个算法算出的摘要不同，可以确定文件字节不同。摘要相同主要用于检查内容是否一致。想知道摘要是不是发布者给的，要从可信渠道获取，或者验证发布包的数字签名。</p></div></aside>
+<h3 id="哈希算法快速辨别的方法">哈希算法快速辨别的方法<a class="anchor" href="#哈希算法快速辨别的方法" aria-label="本节链接">#</a></h3>
+<p><strong>这个可以用来干什么？</strong> 收到一个摘要时，先判断它可能属于哪些算法。比如遇到 64 个十六进制字符，先算出它表示 32 字节，再把 SHA-256、SHA3-256 等列为候选。最后看来源、格式和程序实际调用的算法，才能定下来。</p>
+<p>参考：<a href="https://csrc.nist.gov/Projects/cryptographic-algorithm-validation-program/Secure-Hashing" target="_blank" rel="noopener noreferrer">NIST 安全哈希算法列表<span class="ext">↗</span></a>。</p>
+<h4 id="只有一串值时，先看格式，再数长度">只有一串值时，先看格式，再数长度<a class="anchor" href="#只有一串值时，先看格式，再数长度" aria-label="本节链接">#</a></h4>
+<ul><li><strong>32 个十六进制字符</strong> = 16 字节。常见候选有 MD5、MD4 和 NT 哈希，单凭长度无法区分。</li><li><strong>40 个字符</strong> = 20 字节。SHA-1 和 RIPEMD-160 都可能。</li><li><strong>64 个字符</strong> = 32 字节。SHA-256、SHA3-256、SHA-512/256、BLAKE2s 都可能。</li><li><strong>128 个字符</strong> = 64 字节。SHA-512、SHA3-512，以及输出为 64 字节的 BLAKE2b 都可能。</li><li>看到格式明确的前缀时，先核对完整结构。原文提到的 bcrypt 前缀和 SHA-512-Crypt 前缀，是密码存储格式的线索。尾部的摘要长度之外，格式还可能携带盐和成本参数。</li><li>有些摘要用 Base64 保存。先按对应规范还原为字节再数长度，别把显示字符数直接当成摘要位数。</li></ul>
+<h4 id="拿到源码时看哪些特征">拿到源码时看哪些特征<a class="anchor" href="#拿到源码时看哪些特征" aria-label="本节链接">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>算法</th><th>常见实现的结构组合</th><th>怎么排除容易混淆的候选</th></tr></thead><tbody><tr><td>MD4 / MD5</td><td>都是 64 字节分块、四个 32 位状态字。MD4 是三轮共 48 步，MD5 是四轮共 64 步</td><td>都输出 16 字节，连初始状态也相同，重点看轮数和每步常量</td></tr><tr><td>SHA-1</td><td>64 字节分块、五个 32 位状态字、80 轮</td><td>输出和 RIPEMD-160 同长，不能只看到 20 字节就认定</td></tr><tr><td>SHA-224 / SHA-256</td><td>64 字节分块、八个 32 位状态字、64 轮</td><td>共用压缩结构，要看初始状态及最终输出几个字节</td></tr><tr><td>SHA-384 / SHA-512 / SHA-512/256</td><td>128 字节分块、八个 64 位状态字、80 轮</td><td>同系列也要看初始状态和输出。SHA-512/256 与 SHA-256 输出同长，分块和字宽都不同</td></tr><tr><td>SHA-3 / SHAKE</td><td>吸收、置换、挤出，常见实现使用 1600 位状态及 24 轮置换</td><td>共用置换仍不足以确定型号，要继续看吸收速率、域分隔和输出长度</td></tr><tr><td>BLAKE2s / BLAKE2b</td><td>加法、旋转、异或构成的 G 混合，搭配消息字排列、计数器和末块标记</td><td>前者常见为 32 位字和 10 轮，后者为 64 位字和 12 轮</td></tr></tbody></table></div>
+<aside class="callout c-example"><p class="callout-title">明明都是 64 个十六进制字符，怎么判断？</p><div class="callout-body"><p>如果源码每次吃 64 字节，内部用 32 位字跑 64 轮，就先对照 SHA-256 系列。如果每次吃 128 字节且核心用 64 位字跑 80 轮，再看是否为 SHA-512 的某个变体。若看到的是吸收与挤出而非这种压缩结构，就换到 SHA-3 一类核对。最后用公开测试向量验证，记得锁定输入字节和输出格式。</p></div></aside>
+<p>参考：<a href="https://www.rfc-editor.org/rfc/rfc1321" target="_blank" rel="noopener noreferrer">MD5 RFC 1321<span class="ext">↗</span></a>、<a href="https://www.rfc-editor.org/rfc/rfc6234" target="_blank" rel="noopener noreferrer">SHA RFC 6234<span class="ext">↗</span></a>、<a href="https://csrc.nist.gov/Projects/cryptographic-algorithm-validation-program/Secure-Hashing" target="_blank" rel="noopener noreferrer">NIST 安全哈希列表<span class="ext">↗</span></a>、<a href="https://csrc.nist.gov/pubs/fips/202/final" target="_blank" rel="noopener noreferrer">SHA-3 FIPS 202<span class="ext">↗</span></a>、<a href="https://www.rfc-editor.org/rfc/rfc7693" target="_blank" rel="noopener noreferrer">BLAKE2 RFC 7693<span class="ext">↗</span></a>。</p>
     </div>
-    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#哈希函数做什么">哈希函数做什么</a></li><li class="lvl-3"><a href="#「不可逆」的两层意思">「不可逆」的两层意思</a></li><li class="lvl-3"><a href="#看源码时如何判断">看源码时如何判断</a></li><li class="lvl-3"><a href="#自查">自查</a></li></ul></nav>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#哈希函数做什么">哈希函数做什么</a></li><li class="lvl-3"><a href="#「不可逆」的两层意思">「不可逆」的两层意思</a></li><li class="lvl-3"><a href="#常见哈希算法">常见哈希算法</a></li><li class="lvl-3"><a href="#哈希算法的特点">哈希算法的特点</a></li><li class="lvl-3"><a href="#同样的文字，为什么摘要不一样？">同样的文字，为什么摘要不一样？</a></li><li class="lvl-3"><a href="#看起来像同一种摘要，怎么区分？">看起来像同一种摘要，怎么区分？</a></li><li class="lvl-3"><a href="#哈希算法快速辨别的方法">哈希算法快速辨别的方法</a></li></ul></nav>
   </div>
 </article>
 
