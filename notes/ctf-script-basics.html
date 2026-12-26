@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTF 解密脚本：字节处理基础 · 逆向笔记站</title>
+<meta name="description" content="已知参数下的逐字节异或和 Base64 解码。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reference.html">离线参考资料</a><span>/</span><span class="cur">CTF 解密脚本：字节处理基础</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>CTF 解密脚本：字节处理基础</h1>
+    <p class="lede">已知参数下的逐字节异或和 Base64 解码。</p>
+    
+<div class="meta-row">
+  <span class="chip">离线参考资料</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=Python">#Python</a></li><li><a href="../search.html?tag=XOR">#XOR</a></li><li><a href="../search.html?tag=Base64">#Base64</a></li></ul>
+    <p class="muted small">来源：《CTF 解密脚本》的字节处理部分</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<p>来源：本地《CTF 解密脚本》与《题解里能复用的 Python 代码逻辑》。本页使用小样本演示已知参数下的字节转换。</p>
+<h3 id="XOR：已经知道异或值时">XOR：已经知道异或值时<a class="anchor" href="#XOR：已经知道异或值时" aria-label="本节链接">#</a></h3>
+<p>把数据里的每个字节与同一个值做异或。原题解的写法适合结果确定为可显示字符的小例子：</p>
+<div class="code-wrap" id="code-1" data-lines="3"><div class="code-head"><span class="lang">python</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>cipher = [0x2E, 0x0F]
+key = 0x66
+print(&quot;&quot;.join([chr(c ^ key) for c in cipher]))  # Hi</code></pre></div>
+<p>如果结果可能是图片或其他二进制数据，先保留字节：</p>
+<div class="code-wrap" id="code-2" data-lines="2"><div class="code-head"><span class="lang">python</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>raw = bytes(c ^ key for c in cipher)
+assert raw == b&quot;Hi&quot;</code></pre></div>
+<h3 id="Base64：先把文本表示还原为字节">Base64：先把文本表示还原为字节<a class="anchor" href="#Base64：先把文本表示还原为字节" aria-label="本节链接">#</a></h3>
+<div class="code-wrap" id="code-3" data-lines="6"><div class="code-head"><span class="lang">python</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>import base64
+
+t = &quot;SGk=&quot;
+c = base64.b64decode(t, validate=True)
+print(c)                 # b'Hi'
+print(c.decode(&quot;ascii&quot;)) # Hi</code></pre></div>
+<aside class="callout c-tip"><p class="callout-title">什么时候用 decode？</p><div class="callout-body"><p>Base64 解码得到的是字节。确认内容是文本并且知道字符编码后，再用 decode。验证用的例子是 ASCII，其他文本可能使用 UTF-8。</p></div></aside>
+<p>更多原题解写法见<a class="xlink" href="python-reusable-code.html">题解里能复用的 Python 代码逻辑</a>。</p>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#XOR：已经知道异或值时">XOR：已经知道异或值时</a></li><li class="lvl-3"><a href="#Base64：先把文本表示还原为字节">Base64：先把文本表示还原为字节</a></li></ul></nav>
+  </div>
+</article>
+<section class="panel related"><h2>相关知识点</h2><ul class="doclist tight"><li><h3><a href="python-reusable-code.html">题解里能复用的 Python 代码逻辑</a></h3><p class="muted small">位运算、字节转换与题解原代码。</p></li></ul></section>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
