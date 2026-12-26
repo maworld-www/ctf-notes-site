@@ -51,8 +51,15 @@
 <div class="table-wrap"><table><thead><tr><th>层次</th><th>放的是什么</th><th>谁负责处理</th></tr></thead><tbody><tr><td>Python 源码</td><td>可供人阅读的文本</td><td>CPython 编译过程</td></tr><tr><td>字节码</td><td>表示加载常量、调用函数等操作的指令</td><td>CPython 解释器</td></tr><tr><td>pyc 缓存</td><td>缓存头及序列化后的代码对象</td><td>CPython 导入与加载逻辑</td></tr></tbody></table></div>
 <aside class="callout c-example"><p class="callout-title">从简单表达式理解字节码</p><div class="callout-body"><p>读到源码 print("hi") 时，可以先用「取得 print」「加载字符串」「调用」三个动作理解它。具体操作码、指令布局和调用细节可能因 CPython 版本而不同，所以阅读输出时先确认版本。</p></div></aside>
 <aside class="callout c-warning"><p class="callout-title">缓存头和版本</p><div class="callout-body"><p>文件头的魔数有助于识别字节码格式。缓存校验信息依格式而定，可能采用时间戳和源文件大小，也可能采用哈希。不要把某一种头部布局套用到所有 pyc。</p></div></aside>
+<h3 id="拿到-pyc-以后先看什么">拿到 pyc 以后先看什么<a class="anchor" href="#拿到-pyc-以后先看什么" aria-label="本节链接">#</a></h3>
+<p>读自己的 Python 项目或练习样本时，第一件事是确认「它是哪个版本编的」。同一句 print("hi") 在不同 CPython 版本里可能对应不同的指令。先确认版本，再看反汇编或反编译结果，比较容易分清是工具不支持，还是文件本身有问题。</p>
+<div class="table-wrap"><table><thead><tr><th>手里的文件</th><th>先看什么</th></tr></thead><tbody><tr><td>.py</td><td>从文本源码读起，先找入口与函数调用。</td></tr><tr><td>.pyc</td><td>先核对开头的魔数与版本，再看代码对象和字节码。</td></tr><tr><td>.pyd</td><td>Windows 上的原生扩展模块。先确认文件格式和架构，再看原生代码与 Python 扩展入口。</td></tr></tbody></table></div>
+<h3 id="代码对象里有什么">代码对象里有什么<a class="anchor" href="#代码对象里有什么" aria-label="本节链接">#</a></h3>
+<p>可以把代码对象理解为「解释器执行这一段程序需要的一包信息」。除了字节码，它还记录常量、访问的名字以及局部变量等。比如看到加载常量的指令，先找它引用了哪个常量；看到访问名字的指令，再查对应的名字表。函数体还可能作为另一个代码对象出现在常量里。</p>
+<aside class="callout c-tip"><p class="callout-title">反编译结果不完整怎么办？</p><div class="callout-body"><p>先核对工具是否支持样本的 CPython 版本。遇到无法还原的部分，可以回到字节码，按实际指令和引用的常量逐段读。工具输出的伪源码是阅读线索，遇到不确定的分支要回查字节码。</p></div></aside>
+<p>来源：本地合并版《Python 逆向方法》中的文件类型、代码对象和常见报错小节。</p>
     </div>
-    
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#拿到-pyc-以后先看什么">拿到 pyc 以后先看什么</a></li><li class="lvl-3"><a href="#代码对象里有什么">代码对象里有什么</a></li></ul></nav>
   </div>
 </article>
 
