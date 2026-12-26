@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CPython 字节码与 pyc 缓存 · 逆向笔记站</title>
+<title>Python 逆向方法与 CPython 字节码 · 逆向笔记站</title>
 <meta name="description" content="源码 → 代码对象 → 字节码 → pyc：分层理解 Python 逆向。">
 <meta name="color-scheme" content="dark light">
 <link rel="stylesheet" href="../assets/style.css">
@@ -26,10 +26,10 @@
 </header>
 <main id="main" class="wrap">
 
-<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reverse.html">逆向工程</a><span>/</span><span class="cur">CPython 字节码与 pyc 缓存</span></nav>
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/reverse.html">逆向工程</a><span>/</span><span class="cur">Python 逆向方法与 CPython 字节码</span></nav>
 <article class="doc">
   <header class="doc-head">
-    <h1>CPython 字节码与 pyc 缓存</h1>
+    <h1>Python 逆向方法与 CPython 字节码</h1>
     <p class="lede">源码 → 代码对象 → 字节码 → pyc：分层理解 Python 逆向。</p>
     
 <div class="meta-row">
@@ -40,26 +40,299 @@
   
 </div>
     <ul class="tags"><li><a href="../search.html?tag=Python">#Python</a></li><li><a href="../search.html?tag=pyc">#pyc</a></li><li><a href="../search.html?tag=%E5%AD%97%E8%8A%82%E7%A0%81">#字节码</a></li><li><a href="../search.html?tag=CPython">#CPython</a></li></ul>
-    <p class="muted small">来源：《神衣鲜血》未完稿中的 pyc 解释</p>
+    <p class="muted small">来源：知识库《Python 逆向方法》</p>
   </header>
   
   <div class="doc-layout">
     <div class="doc-body">
+<p>要学会python的逆向，我们要先了解一些python的基础</p>
+<h3 id="CPython-字节码与-pyc-缓存">CPython 字节码与 pyc 缓存<a class="anchor" href="#CPython-字节码与-pyc-缓存" aria-label="本节链接">#</a></h3>
 <p>来源：《神衣鲜血》未完稿中已有的 pyc 解释。</p>
 <aside class="callout c-example"><p class="callout-title">这个可以用来干什么？</p><div class="callout-body"><p>你原笔记说，拿到 pyc，第一件事是确认「它是哪个版本编的」。比如想把自己写的 print("hi") 和字节码对照，就先用匹配的 CPython 版本。不同版本可能用不同的指令来表示同一次调用。</p></div></aside>
 <p>原笔记把字节码解释为「给 Python 虚拟机看的指令」。以 CPython 为例，源码先编译成代码对象，解释器执行其中的字节码。代码对象还保存常量、名字等信息。常见的 pyc 文件由缓存头和序列化的代码对象组成。</p>
 <div class="table-wrap"><table><thead><tr><th>层次</th><th>放的是什么</th><th>谁负责处理</th></tr></thead><tbody><tr><td>Python 源码</td><td>可供人阅读的文本</td><td>CPython 编译过程</td></tr><tr><td>字节码</td><td>表示加载常量、调用函数等操作的指令</td><td>CPython 解释器</td></tr><tr><td>pyc 缓存</td><td>缓存头及序列化后的代码对象</td><td>CPython 导入与加载逻辑</td></tr></tbody></table></div>
 <aside class="callout c-example"><p class="callout-title">从简单表达式理解字节码</p><div class="callout-body"><p>读到源码 print("hi") 时，可以先用「取得 print」「加载字符串」「调用」三个动作理解它。具体操作码、指令布局和调用细节可能因 CPython 版本而不同，所以阅读输出时先确认版本。</p></div></aside>
 <aside class="callout c-warning"><p class="callout-title">缓存头和版本</p><div class="callout-body"><p>文件头的魔数有助于识别字节码格式。缓存校验信息依格式而定，可能采用时间戳和源文件大小，也可能采用哈希。不要把某一种头部布局套用到所有 pyc。</p></div></aside>
-<h3 id="拿到-pyc-以后先看什么">拿到 pyc 以后先看什么<a class="anchor" href="#拿到-pyc-以后先看什么" aria-label="本节链接">#</a></h3>
-<p>读自己的 Python 项目或练习样本时，第一件事是确认「它是哪个版本编的」。同一句 print("hi") 在不同 CPython 版本里可能对应不同的指令。先确认版本，再看反汇编或反编译结果，比较容易分清是工具不支持，还是文件本身有问题。</p>
-<div class="table-wrap"><table><thead><tr><th>手里的文件</th><th>先看什么</th></tr></thead><tbody><tr><td>.py</td><td>从文本源码读起，先找入口与函数调用。</td></tr><tr><td>.pyc</td><td>先核对开头的魔数与版本，再看代码对象和字节码。</td></tr><tr><td>.pyd</td><td>Windows 上的原生扩展模块。先确认文件格式和架构，再看原生代码与 Python 扩展入口。</td></tr></tbody></table></div>
-<h3 id="代码对象里有什么">代码对象里有什么<a class="anchor" href="#代码对象里有什么" aria-label="本节链接">#</a></h3>
-<p>可以把代码对象理解为「解释器执行这一段程序需要的一包信息」。除了字节码，它还记录常量、访问的名字以及局部变量等。比如看到加载常量的指令，先找它引用了哪个常量；看到访问名字的指令，再查对应的名字表。函数体还可能作为另一个代码对象出现在常量里。</p>
-<aside class="callout c-tip"><p class="callout-title">反编译结果不完整怎么办？</p><div class="callout-body"><p>先核对工具是否支持样本的 CPython 版本。遇到无法还原的部分，可以回到字节码，按实际指令和引用的常量逐段读。工具输出的伪源码是阅读线索，遇到不确定的分支要回查字节码。</p></div></aside>
-<p>来源：本地合并版《Python 逆向方法》中的文件类型、代码对象和常见报错小节。</p>
+<h3 id="一，python基础">一，python基础<a class="anchor" href="#一，python基础" aria-label="本节链接">#</a></h3>
+<h4 id="1.python的相关文件">1.python的相关文件<a class="anchor" href="#1.python的相关文件" aria-label="本节链接">#</a></h4>
+<blockquote><p> python虽然是解释型语言，但是在很多情况仍然需要涉及到纯文本源码以外的语言，譬如pyc，pyd……在逆向过程种，这些文件也是我们的需要逆向的部分（甚至比直接给出的py源码更重要），以下是常见的python文件类型：</p></blockquote>
+<h5 id="py文件">py文件<a class="anchor" href="#py文件" aria-label="本节链接">#</a></h5>
+<p>py格式文件，本质是文本文件，通常指的是<strong>Python源代码文件</strong>，它包含了Python程序执行的指令和代码</p>
+<h5 id="pyc文件">pyc文件<a class="anchor" href="#pyc文件" aria-label="本节链接">#</a></h5>
+<blockquote><p>pyc文件是<mark>常见的python逆向的点</mark>，pyc的逆向可以通过利用使用pycdc等工具，可以将pyc一比一的还原成python代码，所以逆向的难度主要在阅读python代码</p></blockquote>
+<p><code>.pyc</code> 文件是Python源代码文件（<code>.py</code> 文件）编译后的<strong>字节码文件</strong>。（既不是直接可执行文件也不是文本文件，字节码是一种中间表示形式，可以在Python虚拟机上执行）</p>
+<p>当Python解释器首次导入一个模块时，它会将模块的源代码（<code>.py</code> 文件）编译成字节码，并将生成的字节码保存到 <code>.pyc</code> 文件中。执行后字节码文件通常保存在 <code>__pycache__</code> 目录下，文件名格式为 <code>module_name.cpython-xx.pyc</code>，其中 <code>xx</code> 是Python版本号。那么pyc是怎么存储其中内容的呢？这幅图应该能很好的解决师傅们疑惑：</p>
+<p>（配图见本地笔记）</p>
+<blockquote><p>pyc和所有文件一样，会有一个文件头，而pyc的文件头就如上图所示</p><ol><li>魔数：是由一个 2 字节的整数，这个两个字节的整数在不同的 python 版本还不一样</li><li>Bit Field ：这个字段的主要作用是为了将来能够实现复现编译结果。这个字段在 python2 和 python3 早期版本并没有（python3.5 还没有），在 python3 的后期版本这个字段才出现的。</li><li>CodeObject：这里可以先等一等，我们后续会讲到</li></ol></blockquote>
+<p><strong>关于<code>.pyc</code> 文件的版本兼容性</strong></p>
+<p> 还记得前面提到的魔数吗？文件是与Python版本相关的，不同版本的Python生成的字节码文件不兼容例如，Python 3.8生成的 .pyc 文件不能在Python 3.7环境中运行。</p>
+<p><strong>使用以下命令可以生成 <code>.pyc</code> 文件：</strong></p>
+<div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>python -m py_compile test.py</code></pre></div>
+<h5 id="pyd文件重点">pyd文件（重点）<a class="anchor" href="#pyd文件重点" aria-label="本节链接">#</a></h5>
+<p>Python专属动态链接库：类似于Windows平台上的DLL文件，包含预编译的Python扩展模块。其FFI是由自己规定的一套接口，而他的生成方法也相对困难一点，首先，你需要一个打包设置的setup.py文件，在代码文件夹同级目录上</p>
+<p>目录如下：</p>
+<div class="code-wrap" id="code-2" data-lines="5"><div class="code-head"><span class="lang">shell</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>:.
+│  setup.py
+│
+└─pythonProject
+        talker.py</code></pre></div>
+<p>setup.py文件如下：</p>
+<div class="code-wrap" id="code-3" data-lines="7"><div class="code-head"><span class="lang">python</span><span class="code-lines">7 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>from distutils.core import setup
+from Cython.Build import cythonize
+
+setup(
+    name='函数名',
+    ext_modules=cythonize(&quot;包含文件名&quot;),
+)</code></pre></div>
+<p>在终端中输入python setup.py build_ext --inplace，会在同级代码文件夹里生成build和pyd文件，在代码中会生成c文件。如果要生成debug文件，则在后面在加上一个--debug</p>
+<p>生成后目录成为</p>
+<div class="code-wrap" id="code-4" data-lines="19"><div class="code-head"><span class="lang">shell</span><span class="code-lines">19 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>:.
+│  setup.py
+│  talker.cp38-win_amd64.pdb #调试信息
+│  talker.cp38-win_amd64.pyd #(我们需要的文件)
+│  vc140.pdb # 调试信息
+│
+├─build
+│  └─temp.win-amd64-3.8
+│      └─Debug
+│          └─python
+│              └─ddos
+│                  └─pythonProject
+│                          talker.cp38-win_amd64.exp
+│                          talker.cp38-win_amd64.lib
+│                          talker.obj
+│
+└─pythonProject
+        talker.py
+        talker.c #py转化为对应的c代码</code></pre></div>
+<p><strong>根据生成过程我们不难发现，python生成pyd的本质是先生成c代码，然后在进行编译，理解了这一点，pyd的逆向会简单不少</strong></p>
+<h3 id="二.python逆向的类型">二.python逆向的类型<a class="anchor" href="#二.python逆向的类型" aria-label="本节链接">#</a></h3>
+<p>在 CTF 中，Python 逆向可以大致分为以下几类。</p>
+<div class="table-wrap"><table><thead><tr><th>逆向类型</th><th>常见文件或特征</th><th>常用工具</th></tr></thead><tbody><tr><td>Python 源码逆向</td><td><code>.py</code></td><td>Python、VS Code</td></tr><tr><td>Python 字节码逆向</td><td><code>.pyc</code></td><td>pycdc、uncompyle6、dis</td></tr><tr><td><strong>PyInstaller 打包逆向</strong></td><td><strong><code>.exe</code>、Overlay、PYZ</strong></td><td><strong>pyinstxtractor</strong></td></tr><tr><td>Nuitka 编译逆向</td><td><code>.exe</code>、Nuitka 特征</td><td>IDA、Ghidra</td></tr><tr><td>Cython 编译逆向</td><td><code>.pyd</code>、<code>.so</code></td><td>IDA、Ghidra</td></tr><tr><td>Python 混淆逆向</td><td><code>exec</code>、<code>marshal</code>、混淆代码</td><td>Python、dis、AST</td></tr><tr><td>PyArmor 保护逆向</td><td><code>__pyarmor__</code>、<code>pyarmor_runtime</code></td><td>字节码及运行时分析工具</td></tr></tbody></table></div>
+<p>这些类型可以相互组合，例如 PyInstaller 打包的程序内部还可能存在 Python 代码混淆。</p>
+<h4 id="1.python打包逆向">1.python打包逆向<a class="anchor" href="#1.python打包逆向" aria-label="本节链接">#</a></h4>
+<h5 id="什么题目需要用">什么题目需要用<a class="anchor" href="#什么题目需要用" aria-label="本节链接">#</a></h5>
+<p>在 CTF Reverse 题目中，如果遇到以下特征，就可以考虑是被打包的python文件。</p>
+<p><strong>1>die的查壳结果</strong></p>
+<div class="table-wrap"><table><thead><tr><th>扫描结果</th><th>含义</th><th>参考价值</th></tr></thead><tbody><tr><td><code>PyInstaller</code></td><td>明确识别出 PyInstaller</td><td>⭐⭐⭐⭐⭐</td></tr><tr><td><code>Strange overlay</code></td><td>文件尾部存在异常附加数据</td><td>⭐⭐⭐</td></tr><tr><td><code>ZLIB data</code></td><td>存在 ZLIB 压缩数据</td><td>⭐⭐⭐</td></tr><tr><td><code>Packer detected (Heuristic)</code></td><td>疑似经过打包</td><td>⭐⭐</td></tr><tr><td><code>.rsrc compressed</code></td><td>资源节疑似被压缩</td><td>⭐⭐</td></tr><tr><td><code>Microsoft Visual C/C++</code></td><td>可能是外层启动程序</td><td>⭐</td></tr><tr><td>文件大小为几 MB 到几十 MB</td><td>可能包含 Python 运行环境</td><td>⭐</td></tr></tbody></table></div>
+<p><strong>2>字符串特征</strong></p>
+<p>如果使用 DIE 或 IDA 搜索字符串，发现以下内容，也可以考虑使用pyinstxtractor。</p>
+<div class="code-wrap" id="code-5" data-lines="8"><div class="code-head"><span class="lang">text</span><span class="code-lines">8 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-5">复制</button></span></div><pre class="code"><code>PyInstaller
+_MEIPASS
+PYZ-00.pyz
+pyiboot01_bootstrap
+pyi_rth_
+python310.dll
+python311.dll
+base_library.zip</code></pre></div>
+<blockquote><p>其中 <code>_MEIPASS</code>、<code>pyiboot01_bootstrap</code> 等具有较强的 PyInstaller 识别价值。</p></blockquote>
+<h5 id="解决方法">解决方法<a class="anchor" href="#解决方法" aria-label="本节链接">#</a></h5>
+<p>利用pyinstxtractor 解包，提取主程序的 <code>.pyc</code> 文件，再进行字节码反编译和逻辑分析。一般来说我们会获得一个和我们<strong>解包的exe同名的pyc文件</strong>，这个时候就和将pyc文件还原成py文件进行逆向即可。</p>
+<p><span class="pending" title="该锚点在本页不存在"><strong>注意事项（可能的问题）1</strong><span class="pending-tag">锚点缺失</span></span></p>
+<h4 id="2.pyc文件逆向">2.pyc文件逆向<a class="anchor" href="#2.pyc文件逆向" aria-label="本节链接">#</a></h4>
+<p>Python 字节码逆向是 CTF Reverse 方向中比较常见的一种题型，主要考查选手对 Python 编译机制、字节码以及程序逻辑的理解。</p>
+<h5 id="什么时候能判断是pyc文件逆向">什么时候能判断是pyc文件逆向<a class="anchor" href="#什么时候能判断是pyc文件逆向" aria-label="本节链接">#</a></h5>
+<div class="table-wrap"><table><thead><tr><th>情况</th><th>题目提供的文件</th><th>处理方式</th></tr></thead><tbody><tr><td>直接提供字节码</td><td><code>.pyc</code></td><td>直接反编译</td></tr><tr><td>PyInstaller 打包</td><td><code>.exe</code></td><td>解包后得到 <code>.pyc</code></td></tr><tr><td>Python 字节码被隐藏</td><td><code>.bin</code>、无后缀文件</td><td>判断文件格式</td></tr><tr><td>Python 字节码嵌套</td><td>含有 <code>marshal</code> 的 Python 文件</td><td>分析内部代码对象</td></tr></tbody></table></div>
+<h5 id="如何识别.pyc文件">如何识别.pyc文件<a class="anchor" href="#如何识别.pyc文件" aria-label="本节链接">#</a></h5>
+<p><strong>1.查看文件后缀</strong></p>
+<p>最直接的判断方式：</p>
+<div class="code-wrap" id="code-6" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-6">复制</button></span></div><pre class="code"><code>flag.pyc
+main.pyc
+challenge.pyc
+test.cpython-311.pyc</code></pre></div>
+<p><strong>2.使用 DIE 扫描</strong></p>
+<p>DIE 可能识别出 Python 编译文件、字节码以及对应的 Python 版本信息。</p>
+<p><strong>3.查看文件头（Magic Number）</strong></p>
+<p>使用 <mark>010 Editor、HxD</mark> 等十六进制编辑器打开文件。</p>
+<p>常见的 CPython 正式版本文件头如下：</p>
+<div class="table-wrap"><table><thead><tr><th>文件头（十六进制）</th><th>Python 版本</th></tr></thead><tbody><tr><td><code>03 F3 0D 0A</code></td><td>Python 2.7</td></tr><tr><td><code>33 0D 0D 0A</code></td><td>Python 3.6</td></tr><tr><td><code>42 0D 0D 0A</code></td><td>Python 3.7</td></tr><tr><td><code>55 0D 0D 0A</code></td><td>Python 3.8</td></tr><tr><td><code>61 0D 0D 0A</code></td><td>Python 3.9</td></tr><tr><td><code>6F 0D 0D 0A</code></td><td>Python 3.10</td></tr><tr><td><code>A7 0D 0D 0A</code></td><td>Python 3.11</td></tr><tr><td><code>CB 0D 0D 0A</code></td><td>Python 3.12</td></tr><tr><td><code>F3 0D 0D 0A</code></td><td>Python 3.13</td></tr></tbody></table></div>
+<h5 id="解决方法-2">解决方法<a class="anchor" href="#解决方法-2" aria-label="本节链接">#</a></h5>
+<p><strong>1. uncompyle6 —— 旧版本 Python 首选</strong></p>
+<p><strong>适用情况</strong></p>
+<ul><li>Python 2.7</li><li>Python 3.6 及以前</li><li>Python 3.7、3.8 也可以尝试</li></ul>
+<p>使用：</p>
+<div class="code-wrap" id="code-7" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-7">复制</button></span></div><pre class="code"><code>uncompyle6 challenge.pyc</code></pre></div>
+<p>保存反编译结果：</p>
+<div class="code-wrap" id="code-8" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-8">复制</button></span></div><pre class="code"><code>uncompyle6 challenge.pyc &gt; result.py</code></pre></div>
+<p>如果出现：</p>
+<div class="code-wrap" id="code-9" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-9">复制</button></span></div><pre class="code"><code>Unsupported Python version</code></pre></div>
+<p>检查目标字节码版本，超过 3.8 就换其他工具。</p>
+<p><strong>2.decompyle3 —— Python 3.7、3.8 优先使用</strong></p>
+<p><strong>适用情况</strong></p>
+<ul><li>Python 3.7</li><li>Python 3.8</li><li>uncompyle6 反编译出现语法解析错误</li></ul>
+<p>使用：</p>
+<div class="code-wrap" id="code-10" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-10">复制</button></span></div><pre class="code"><code>decompyle3 challenge.pyc &gt; result.py</code></pre></div>
+<p><strong>3.pycdc —— 通用尝试、交叉验证</strong></p>
+<p><strong>适用情况</strong></p>
+<ul><li>不确定 Python 版本，想快速尝试。</li><li>uncompyle6 反编译失败。</li><li>需要对比其他工具的反编译结果。</li></ul>
+<p>使用：</p>
+<div class="code-wrap" id="code-11" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-11">复制</button></span></div><pre class="code"><code>.\pycdc.exe challenge.pyc &gt; result.py</code></pre></div>
+<p>如果反编译结果中出现：</p>
+<div class="code-wrap" id="code-12" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-12">复制</button></span></div><pre class="code"><code>Unsupported opcode</code></pre></div>
+<p>或者：</p>
+<div class="code-wrap" id="code-13" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-13">复制</button></span></div><pre class="code"><code># WARNING: Decompyle incomplete</code></pre></div>
+<p>说明工具可能无法完整处理该字节码，需要换工具或者结合反汇编分析。<strong>4.PyLingual —— 新版本 Python 优先使用</strong></p>
+<p><strong>适用情况</strong></p>
+<ul><li>Python 3.9 及以上版本。</li><li>Python 3.11、3.12、3.13 等较新字节码。</li><li>pycdc 出现不支持的操作码。</li><li>传统反编译工具无法正常工作。</li></ul>
+<p><strong>5.dis —— 反编译失败时使用</strong></p>
+<p><code>dis</code> 是 Python 自带的反汇编模块。</p>
+<p><strong>适用情况</strong></p>
+<ul><li>所有反编译工具均失败。</li><li>反编译出来的代码不完整。</li><li>反编译出来的判断条件疑似有误。</li><li>需要分析底层字节码指令。</li><li>遇到复杂的控制流。</li></ul>
+<p>例如，反汇编得到：</p>
+<div class="code-wrap" id="code-14" data-lines="6"><div class="code-head"><span class="lang">text</span><span class="code-lines">6 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-14">复制</button></span></div><pre class="code"><code>LOAD_FAST       0 (x)
+LOAD_CONST      1 (5)
+BINARY_OP       0 (+)
+LOAD_CONST      2 (15)
+COMPARE_OP      2 (==)
+RETURN_VALUE</code></pre></div>
+<p>就可以手动还原为：</p>
+<div class="code-wrap" id="code-15" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-15">复制</button></span></div><pre class="code"><code>return x + 5 == 15</code></pre></div>
+<p>使用 <code>dis</code> 时，尽量让本地 Python 的主版本和次版本与目标字节码一致。</p>
+<p><strong>6.xdis —— 跨版本反汇编</strong></p>
+<p>项目地址：<a href="https://github.com/rocky/python-xdis" target="_blank" rel="noopener noreferrer">xdis<span class="ext">↗</span></a></p>
+<p><strong>适用情况</strong></p>
+<p>假设你电脑安装的是 Python 3.12，但题目提供的是 Python 3.8 字节码，你又不想额外安装 Python 3.8，就可以考虑使用 xdis。</p>
+<p>安装：</p>
+<div class="code-wrap" id="code-16" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-16">复制</button></span></div><pre class="code"><code>pip install xdis</code></pre></div>
+<p>使用：</p>
+<div class="code-wrap" id="code-17" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-17">复制</button></span></div><pre class="code"><code>pydisasm challenge.pyc</code></pre></div>
+<p>保存结果：</p>
+<div class="code-wrap" id="code-18" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-18">复制</button></span></div><pre class="code"><code>pydisasm challenge.pyc &gt; result.txt</code></pre></div>
+<p>xdis 提供跨版本字节码分析能力，具体支持范围取决于安装版本。</p>
+<h2 id="可能的问题">可能的问题<a class="anchor" href="#可能的问题" aria-label="本节链接">#</a></h2>
+<h3 id="情况一：解包后反编译出错">情况一：解包后反编译出错<a class="anchor" href="#情况一：解包后反编译出错" aria-label="本节链接">#</a></h3>
+<p><a name="1">锚点</a></p>
+<p>使用Pyinstxtractor进行解包以后源文件一般不会包含原始的魔术数字和时间戳，在反编译的时候就可能会出错，如下图查看login.pyc。</p>
+<p>（配图见本地笔记）</p>
+<p>而解包后的<code>struct.pyc</code>文件会保留其原始的 Python<code>.pyc</code>文件的魔数和时间戳信息。</p>
+<p>所以我们通常使用strcut.pyc中的信息对原来的Pyc进行补全。</p>
+<p>（配图见本地笔记）</p>
+<p>将E3前的数字复制粘贴到test.pyc的前面即可。</p>
+<p>然后保存即可正常得到Py文件。</p>
+<p>（配图见本地笔记） （配图见本地笔记）</p>
+<h3 id="情况二：文件头损坏或缺失">情况二：文件头损坏或缺失<a class="anchor" href="#情况二：文件头损坏或缺失" aria-label="本节链接">#</a></h3>
+<p>反编译<code>.pyc</code>文件报错：</p>
+<div class="code-wrap" id="code-19" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-19">复制</button></span></div><pre class="code"><code>Bad magic number
+Unknown magic number</code></pre></div>
+<p><strong>可能原因</strong></p>
+<ul><li>题目故意修改了 Magic Number。</li><li>解包得到的字节码缺少文件头。</li><li>文件被截断。</li><li>工具无法识别该版本。</li><li>文件实际上并非标准 <code>.pyc</code>。</li></ul>
+<p><strong>处理方法</strong></p>
+<p>使用 010 Editor 检查文件头。</p>
+<div class="table-wrap"><table><thead><tr><th>Python 版本</th><th>常规文件头长度</th></tr></thead><tbody><tr><td>Python 2.x</td><td>8 字节</td></tr><tr><td>Python 3.0～3.2</td><td>8 字节</td></tr><tr><td>Python 3.3～3.6</td><td>12 字节</td></tr><tr><td>Python 3.7 及以上</td><td>16 字节</td></tr></tbody></table></div>
+<p>确认真实版本后，可以参考同版本正常 <code>.pyc</code> 文件的结构修复副本。</p>
+<p><strong>不要随便修改 Magic Number 来强行转换 Python 版本。</strong> 修改文件头不会改变内部字节码指令。</p>
+<h3 id="情况三：反编译成功，但代码不完整">情况三：反编译成功，但代码不完整<a class="anchor" href="#情况三：反编译成功，但代码不完整" aria-label="本节链接">#</a></h3>
+<p>例如：</p>
+<div class="code-wrap" id="code-20" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-20">复制</button></span></div><pre class="code"><code>def check(flag):
+    pass
+
+# WARNING: Decompyle incomplete</code></pre></div>
+<p>或者：</p>
+<div class="code-wrap" id="code-21" data-lines="2"><div class="code-head"><span class="lang">text</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-21">复制</button></span></div><pre class="code"><code>def check(flag):
+    # TODO: unsupported opcode</code></pre></div>
+<p><strong>原因</strong></p>
+<ul><li>复杂的循环结构。</li><li>异常处理结构。</li><li>嵌套函数。</li><li>反编译工具存在局限。</li><li>字节码经过混淆。</li></ul>
+<p><strong>解决方法</strong></p>
+<ol><li>更换反编译工具。</li><li>对比不同工具输出。</li><li>使用反汇编查看缺失函数。</li><li>根据字节码手动还原关键逻辑。</li></ol>
+<h3 id="情况四：反编译出来全是-marshal、exec">情况四：反编译出来全是 marshal、exec<a class="anchor" href="#情况四：反编译出来全是-marshal、exec" aria-label="本节链接">#</a></h3>
+<p>例如：</p>
+<div class="code-wrap" id="code-22" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-22">复制</button></span></div><pre class="code"><code>import marshal
+
+exec(marshal.loads(b'...'))</code></pre></div>
+<p>或者：</p>
+<div class="code-wrap" id="code-23" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-23">复制</button></span></div><pre class="code"><code>exec(marshal.loads(zlib.decompress(data)))</code></pre></div>
+<p>这通常属于 <strong>Python 嵌套字节码逆向或混淆逆向</strong>。</p>
+<p>说明当前反编译出来的代码可能只是外层加载逻辑，还需要分析内部数据的格式和代码对象。</p>
+<p>重点关注：</p>
+<div class="table-wrap"><table><thead><tr><th>函数</th><th>作用</th></tr></thead><tbody><tr><td><code>exec()</code></td><td>执行代码</td></tr><tr><td><code>eval()</code></td><td>求值表达式</td></tr><tr><td><code>marshal.loads()</code></td><td>反序列化 Python 内部对象</td></tr><tr><td><code>zlib.decompress()</code></td><td>解压缩</td></tr><tr><td><code>base64.b64decode()</code></td><td>Base64 解码</td></tr><tr><td><code>compile()</code></td><td>编译代码</td></tr></tbody></table></div>
+<h3 id="情况五：反编译出来出现-PyArmor">情况五：反编译出来出现 PyArmor<a class="anchor" href="#情况五：反编译出来出现-PyArmor" aria-label="本节链接">#</a></h3>
+<p>例如：</p>
+<div class="code-wrap" id="code-24" data-lines="3"><div class="code-head"><span class="lang">text</span><span class="code-lines">3 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-24">复制</button></span></div><pre class="code"><code>from pyarmor_runtime_000000 import __pyarmor__
+
+__pyarmor__(__name__, __file__, b'...')</code></pre></div>
+<p>这属于 <strong>PyArmor 保护型 Python 逆向</strong>。</p>
+<p>普通反编译工具可能只能还原外层加载代码。此时应先确认保护类型和运行环境，普通 <code>.pyc</code> 反编译流程通常无法直接得到完整源码。</p>
+<h2 id="附录：">附录：<a class="anchor" href="#附录：" aria-label="本节链接">#</a></h2>
+<h3 id="反编译pyc文件特殊情况速查表">反编译pyc文件特殊情况速查表<a class="anchor" href="#反编译pyc文件特殊情况速查表" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>遇到的问题</th><th>优先处理方法</th></tr></thead><tbody><tr><td>不知道 Python 版本</td><td>DIE、010 Editor、Magic Number</td></tr><tr><td>Python 2.7～3.6</td><td>uncompyle6</td></tr><tr><td>Python 3.7～3.8</td><td>decompyle3</td></tr><tr><td>Python 3.9 及以上</td><td>PyLingual</td></tr><tr><td>想快速尝试反编译</td><td>pycdc</td></tr><tr><td><code>Unsupported Python version</code></td><td>更换支持目标版本的工具</td></tr><tr><td><code>Bad magic number</code></td><td>检查文件头和版本</td></tr><tr><td><code>Unsupported opcode</code></td><td>PyLingual、dis</td></tr><tr><td><code>Decompyle incomplete</code></td><td>换工具并对照反汇编</td></tr><tr><td>本地 Python 版本不匹配</td><td>xdis</td></tr><tr><td>反编译代码逻辑异常</td><td>dis、pycdas</td></tr><tr><td>出现 <code>marshal</code>、<code>exec</code></td><td>判断是否存在嵌套字节码</td></tr><tr><td>出现 <code>__pyarmor__</code></td><td>判断为 PyArmor 保护</td></tr><tr><td>所有反编译工具失败</td><td>反汇编并手动分析</td></tr></tbody></table></div>
+<h3 id="反编译pyc文件工具速查表">反编译pyc文件工具速查表<a class="anchor" href="#反编译pyc文件工具速查表" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th><code>.pyc</code> 对应版本</th><th>首选工具</th><th>备选工具</th></tr></thead><tbody><tr><td>Python 2.7</td><td>uncompyle6</td><td>pycdc</td></tr><tr><td>Python 3.0～3.5</td><td>uncompyle6</td><td>pycdc</td></tr><tr><td>Python 3.6</td><td>uncompyle6</td><td>PyLingual、pycdc</td></tr><tr><td>Python 3.7</td><td>decompyle3</td><td>uncompyle6、PyLingual</td></tr><tr><td>Python 3.8</td><td>decompyle3</td><td>uncompyle6、PyLingual</td></tr><tr><td>Python 3.9</td><td>PyLingual</td><td>pycdc、dis</td></tr><tr><td>Python 3.10</td><td>PyLingual</td><td>pycdc、dis</td></tr><tr><td>Python 3.11</td><td>PyLingual</td><td>dis、xdis</td></tr><tr><td>Python 3.12</td><td>PyLingual</td><td>dis、xdis</td></tr><tr><td>Python 3.13</td><td>PyLingual</td><td>dis、xdis</td></tr><tr><td>Python 3.14 及以上</td><td>PyLingual（确认版本支持）</td><td>对应版本的 dis</td></tr></tbody></table></div>
+<h3 id="Python-各版本-.pyc-文件头速查表">Python 各版本 <code>.pyc</code> 文件头速查表<a class="anchor" href="#Python-各版本-.pyc-文件头速查表" aria-label="本节链接">#</a></h3>
+<p>在 CTF Python 逆向中，可以通过 010 Editor、HxD 等十六进制编辑器查看 <code>.pyc</code> 文件的前 <strong>4 个字节（Magic Number，魔数）</strong>，判断对应的 Python 版本。</p>
+<p>以下均按照文件中实际存储的十六进制顺序排列，适用于常规 CPython 字节码。</p>
+<h4 id="一、Python-3.x-文件头">一、Python 3.x 文件头<a class="anchor" href="#一、Python-3.x-文件头" aria-label="本节链接">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>Python 版本</th><th>文件头 Magic Number</th><th>魔数十进制</th><th>完整头部长度</th></tr></thead><tbody><tr><td>Python 3.0</td><td><code>3B 0C 0D 0A</code></td><td>3131</td><td>8 字节</td></tr><tr><td>Python 3.1</td><td><code>4F 0C 0D 0A</code></td><td>3151</td><td>8 字节</td></tr><tr><td>Python 3.2</td><td><code>6C 0C 0D 0A</code></td><td>3180</td><td>8 字节</td></tr><tr><td>Python 3.3</td><td><code>9E 0C 0D 0A</code></td><td>3230</td><td>12 字节</td></tr><tr><td>Python 3.4</td><td><code>EE 0C 0D 0A</code></td><td>3310</td><td>12 字节</td></tr><tr><td>Python 3.5.0～3.5.1</td><td><code>16 0D 0D 0A</code></td><td>3350</td><td>12 字节</td></tr><tr><td>Python 3.5.2～3.5.x</td><td><code>17 0D 0D 0A</code></td><td>3351</td><td>12 字节</td></tr><tr><td>Python 3.6</td><td><code>33 0D 0D 0A</code></td><td>3379</td><td>12 字节</td></tr><tr><td><strong>Python 3.7</strong></td><td><strong><code>42 0D 0D 0A</code></strong></td><td>3394</td><td>16 字节</td></tr><tr><td><strong>Python 3.8</strong></td><td><strong><code>55 0D 0D 0A</code></strong></td><td>3413</td><td>16 字节</td></tr><tr><td><strong>Python 3.9</strong></td><td><strong><code>61 0D 0D 0A</code></strong></td><td>3425</td><td>16 字节</td></tr><tr><td><strong>Python 3.10</strong></td><td><strong><code>6F 0D 0D 0A</code></strong></td><td>3439</td><td>16 字节</td></tr><tr><td><strong>Python 3.11</strong></td><td><strong><code>A7 0D 0D 0A</code></strong></td><td>3495</td><td>16 字节</td></tr><tr><td><strong>Python 3.12</strong></td><td><strong><code>CB 0D 0D 0A</code></strong></td><td>3531</td><td>16 字节</td></tr><tr><td><strong>Python 3.13</strong></td><td><strong><code>F3 0D 0D 0A</code></strong></td><td>3571</td><td>16 字节</td></tr><tr><td>Python 3.14</td><td><code>2B 0E 0D 0A</code></td><td>3627</td><td>16 字节</td></tr><tr><td>Python 3.15</td><td><code>52 0E 0D 0A</code></td><td>3666</td><td>16 字节</td></tr></tbody></table></div>
+<h4 id="二、Python-2.x-文件头">二、Python 2.x 文件头<a class="anchor" href="#二、Python-2.x-文件头" aria-label="本节链接">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>Python 版本</th><th>文件头 Magic Number</th><th>魔数十进制</th><th>完整头部长度</th></tr></thead><tbody><tr><td>Python 2.0</td><td><code>87 C6 0D 0A</code></td><td>50823</td><td>8 字节</td></tr><tr><td>Python 2.1</td><td><code>2A EB 0D 0A</code></td><td>60202</td><td>8 字节</td></tr><tr><td>Python 2.2</td><td><code>2D ED 0D 0A</code></td><td>60717</td><td>8 字节</td></tr><tr><td>Python 2.3</td><td><code>45 F2 0D 0A</code></td><td>62021</td><td>8 字节</td></tr><tr><td>Python 2.4</td><td><code>6D F2 0D 0A</code></td><td>62061</td><td>8 字节</td></tr><tr><td>Python 2.5</td><td><code>B3 F2 0D 0A</code></td><td>62131</td><td>8 字节</td></tr><tr><td>Python 2.6</td><td><code>D1 F2 0D 0A</code></td><td>62161</td><td>8 字节</td></tr><tr><td><strong>Python 2.7</strong></td><td><strong><code>03 F3 0D 0A</code></strong></td><td>62211</td><td>8 字节</td></tr></tbody></table></div>
+<h4 id="三、Python-1.x-文件头">三、Python 1.x 文件头<a class="anchor" href="#三、Python-1.x-文件头" aria-label="本节链接">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>Python 版本</th><th>文件头 Magic Number</th><th>魔数十进制</th></tr></thead><tbody><tr><td>Python 1.0</td><td><code>02 99 99 00</code></td><td>39170</td></tr><tr><td>Python 1.1</td><td><code>03 99 99 00</code></td><td>39171</td></tr><tr><td>Python 1.2</td><td><code>03 99 99 00</code></td><td>39171</td></tr><tr><td>Python 1.3</td><td><code>89 2E 0D 0A</code></td><td>11913</td></tr><tr><td>Python 1.4</td><td><code>04 17 0D 0A</code></td><td>5892</td></tr><tr><td>Python 1.5</td><td><code>99 4E 0D 0A</code></td><td>20121</td></tr><tr><td>Python 1.6</td><td><code>FC C4 0D 0A</code></td><td>50428</td></tr></tbody></table></div>
+<h4 id="四、完整的-.pyc-文件头结构">四、完整的 <code>.pyc</code> 文件头结构<a class="anchor" href="#四、完整的-.pyc-文件头结构" aria-label="本节链接">#</a></h4>
+<p>做 CTF 时还需要区分<strong>魔数长度</strong>和<strong>完整文件头长度</strong>。</p>
+<h5 id="1.-Python-2.x-～-Python-3.2">1. Python 2.x ～ Python 3.2<a class="anchor" href="#1.-Python-2.x-～-Python-3.2" aria-label="本节链接">#</a></h5>
+<p>共 8 字节。</p>
+<div class="code-wrap" id="code-25" data-lines="4"><div class="code-head"><span class="lang">text</span><span class="code-lines">4 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-25">复制</button></span></div><pre class="code"><code>偏移地址   字节数    内容
+0x00      4        Magic Number
+0x04      4        时间戳
+0x08               代码对象开始</code></pre></div>
+<p>以 Python 2.7 为例，时间戳置零的示例文件头为：</p>
+<div class="code-wrap" id="code-26" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-26">复制</button></span></div><pre class="code"><code>03 F3 0D 0A 00 00 00 00</code></pre></div>
+<h5 id="2.-Python-3.3-～-Python-3.6">2. Python 3.3 ～ Python 3.6<a class="anchor" href="#2.-Python-3.3-～-Python-3.6" aria-label="本节链接">#</a></h5>
+<p>共 12 字节。</p>
+<div class="code-wrap" id="code-27" data-lines="5"><div class="code-head"><span class="lang">text</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-27">复制</button></span></div><pre class="code"><code>偏移地址   字节数    内容
+0x00      4        Magic Number
+0x04      4        时间戳
+0x08      4        源文件大小
+0x0C               代码对象开始</code></pre></div>
+<p>以 Python 3.6 为例：</p>
+<div class="code-wrap" id="code-28" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-28">复制</button></span></div><pre class="code"><code>33 0D 0D 0A 00 00 00 00 00 00 00 00</code></pre></div>
+<h5 id="3.-Python-3.7-及以上">3. Python 3.7 及以上<a class="anchor" href="#3.-Python-3.7-及以上" aria-label="本节链接">#</a></h5>
+<p>共 16 字节。</p>
+<div class="code-wrap" id="code-29" data-lines="5"><div class="code-head"><span class="lang">text</span><span class="code-lines">5 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-29">复制</button></span></div><pre class="code"><code>偏移地址   字节数    内容
+0x00      4        Magic Number
+0x04      4        Flags
+0x08      8        时间戳和文件大小，或者哈希值
+0x10               代码对象开始</code></pre></div>
+<p>以 Python 3.11 为例：</p>
+<div class="code-wrap" id="code-30" data-lines="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-30">复制</button></span></div><pre class="code"><code>A7 0D 0D 0A 00 00 00 00 00 00 00 00 00 00 00 00</code></pre></div>
+<hr>
+<h4 id="五、常用版本完整文件头模板">五、常用版本完整文件头模板<a class="anchor" href="#五、常用版本完整文件头模板" aria-label="本节链接">#</a></h4>
+<p>下面是将时间戳、文件大小等元数据全部置零的示例模板，方便你做题时对照文件结构。</p>
+<div class="code-wrap code-long" id="code-31" data-lines="32" data-collapsed="1"><div class="code-head"><span class="lang">text</span><span class="code-lines">32 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-31">复制</button><button class="btn-mini toggle-btn" type="button" data-toggle="code-31" aria-expanded="false">展开全部</button></span></div><pre class="code"><code>Python 2.7
+03 F3 0D 0A 00 00 00 00
+
+Python 3.6
+33 0D 0D 0A 00 00 00 00 00 00 00 00
+
+Python 3.7
+42 0D 0D 0A 00 00 00 00 00 00 00 00 00 00 00 00
+
+Python 3.8
+55 0D 0D 0A 00 00 00 00 00 00 00 00 00 00 00 00
+
+Python 3.9
+61 0D 0D 0A 00 00 00 00 00 00 00 00 00 00 00 00
+
+Python 3.10
+6F 0D 0D 0A 00 00 00 00 00 00 00 00 00 00 00 00
+
+Python 3.11
+A7 0D 0D 0A 00 00 00 00 00 00 00 00 00 00 00 00
+
+Python 3.12
+CB 0D 0D 0A 00 00 00 00 00 00 00 00 00 00 00 00
+
+Python 3.13
+F3 0D 0D 0A 00 00 00 00 00 00 00 00 00 00 00 00
+
+Python 3.14
+2B 0E 0D 0A 00 00 00 00 00 00 00 00 00 00 00 00
+
+Python 3.15
+52 0E 0D 0A 00 00 00 00 00 00 00 00 00 00 00 00</code></pre></div>
+<p><strong>最重要的长度规律：</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Python 版本</th><th>完整文件头长度</th><th>代码对象起始偏移</th></tr></thead><tbody><tr><td>Python 2.x～3.2</td><td>8 字节</td><td><code>0x08</code></td></tr><tr><td>Python 3.3～3.6</td><td>12 字节</td><td><code>0x0C</code></td></tr><tr><td>Python 3.7 及以上</td><td>16 字节</td><td><code>0x10</code></td></tr></tbody></table></div>
     </div>
-    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#拿到-pyc-以后先看什么">拿到 pyc 以后先看什么</a></li><li class="lvl-3"><a href="#代码对象里有什么">代码对象里有什么</a></li></ul></nav>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#CPython-字节码与-pyc-缓存">CPython 字节码与 pyc 缓存</a></li><li class="lvl-3"><a href="#一，python基础">一，python基础</a></li><li class="lvl-3"><a href="#二.python逆向的类型">二.python逆向的类型</a></li><li class="lvl-2"><a href="#可能的问题">可能的问题</a></li><li class="lvl-3"><a href="#情况一：解包后反编译出错">情况一：解包后反编译出错</a></li><li class="lvl-3"><a href="#情况二：文件头损坏或缺失">情况二：文件头损坏或缺失</a></li><li class="lvl-3"><a href="#情况三：反编译成功，但代码不完整">情况三：反编译成功，但代码不完整</a></li><li class="lvl-3"><a href="#情况四：反编译出来全是-marshal、exec">情况四：反编译出来全是 marshal、exec</a></li><li class="lvl-3"><a href="#情况五：反编译出来出现-PyArmor">情况五：反编译出来出现 PyArmor</a></li><li class="lvl-2"><a href="#附录：">附录：</a></li><li class="lvl-3"><a href="#反编译pyc文件特殊情况速查表">反编译pyc文件特殊情况速查表</a></li><li class="lvl-3"><a href="#反编译pyc文件工具速查表">反编译pyc文件工具速查表</a></li><li class="lvl-3"><a href="#Python-各版本-.pyc-文件头速查表">Python 各版本 .pyc 文件头速查表</a></li></ul></nav>
   </div>
 </article>
 

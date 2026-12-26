@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z3 基础速查 · 逆向笔记站</title>
+<meta name="description" content="常用变量类型与约束检查流程。">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="../assets/style.css">
+
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CTF</span><span class="brand-text">逆向笔记站</span></a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="../catalog.html">知识索引</a>
+      <a href="../categories/index.html" class="on" aria-current="page">按内容预览</a>
+      <a href="../events/index.html">按赛事浏览</a>
+      <a href="../cheatsheet.html">速查</a>
+      <a href="../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/tools.html">工具与命令</a><span>/</span><span class="cur">Z3 基础速查</span></nav>
+<article class="doc">
+  <header class="doc-head">
+    <h1>Z3 基础速查</h1>
+    <p class="lede">常用变量类型与约束检查流程。</p>
+    
+<div class="meta-row">
+  <span class="chip">工具与命令</span>
+  
+  
+  
+  
+</div>
+    <ul class="tags"><li><a href="../search.html?tag=Z3">#Z3</a></li><li><a href="../search.html?tag=%E7%BA%A6%E6%9D%9F%E6%B1%82%E8%A7%A3">#约束求解</a></li></ul>
+    <p class="muted small">来源：《Z3 求解代码速查》的基础部分</p>
+  </header>
+  
+  <div class="doc-layout">
+    <div class="doc-body">
+<h3 id="1.-安装与基本流程">1. 安装与基本流程<a class="anchor" href="#1.-安装与基本流程" aria-label="本节链接">#</a></h3>
+<div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">bash</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>pip install z3-solver      # 注意：包名不是 z3</code></pre></div>
+<p>流程：<strong>声明变量 → 添加约束 → <code>check()</code> → 取 <code>model()</code></strong></p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>写法</th><th>适用场景</th></tr></thead><tbody><tr><td>位向量</td><td><code>BitVec('x', 32)</code></td><td>逆向、密码题（绝大多数情况）</td></tr><tr><td>整数</td><td><code>Int('x')</code></td><td>不溢出的方程组</td></tr><tr><td>布尔</td><td><code>Bool('b')</code></td><td>逻辑谜题</td></tr><tr><td>数组</td><td><code>Array('a', BitVecSort(8), BitVecSort(8))</code></td><td>符号下标查表</td></tr></tbody></table></div>
+    </div>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#1.-安装与基本流程">1. 安装与基本流程</a></li></ul></nav>
+  </div>
+</article>
+
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>逆向笔记站 · 内容来源：个人 CTF 知识库（Vault 只读，站点只用副本）</p>
+    <p class="muted">静态构建，未接入账号、在线编辑或自动发布。</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
