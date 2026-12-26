@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Z3 基础速查 · 逆向笔记站</title>
-<meta name="description" content="常用变量类型与约束检查流程。">
+<title>Z3 求解代码速查 · 逆向笔记站</title>
+<meta name="description" content="安装、变量类型、线性方程组模板与位向量常见坑。">
 <meta name="color-scheme" content="dark light">
 <link rel="stylesheet" href="../assets/style.css">
 
@@ -26,11 +26,11 @@
 </header>
 <main id="main" class="wrap">
 
-<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/tools.html">工具与命令</a><span>/</span><span class="cur">Z3 基础速查</span></nav>
+<nav class="crumbs"><a href="../index.html">首页</a><span>/</span><a href="../categories/index.html">按内容预览</a><span>/</span><a href="../categories/tools.html">工具与命令</a><span>/</span><span class="cur">Z3 求解代码速查</span></nav>
 <article class="doc">
   <header class="doc-head">
-    <h1>Z3 基础速查</h1>
-    <p class="lede">常用变量类型与约束检查流程。</p>
+    <h1>Z3 求解代码速查</h1>
+    <p class="lede">安装、变量类型、线性方程组模板与位向量常见坑。</p>
     
 <div class="meta-row">
   <span class="chip">工具与命令</span>
@@ -40,7 +40,7 @@
   
 </div>
     <ul class="tags"><li><a href="../search.html?tag=Z3">#Z3</a></li><li><a href="../search.html?tag=%E7%BA%A6%E6%9D%9F%E6%B1%82%E8%A7%A3">#约束求解</a></li></ul>
-    <p class="muted small">来源：《Z3 求解代码速查》的基础部分</p>
+    <p class="muted small">来源：《Z3 求解代码速查》的公开选编</p>
   </header>
   
   <div class="doc-layout">
@@ -49,8 +49,47 @@
 <div class="code-wrap" id="code-1" data-lines="1"><div class="code-head"><span class="lang">bash</span><span class="code-lines">1 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-1">复制</button></span></div><pre class="code"><code>pip install z3-solver      # 注意：包名不是 z3</code></pre></div>
 <p>流程：<strong>声明变量 → 添加约束 → <code>check()</code> → 取 <code>model()</code></strong></p>
 <div class="table-wrap"><table><thead><tr><th>类型</th><th>写法</th><th>适用场景</th></tr></thead><tbody><tr><td>位向量</td><td><code>BitVec('x', 32)</code></td><td>逆向、密码题（绝大多数情况）</td></tr><tr><td>整数</td><td><code>Int('x')</code></td><td>不溢出的方程组</td></tr><tr><td>布尔</td><td><code>Bool('b')</code></td><td>逻辑谜题</td></tr><tr><td>数组</td><td><code>Array('a', BitVecSort(8), BitVecSort(8))</code></td><td>符号下标查表</td></tr></tbody></table></div>
+<h3 id="2.-线性方程组校验">2. 线性方程组校验<a class="anchor" href="#2.-线性方程组校验" aria-label="本节链接">#</a></h3>
+<p><strong>求什么</strong>：让题目判断成立的输入。</p>
+<p><strong>什么时候用</strong>：反编译看到“字符做加减乘，结果等于某个数”。</p>
+<h4 id="题目">题目<a class="anchor" href="#题目" aria-label="本节链接">#</a></h4>
+<div class="code-wrap" id="code-2" data-lines="2"><div class="code-head"><span class="lang">c</span><span class="code-lines">2 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-2">复制</button></span></div><pre class="code"><code>if (input[5] + input[6] == 218 &amp;&amp; input[5] * 2 + input[6] == 329)
+    puts(&quot;right&quot;);</code></pre></div>
+<h4 id="脚本完整，可单独保存为-solve.py-运行">脚本（完整，可单独保存为 solve.py 运行）<a class="anchor" href="#脚本完整，可单独保存为-solve.py-运行" aria-label="本节链接">#</a></h4>
+<div class="code-wrap" id="code-3" data-lines="12"><div class="code-head"><span class="lang">python</span><span class="code-lines">12 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-3">复制</button></span></div><pre class="code"><code>from z3 import *
+
+a = Int(&quot;a&quot;)              # a 代表 input[5]
+b = Int(&quot;b&quot;)              # b 代表 input[6]
+s = Solver()
+
+s.add(a + b == 218)       # 【改】照抄题目的第一个条件
+s.add(a * 2 + b == 329)   # 【改】照抄题目的第二个条件
+
+print(s.check())          # sat 表示有解
+m = s.model()
+print(chr(m[a].as_long()) + chr(m[b].as_long()))   # ok</code></pre></div>
+<p>换一道题时：有几个未知字符就建几个变量，有几个条件就写几行 <code>s.add</code>。</p>
+<h4 id="通用模板条件很多时用">通用模板（条件很多时用）<a class="anchor" href="#通用模板条件很多时用" aria-label="本节链接">#</a></h4>
+<p>和上面是<strong>同一道题</strong>，只是把系数和结果放进列表，用循环添加条件。</p>
+<div class="code-wrap" id="code-4" data-lines="14"><div class="code-head"><span class="lang">python</span><span class="code-lines">14 行</span><span class="code-actions"><button class="btn-mini copy-btn" type="button" data-copy="code-4">复制</button></span></div><pre class="code"><code>from z3 import *
+
+coef   = [[1, 1],         # 【改】每行是一个条件里各字符的系数
+          [2, 1]]
+target = [218, 329]       # 【改】每个条件等号右边的数
+
+x = [Int(f&quot;x{i}&quot;) for i in range(len(coef[0]))]   # 按系数个数自动建变量
+s = Solver()
+for row, t in zip(coef, target):
+    s.add(Sum([k * v for k, v in zip(row, x)]) == t)
+
+assert s.check() == sat
+m = s.model()
+print(&quot;&quot;.join(chr(m[v].as_long()) for v in x))    # ok</code></pre></div>
+<p><strong>注意</strong>：如果题目依赖 8 位溢出，要改用 <code>BitVec</code>。</p>
+<h3 id="3.-常见坑">3. 常见坑<a class="anchor" href="#3.-常见坑" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>说明</th></tr></thead><tbody><tr><td><code>&gt;&gt;</code></td><td>位向量上是<strong>算术</strong>右移，无符号数用 <code>LShR</code></td></tr><tr><td><code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code></td><td>默认<strong>有符号</strong>，无符号用 <code>ULT/UGT/ULE/UGE</code></td></tr><tr><td><code>/</code> <code>%</code></td><td>默认有符号，无符号用 <code>UDiv</code> / <code>URem</code></td></tr><tr><td><code>and</code> <code>or</code> <code>not</code></td><td>必须用 <code>And</code> / <code>Or</code> / <code>Not</code></td></tr><tr><td><code>0x20 &lt;= c &lt;= 0x7e</code></td><td>不支持链式比较，要拆成两条</td></tr><tr><td>位宽</td><td>参与运算的两个位向量位宽必须一致（<code>ZeroExt</code> / <code>SignExt</code> / <code>Extract</code>）</td></tr><tr><td><code>Extract(hi, lo, x)</code></td><td>高位在前，两端都包含</td></tr><tr><td><code>Concat(a, b)</code></td><td><code>a</code> 是高位；小端拼 4 字节为 <code>Concat(f[3], f[2], f[1], f[0])</code></td></tr><tr><td><code>Int</code></td><td>不支持异或、移位等位运算</td></tr><tr><td><code>if</code></td><td>符号条件不能用 Python 的 <code>if</code>，要用 <code>If(cond, a, b)</code></td></tr></tbody></table></div>
     </div>
-    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#1.-安装与基本流程">1. 安装与基本流程</a></li></ul></nav>
+    <nav class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="lvl-3"><a href="#1.-安装与基本流程">1. 安装与基本流程</a></li><li class="lvl-3"><a href="#2.-线性方程组校验">2. 线性方程组校验</a></li><li class="lvl-3"><a href="#3.-常见坑">3. 常见坑</a></li></ul></nav>
   </div>
 </article>
 
